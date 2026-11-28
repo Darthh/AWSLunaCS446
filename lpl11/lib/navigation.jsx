@@ -270,6 +270,7 @@ export const NAV_LINKS = [
     label: "Research tools",
     icon: ToolsIcon,
     items: [
+      { href: "/dashboard/cs446", label: "Company filings", icon: ScreenerIcon },
       { href: "/maps", label: "Stock maps", icon: MapIcon, widget: "maps" },
       { href: "/supply-chain", label: "Supply chain", icon: ChainIcon, widget: "supplyChain" },
       { href: "/screener", label: "Stock screener", icon: ScreenerIcon, widget: "screener" },

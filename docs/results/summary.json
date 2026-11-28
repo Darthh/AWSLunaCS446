@@ -1,0 +1,65 @@
+{
+  "thresholdPercent": 35,
+  "runResults": [
+    {
+      "run": 1,
+      "cached": {
+        "n": 12,
+        "p50": 285.65,
+        "p95": 341.29
+      },
+      "bypass": {
+        "n": 12,
+        "p50": 984.47,
+        "p95": 1316.95
+      },
+      "reductionPercent": 74.08
+    },
+    {
+      "run": 2,
+      "cached": {
+        "n": 12,
+        "p50": 242.91,
+        "p95": 313.81
+      },
+      "bypass": {
+        "n": 12,
+        "p50": 973.48,
+        "p95": 1115.7
+      },
+      "reductionPercent": 71.87
+    },
+    {
+      "run": 3,
+      "cached": {
+        "n": 12,
+        "p50": 275.94,
+        "p95": 426.58
+      },
+      "bypass": {
+        "n": 12,
+        "p50": 926.54,
+        "p95": 1007.38
+      },
+      "reductionPercent": 57.65
+    }
+  ],
+  "pooled": {
+    "cached": {
+      "n": 36,
+      "p50": 275.94,
+      "p95": 378.49
+    },
+    "bypass": {
+      "n": 36,
+      "p50": 940.99,
+      "p95": 1181.45
+    }
+  },
+  "reductionPercent": 67.96,
+  "medianPairedSavingsMs": 695.84,
+  "cachedFasterPairs": 36,
+  "totalPairs": 36,
+  "responseFailures": 0,
+  "outcome": "Supported"
+}

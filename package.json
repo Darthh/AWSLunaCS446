@@ -1,0 +1,23 @@
+{
+  "name": "aws-luna-cs446",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "npm run dev --prefix lpl11 -- --hostname localhost --port 3000",
+    "setup:terminal": "npm ci --prefix lpl11",
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node scripts/benchmark.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "3.1179.0",
+    "@aws-sdk/client-dynamodb": "3.1179.0",
+    "@aws-sdk/lib-dynamodb": "3.1179.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "3.1179.0"
+  }
+}

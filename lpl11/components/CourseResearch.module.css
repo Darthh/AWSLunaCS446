@@ -1,0 +1,14 @@
+.workspace, .side { display: grid; gap: 14px; align-items: start; }
+.workspace { grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr); margin-top: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.row input { flex: 1 1 175px; }
+.choices, .form { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; margin-top: 10px; }
+.form textarea, .row input { color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 9px 10px; font: inherit; min-width: 0; }
+.form textarea { width: 100%; resize: vertical; }
+.company { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border); }
+.company h3 { margin: 10px 0 6px; font-size: .88rem; }
+.list { display: grid; gap: 6px; list-style: none; padding: 0; margin: 8px 0 12px; }
+.bar { display: grid; gap: 6px; grid-template-columns: 3rem minmax(25px, 1fr) 5.5rem; align-items: center; font-variant-numeric: tabular-nums; }
+.bar progress { width: 100%; accent-color: var(--accent); }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .workspace { grid-template-columns: 1fr; } }

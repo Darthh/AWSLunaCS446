@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-11-28T03:07:11.189Z",
+  "site": "https://d2i8setpdv1n1q.cloudfront.net/",
+  "question": "Summarize the latest reported annual results and how they changed from the prior year.",
+  "verified": [
+    "CloudFront served the application and Cognito configuration",
+    "API Gateway denied unauthenticated requests and Lambda rejected ID tokens",
+    "Cognito issued access tokens for two distinct users",
+    "Company search returned AAPL",
+    "AWS Lambda retrieved AAPL annual data and filing links from SEC EDGAR",
+    "Saving twice produced one row, which persisted after reauthentication",
+    "An independent account could not see the row and deletion was reflected",
+    "Amazon Bedrock generated an answer with citation markers and SEC links"
+  ],
+  "latest": {
+    "amount": 478834000000,
+    "end": "2026-09-26"
+  },
+  "previous": {
+    "amount": 416161000000,
+    "end": "2025-09-27"
+  },
+  "answer": {
+    "answer": "Apple's latest annual reported revenue for fiscal year ending September 26, 2026, was $478.8 billion [3]. This represents a significant increase from the prior year's revenue of $416.2 billion for the fiscal year ending September 27, 2025 [3]. The revenue for fiscal year 2024 was $391.0 billion [3], up from $383.3 billion for fiscal year 2023 [2], and $394.3 billion for fiscal year 2022 [1]. The latest results were reported in a 10-K filing on November 3, 2026 [3].",
+    "model": "Amazon Nova Micro",
+    "sources": [
+      {
+        "label": "Form 10-K filed 2024-11-01",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.htm"
+      },
+      {
+        "label": "Form 10-K filed 2025-10-31",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/0000320193-25-000079-index.htm"
+      },
+      {
+        "label": "Form 10-K filed 2026-11-03",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      {
+        "label": "Form 8-K filed 2026-11-09",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/0001140361-26-042798-index.htm"
+      },
+      {
+        "label": "Form 8-K filed 2026-11-02",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/0000320193-26-000024-index.htm"
+      }
+    ]
+  },
+  "answerRequestId": null
+}

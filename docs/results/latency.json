@@ -1,0 +1,731 @@
+{
+  "site": "https://d2i8setpdv1n1q.cloudfront.net",
+  "startedAt": "2026-11-28T02:48:13.360Z",
+  "node": "v24.16.0",
+  "symbol": "AAPL",
+  "runs": 3,
+  "pairs": 12,
+  "spacingMs": 550,
+  "requests": [
+    {
+      "run": 1,
+      "pair": 1,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 1176.46,
+      "cache": "BYPASS",
+      "requestId": "Hh8VVgE2IAMEagQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 1,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 156.4,
+      "cache": "HIT",
+      "requestId": "Hh8Vlj2DoAMESRw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 2,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 279.13,
+      "cache": "HIT",
+      "requestId": "Hh8VtggUoAMES1w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 2,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 927.2,
+      "cache": "BYPASS",
+      "requestId": "Hh8V0i_LoAMESJA=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 3,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 1488.67,
+      "cache": "BYPASS",
+      "requestId": "Hh8WDjuhoAMESrg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 3,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 316.66,
+      "cache": "HIT",
+      "requestId": "Hh8WZj3KIAMESog=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 4,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 292.18,
+      "cache": "HIT",
+      "requestId": "Hh8WihdAIAMEa5w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 4,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 990.46,
+      "cache": "BYPASS",
+      "requestId": "Hh8Wpg-8IAMEShg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 5,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 1082,
+      "cache": "BYPASS",
+      "requestId": "Hh8W6gHqIAMES2w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 5,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 238.59,
+      "cache": "HIT",
+      "requestId": "Hh8XKg_goAMES1w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 6,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 299.44,
+      "cache": "HIT",
+      "requestId": "Hh8XShnhIAMEakw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 6,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 878.74,
+      "cache": "BYPASS",
+      "requestId": "Hh8Xbi43IAMESlw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 7,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 936.83,
+      "cache": "BYPASS",
+      "requestId": "Hh8XphMzoAMEa8A=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 7,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 371.4,
+      "cache": "HIT",
+      "requestId": "Hh8X4jfwoAMESkQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 8,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 295.26,
+      "cache": "HIT",
+      "requestId": "Hh8YBjjxoAMEaCg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 8,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 858.18,
+      "cache": "BYPASS",
+      "requestId": "Hh8YKhMVIAMEaqA=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 9,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 827.83,
+      "cache": "BYPASS",
+      "requestId": "Hh8YXjNPoAMEaQg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 9,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 297.65,
+      "cache": "HIT",
+      "requestId": "Hh8YmjJEoAMES2A=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 10,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 174.16,
+      "cache": "HIT",
+      "requestId": "Hh8YthJeIAMEaxg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 10,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 1128.74,
+      "cache": "BYPASS",
+      "requestId": "Hh8Y2hD0oAMES8A=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 11,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 981.49,
+      "cache": "BYPASS",
+      "requestId": "Hh8ZFgm_IAMESCw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 11,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 232.77,
+      "cache": "HIT",
+      "requestId": "Hh8ZWh4NoAMESdQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 12,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 151.13,
+      "cache": "HIT",
+      "requestId": "Hh8Zdj1EIAMEasw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 1,
+      "pair": 12,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 987.45,
+      "cache": "BYPASS",
+      "requestId": "Hh8ZljN0oAMES9A=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 1,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 282.07,
+      "cache": "HIT",
+      "requestId": "Hh8Z_iHwIAMEaWw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 1,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 919.53,
+      "cache": "BYPASS",
+      "requestId": "Hh8aHiRQIAMESbg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 2,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 975.57,
+      "cache": "BYPASS",
+      "requestId": "Hh8aWinPoAMEaVw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 2,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 222.71,
+      "cache": "HIT",
+      "requestId": "Hh8aki23IAMES3w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 3,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 236.3,
+      "cache": "HIT",
+      "requestId": "Hh8atiVoIAMEShg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 3,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 835.97,
+      "cache": "BYPASS",
+      "requestId": "Hh8a0hi7oAMESLQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 4,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 929.46,
+      "cache": "BYPASS",
+      "requestId": "Hh8bChuUoAMESRg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 4,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 169.49,
+      "cache": "HIT",
+      "requestId": "Hh8bRiSkIAMEaEw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 5,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 110.84,
+      "cache": "HIT",
+      "requestId": "Hh8bYjDRIAMEa5w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 5,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 975.45,
+      "cache": "BYPASS",
+      "requestId": "Hh8bfglGIAMETaQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 6,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 976.68,
+      "cache": "BYPASS",
+      "requestId": "Hh8bvhtBIAMES2w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 6,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 332.67,
+      "cache": "HIT",
+      "requestId": "Hh8b_gQOoAMESJw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 7,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 281.72,
+      "cache": "HIT",
+      "requestId": "Hh8cIiBAoAMESRQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 7,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 1049.64,
+      "cache": "BYPASS",
+      "requestId": "Hh8cQiQ9IAMEa4w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 8,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 828.09,
+      "cache": "BYPASS",
+      "requestId": "Hh8cgiSPIAMES8A=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 8,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 108.24,
+      "cache": "HIT",
+      "requestId": "Hh8cth8QIAMESog=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 9,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 228.75,
+      "cache": "HIT",
+      "requestId": "Hh8c1jbOIAMEakw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 9,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 1196.44,
+      "cache": "BYPASS",
+      "requestId": "Hh8c7jFTIAMEaRQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 10,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 793.45,
+      "cache": "BYPASS",
+      "requestId": "Hh8dNjOeoAMEaOg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 10,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 298.38,
+      "cache": "HIT",
+      "requestId": "Hh8dcjEBoAMESyg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 11,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 278.11,
+      "cache": "HIT",
+      "requestId": "Hh8dkicmoAMEaGw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 11,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 971.51,
+      "cache": "BYPASS",
+      "requestId": "Hh8drj_soAMEajg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 12,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 996.84,
+      "cache": "BYPASS",
+      "requestId": "Hh8d8gy5IAMESyw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 2,
+      "pair": 12,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 249.51,
+      "cache": "HIT",
+      "requestId": "Hh8eLjLWoAMEaqA=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 1,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 917.42,
+      "cache": "BYPASS",
+      "requestId": "Hh8eei-XoAMEa4w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 1,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 294.72,
+      "cache": "HIT",
+      "requestId": "Hh8esigVIAMEa6Q=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 2,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 275.62,
+      "cache": "HIT",
+      "requestId": "Hh8e1hf_oAMEawQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 2,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 944.82,
+      "cache": "BYPASS",
+      "requestId": "Hh8e9hh0IAMES5w=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 3,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 837.17,
+      "cache": "BYPASS",
+      "requestId": "Hh8fLhRqIAMES2A=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 3,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 459.37,
+      "cache": "HIT",
+      "requestId": "Hh8fajDHoAMESug=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 4,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 158.52,
+      "cache": "HIT",
+      "requestId": "Hh8fjhJyIAMESUg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 4,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 964.44,
+      "cache": "BYPASS",
+      "requestId": "Hh8frhQlIAMESiw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 5,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 1059.86,
+      "cache": "BYPASS",
+      "requestId": "Hh8f7iLAIAMESmw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 5,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 178.18,
+      "cache": "HIT",
+      "requestId": "Hh8gKg2ZIAMEaDA=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 6,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 231.76,
+      "cache": "HIT",
+      "requestId": "Hh8gSjEYIAMESrg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 6,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 868.48,
+      "cache": "BYPASS",
+      "requestId": "Hh8gZgyxIAMEa1Q=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 7,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 916.33,
+      "cache": "BYPASS",
+      "requestId": "Hh8gojAyIAMEamg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 7,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 399.75,
+      "cache": "HIT",
+      "requestId": "Hh8g3gK5IAMESyg=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 8,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 290.34,
+      "cache": "HIT",
+      "requestId": "Hh8hBhKtoAMESTA=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 8,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 940.15,
+      "cache": "BYPASS",
+      "requestId": "Hh8hJhCQIAMEa1Q=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 9,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 941.82,
+      "cache": "BYPASS",
+      "requestId": "Hh8hYg0kIAMESjQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 9,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 295.76,
+      "cache": "HIT",
+      "requestId": "Hh8hnh2OoAMEaaQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 10,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 112.7,
+      "cache": "HIT",
+      "requestId": "Hh8hujcSoAMEazA=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 10,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 889.69,
+      "cache": "BYPASS",
+      "requestId": "Hh8h1gIaIAMEagQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 11,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 935.67,
+      "cache": "BYPASS",
+      "requestId": "Hh8iFjg2oAMESDw=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 11,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 276.27,
+      "cache": "HIT",
+      "requestId": "Hh8iUg6JoAMEa3A=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 12,
+      "mode": "cached",
+      "status": 200,
+      "latencyMs": 156.47,
+      "cache": "HIT",
+      "requestId": "Hh8ibiT3oAMESyA=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    },
+    {
+      "run": 3,
+      "pair": 12,
+      "mode": "bypass",
+      "status": 200,
+      "latencyMs": 858.53,
+      "cache": "BYPASS",
+      "requestId": "Hh8iihL1IAMESjQ=",
+      "dataHash": "942ddcd49a024f1f0b9efe112302bfe2ea7c27d011ea5e4693626a80a8c54702"
+    }
+  ]
+}

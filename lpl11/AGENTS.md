@@ -1,15 +1,14 @@
 # Start here
 
-`docs/HANDOFF.md` has the project's history, current AWS state, rules learned
-the hard way and what to build next. Read it before starting work.
+The repository root's `AGENTS.md` and `README.md` describe the CS 446 application
+and its active AWS deployment. `docs/HANDOFF.md` records the inherited workshop
+setup and earlier application history.
 
 # Commit and push workflow
 
-For this project, after every prompt that changes project files, verify the
-requested work, commit only the task's changes, and push to `main` in
-`Darthh/Luna-LPL11` (`https://github.com/Darthh/Luna-LPL11.git`). Keep secrets
-and unrelated user changes out of commits. Report any push failure. Prompts
-that make no file changes do not require an empty commit.
+Verify the requested work, commit only the task's changes, and push the current
+branch to its configured remote in `Darthh/AWSLunaCS446`. Keep secrets and
+unrelated user changes out of commits. Report any push failure.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
