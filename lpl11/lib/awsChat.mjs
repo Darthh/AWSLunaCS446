@@ -111,11 +111,11 @@ async function compatibleChat(config, system, messages, tools, planning, usage =
   return message;
 }
 
-export function planAws(config, system, messages, tools) {
-  return measured(config, "plan", (usage) => planOnce(config, system, messages, tools, usage));
+export function planAws(config, system, messages, tools, { signal } = {}) {
+  return measured(config, "plan", (usage) => planOnce(config, system, messages, tools, usage, signal));
 }
 
-async function planOnce(config, system, messages, tools, usage) {
+async function planOnce(config, system, messages, tools, usage, signal, retried = false) {
   if (config.provider === "mantle" || config.provider === "google") {
     const message = await compatibleChat(config, system, messages, tools, true, usage);
     return (message.tool_calls || []).map(call => ({ type: "tool_use", id: call.id, name: call.function.name, input: JSON.parse(call.function.arguments || "{}"),
@@ -124,19 +124,27 @@ async function planOnce(config, system, messages, tools, usage) {
   const client = new BedrockRuntimeClient(awsClientOptions());
   const result = await client.send(new ConverseCommand({ modelId: config.model, system: systemBlocks(config, system), messages: bedrockMessages(messages),
     inferenceConfig: { maxTokens: 2048 }, toolConfig: { tools: toolSpecs(config, tools), toolChoice: config.toolChoice === "auto" ? { auto: {} } : { any: {} } },
-    ...(guardrailConfig() ? { guardrailConfig: guardrailConfig() } : {}) }));
+    ...(guardrailConfig() ? { guardrailConfig: guardrailConfig() } : {}) }), { abortSignal: signal });
   converseUsage(result.usage, usage);
   if (result.stopReason === "guardrail_intervened") {
     throw new GuardrailIntervened((result.output?.message?.content || []).map(b => b.text || "").join("").trim());
   }
-  return (result.output?.message?.content || []).flatMap(b => b.toolUse ? [{ type: "tool_use", id: b.toolUse.toolUseId, name: b.toolUse.name, input: b.toolUse.input }] : []);
+  const calls = (result.output?.message?.content || []).flatMap(({ toolUse }) => toolUse ? [
+    { type: "tool_use", id: toolUse.toolUseId, name: toolUse.name, input: toolUse.input },
+  ] : []);
+  // Some models emit prose instead of a structured tool call even with toolChoice set.
+  if (!calls.length && !retried) {
+    const retrySystem = system + "\nReturn a structured tool call only. Use no_data_needed for greetings or concepts.";
+    return planOnce(config, retrySystem, messages, tools, usage, signal, true);
+  }
+  return calls;
 }
 
-export function answerAws(config, system, messages, tools, onText) {
-  return measured(config, "answer", (usage) => answerOnce(config, system, messages, tools, onText, usage));
+export function answerAws(config, system, messages, tools, onText, { signal } = {}) {
+  return measured(config, "answer", (usage) => answerOnce(config, system, messages, tools, onText, usage, signal));
 }
 
-async function answerOnce(config, system, messages, tools, onText, usage) {
+async function answerOnce(config, system, messages, tools, onText, usage, signal) {
   if (config.provider === "mantle" || config.provider === "google") {
     const result = await compatibleChat(config, system, messages, tools, false, usage);
     if (!result.content?.trim()) throw new Error("Hosted model returned an empty answer.");
@@ -152,7 +160,7 @@ async function answerOnce(config, system, messages, tools, onText, usage) {
   const guardrail = guardrailConfig();
   const result = await client.send(new ConverseStreamCommand({ modelId: config.model, system: systemBlocks(config, system), messages: bedrockMessages(grounded), inferenceConfig: { maxTokens: 1200 },
     // "async" keeps tokens streaming while the guardrail checks behind them.
-    ...(guardrail ? { guardrailConfig: { ...guardrail, streamProcessingMode: "async" } } : {}) }));
+    ...(guardrail ? { guardrailConfig: { ...guardrail, streamProcessingMode: "async" } } : {}) }), { abortSignal: signal });
   let received = false;
   for await (const event of result.stream) {
     if (event.contentBlockDelta?.delta?.text) { received = true; onText(event.contentBlockDelta.delta.text); }

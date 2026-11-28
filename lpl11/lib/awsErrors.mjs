@@ -21,6 +21,7 @@ const KINDS = {
       "AWS denied access to this model. The account's policy or model access doesn't allow it (some models and regions are blocked in the workshop account).",
   },
   throttled: { retryable: true, fallback: true, message: "This model is rate-limited right now. Try again in a minute or pick another model." },
+  no_evidence: { retryable: false, fallback: true, message: "The model could not retrieve evidence for this question. Try rephrasing it." },
   model_unavailable: { retryable: false, fallback: true, message: "This model isn't available in this AWS account or region." },
   timeout: { retryable: true, fallback: true, message: "The model took too long to answer. Try again, or pick a faster model." },
   upstream: { retryable: true, fallback: true, message: "AWS had a temporary problem with this model. Try again." },
@@ -38,6 +39,8 @@ export function classifyAwsError(err) {
   let kind = "unknown";
   if (name === "GuardrailIntervened") {
     kind = "guardrail";
+  } else if (name === "MissingToolCalls") {
+    kind = "no_evidence";
   } else if (/ExpiredToken|TokenRefreshRequired|security token.*(invalid|expired)|UnrecognizedClient|InvalidSignature|CredentialsProviderError|Could not load credentials|InvalidClientTokenId/i.test(text)) {
     kind = "credentials";
   } else if (status === 429 || /Throttl|TooManyRequests|ServiceQuotaExceeded|rate exceeded/i.test(text)) {

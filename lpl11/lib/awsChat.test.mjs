@@ -6,11 +6,11 @@ import { BedrockRuntimeClient, ConverseCommand, ConverseStreamCommand } from "@a
 
 test("model selection cannot author arbitrary provider IDs", () => {
   assert.equal(hostedModel("openai.gpt-expensive"), null);
-  for (const { id } of HOSTED_MODELS) assert.ok(hostedModel(id, {}));
+  assert.deepEqual(HOSTED_MODELS.map(({ id }) => id), ["aws-gpt", "aws-claude"]);
   assert.equal(hostedModel("aws-gpt", {}).provider, "bedrock");
   assert.equal(DEFAULT_HOSTED_MODEL, "aws-gpt");
-  assert.equal(hostedModel(DEFAULT_HOSTED_MODEL, {}).model, "global.openai.gpt-5.6-sol");
-  assert.equal(hostedModel("aws-claude", {}).model, "global.anthropic.claude-opus-5");
+  assert.equal(hostedModel(DEFAULT_HOSTED_MODEL, {}).model, "openai.gpt-oss-120b-1:0");
+  assert.equal(hostedModel("aws-claude", {}).model, "us.anthropic.claude-sonnet-4-6");
 });
 
 const tools = [{ name: "no_data_needed", description: "Conceptual question", input_schema: { type: "object", properties: {} } }];
@@ -33,7 +33,8 @@ test("Gemma signs requests and disables parallel tool calls", async t => {
     requests.push({ url: String(url), options, body: JSON.parse(options.body) });
     return Response.json({ choices: [{ message: { tool_calls: [{ id: "tool-1", function: { name: "no_data_needed", arguments: "{}" } }] } }] });
   });
-  await planAws(hostedModel("aws-gemma", {}), "Research first", [], tools);
+  const config = { provider: "mantle", model: "google.gemma-4-31b", parallelToolCalls: false };
+  await planAws(config, "Research first", [], tools);
   assert.match(requests[0].url, /bedrock-mantle.us-east-1/);
   assert.match(requests[0].options.headers.authorization, /us-east-1\/bedrock-mantle/);
   assert.equal(requests[0].body.parallel_tool_calls, false);
@@ -41,9 +42,7 @@ test("Gemma signs requests and disables parallel tool calls", async t => {
 
 test("Qwen uses its Mantle model ID and v1 endpoint for tool planning and answers", async t => {
   testEnv(t, { AWS_ACCESS_KEY_ID: "test-access", AWS_SECRET_ACCESS_KEY: "test-secret", BEDROCK_REGION: "us-east-1" });
-  const config = hostedModel("aws-qwen", {});
-  assert.equal(config.provider, "mantle");
-  assert.equal(config.model, "qwen.qwen3-235b-a22b-2507");
+  const config = { provider: "mantle", model: "qwen.qwen3-235b-a22b-2507", basePath: "/v1", parallelToolCalls: false };
   let turn = 0;
   t.mock.method(globalThis, "fetch", async (url, options) => {
     assert.equal(String(url), "https://bedrock-mantle.us-east-1.api.aws/v1/chat/completions");
@@ -75,7 +74,7 @@ test("Bedrock models preserve grounding and use their supported tool choice", as
     assert.ok(command instanceof ConverseStreamCommand);
     return { stream: (async function* () { yield { contentBlockDelta: { delta: { text: "Grounded answer" } } }; })() };
   });
-  for (const id of ["aws-gpt", "aws-claude", "aws-meta"]) {
+  for (const { id } of HOSTED_MODELS) {
     const config = hostedModel(id, {});
     const calls = await planAws(config, "Research first", [], tools);
     assert.deepEqual(requests.at(-1).input.toolConfig.toolChoice, config.toolChoice === "auto" ? { auto: {} } : { any: {} });
@@ -86,6 +85,16 @@ test("Bedrock models preserve grounding and use their supported tool choice", as
     assert.match(requests.at(-1).input.messages[1].content[0].text, /verified evidence/);
     assert.equal(requests.at(-1).input.toolConfig, undefined);
   }
+});
+
+test("a Bedrock plan retries ungrounded text once and accepts only structured tool calls", async t => {
+  const replies = [[{ text: '{ "action": "find_page" }' }], [{ toolUse: { toolUseId: "tool-1", name: "find_page", input: { query: "Nvidia" } } }]];
+  const send = t.mock.method(BedrockRuntimeClient.prototype, "send", async () => ({ output: { message: { content: replies.shift() } } }));
+  const calls = await planAws(hostedModel("aws-gpt", {}), "Research first", [], tools);
+  assert.equal(send.mock.callCount(), 2);
+  assert.deepEqual(calls, [{ type: "tool_use", id: "tool-1", name: "find_page", input: { query: "Nvidia" } }]);
+  t.mock.method(BedrockRuntimeClient.prototype, "send", async () => ({ output: { message: { content: [{ text: "This price was not retrieved." }] } } }));
+  assert.deepEqual(await planAws(hostedModel("aws-gpt", {}), "Research first", [], tools), [], "unverified text does not become an answer");
 });
 
 test("Gemini keeps thought signatures across tool turns and does not use AWS auth", async t => {
@@ -103,7 +112,7 @@ test("Gemini keeps thought signatures across tool turns and does not use AWS aut
     assert.equal(body.tool_choice, "none");
     return Response.json({ choices: [{ message: { content: "Google answer" } }] });
   });
-  const config = hostedModel("google-gemini", {});
+  const config = { provider: "google", model: "gemini-3.8-flash" };
   const calls = await planAws(config, "Research first", [], tools);
   let answer = "";
   await answerAws(config, "Use evidence", [{ role: "assistant", content: calls }, { role: "user", content: [{ type: "tool_result", tool_use_id: "tool-1", content: "evidence" }] }], tools, text => { answer += text; });

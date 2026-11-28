@@ -20,6 +20,8 @@ The catalog includes eight example companies. The class build uses public issuer
 
 Luna calls the SEC's public XBRL company facts and submissions APIs from Lambda. The APIs require no data key. The class build displays dated numeric facts and links to filings. It uses its declared application and contact in the request user agent, caps API traffic, and caches company responses for six hours. The SEC publishes public-information reuse guidance and limits automated access to 10 requests per second across the user's machines. [EDGAR API guide](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC reuse and access policy](https://www.sec.gov/about/privacy-information) · [SEC fair-access FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions)
 
+The general Luna chat also uses the inherited Yahoo Finance quote feed. Yahoo's terms require express prior permission for automated access. [Yahoo Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+
 ## Local development
 
 ```powershell
@@ -29,7 +31,9 @@ npm test
 npm start
 ```
 
-Open [Luna chat](http://localhost:3000/dashboard/chat) or the [class research demo](http://localhost:3000/dashboard/cs446). The terminal uses one left sidebar for navigation, stock search, settings, and sign-in. The class research demo uses the AWS backend.
+Open [Luna chat](http://localhost:3000/dashboard/chat) or the [class research demo](http://localhost:3000/dashboard/cs446). The terminal uses one left sidebar for navigation, stock search, settings, and sign-in. Click a research tool to put its panel first on the dashboard. The class research demo uses the AWS backend.
+
+For hosted chat on localhost, run the AWS login command below, set the profile in the same PowerShell session with `$env:AWS_PROFILE = "aws-luna-cs446"`, and start the app. Select **Local hosted** in chat to use Ollama or a compatible endpoint without AWS credentials.
 
 ## AWS deployment
 
@@ -40,7 +44,7 @@ aws login --profile aws-luna-cs446 --region us-east-1
 ./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID
 ```
 
-The script packages Luna-LPL11 with OpenNext, uploads the terminal and research Lambda bundles to a private artifact bucket, deploys CloudFormation, and serves the original terminal's static assets from S3 through CloudFront. The authenticated class API uses the `us-east-1` Nova Micro foundation model.
+The script packages Luna-LPL11 with OpenNext, uploads the terminal and research Lambda bundles to a private artifact bucket, deploys CloudFormation, and serves the original terminal's static assets from S3 through CloudFront. Luna chat uses GPT-OSS 120B and Claude Sonnet 4.6 through Bedrock. The terminal Lambda uses its execution role for credentials. The authenticated research API uses Nova Micro. Both AWS chat entry points share a limit of 30 AI requests per UTC day.
 
 To provision a demo user, install the development dependencies with `npm ci` and run `node scripts/provision-user.mjs POOL_ID OWNER_EMAIL` with the class AWS profile and region configured. Give the user the live site's reset instructions above. The initial password is generated in memory and never printed.
 

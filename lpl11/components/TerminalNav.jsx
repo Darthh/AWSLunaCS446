@@ -9,7 +9,6 @@ import { useDashboard } from "./DashboardProvider";
 import { CHAT_HISTORY_EVENT, deleteChat, readChats, searchChats, syncChats, setChatAccount } from "@/lib/chatHistory";
 import { useSession } from "next-auth/react";
 import AuthButtons from "./AuthButtons";
-import BrandMark from "./BrandMark";
 import { useCourseAccount } from "./CourseAccount";
 import SettingsMenu from "./SettingsMenu";
 import SidebarSearch from "./SidebarSearch";
@@ -104,32 +103,14 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
   const [chatQuery, setChatQuery] = useState("");
   const dashboard = useDashboard();
   const router = useRouter();
-  // Set when a click could not add a panel because the dashboard is full. A
-  // click that silently does nothing reads as a broken button.
-  const [blocked, setBlocked] = useState(null);
-  // The configurable widget dashboard lives at /dashboard; "/" is the
-  // market overview, which has no widgets to toggle.
   const pathnameIsHome = pathname === "/dashboard";
 
-  // A nav entry that maps to a dashboard widget toggles it rather than
-  // navigating. Off the dashboard it navigates there first, because toggling a
-  // panel you cannot see is a click that appears to do nothing.
-  const onWidgetClick = useCallback(
-    (event, id) => {
-      event.preventDefault();
-      if (smallScreen) setMobileOpen(false);
-      if (!pathnameIsHome) {
-        if (!dashboard.has(id)) dashboard.add(id);
-        router.push("/dashboard");
-        return;
-      }
-      if (!dashboard.toggle(id)) {
-        setBlocked(id);
-        window.setTimeout(() => setBlocked((cur) => (cur === id ? null : cur)), 2200);
-      }
-    },
-    [dashboard, pathnameIsHome, router, smallScreen]
-  );
+  function openPanel(id) {
+    dashboard.open(id);
+    if (smallScreen) setMobileOpen(false);
+    if (pathnameIsHome) window.scrollTo(0, 0);
+    else router.push("/dashboard");
+  }
 
   useEffect(() => {
     // set-state-in-effect is the point here, not an oversight: localStorage
@@ -189,9 +170,7 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
   // is not something the router knows, so none of them is marked current.
   const isActive = (href) => !href.includes("#") && pathname === href;
 
-  // Highlighted only when the panel is actually on the dashboard - and only on
-  // the dashboard page, since that is the only place the dashboard exists.
-  const onDashboard = (id) => pathnameIsHome && dashboard.has(id);
+  const onDashboard = (id) => pathnameIsHome && dashboard.layout[0]?.id === id;
   const visibleChats = chatQuery.trim() ? searchChats(allChats, chatQuery) : allChats.slice(0, 5);
 
   const removeChat = useCallback((chat) => {
@@ -217,7 +196,7 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
       >
         <div className="tnav-head">
           <Link href="/dashboard/chat" className="tnav-brand" aria-label="Luna Terminal" onClick={() => setMobileOpen(false)}>
-            <BrandMark size={24} />
+            <span className="tnav-brand-mark" aria-hidden="true" />
             <span className="tnav-label">Luna Terminal</span>
           </Link>
           <button
@@ -316,9 +295,8 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
                         key={item.href}
                         type="button"
                         className={onDashboard(item.widget) ? "tnav-item on" : "tnav-item"}
-                        data-blocked={blocked === item.widget ? "true" : undefined}
-                        onClick={(e) => onWidgetClick(e, item.widget)}
-                        aria-pressed={onDashboard(item.widget)}
+                        onClick={() => openPanel(item.widget)}
+                        aria-current={onDashboard(item.widget) || undefined}
                         title={collapsed ? t(item.label) : undefined}
                       >
                         <span className="tnav-icon">{item.icon}</span>
@@ -327,7 +305,6 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
                         {/* A dot rather than a tick: it marks the row without
                             moving the label, and reads at icon-only width too. */}
                         {onDashboard(item.widget) && <span className="tnav-dot" aria-hidden="true" />}
-                        {blocked === item.widget && <span className="tnav-full">{t("full")}</span>}
                       </button>
                     ) : (
                       <Link
@@ -349,16 +326,14 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
                 key={href}
                 type="button"
                 className={onDashboard(widget) ? "tnav-item top on" : "tnav-item top"}
-                data-blocked={blocked === widget ? "true" : undefined}
-                onClick={(e) => onWidgetClick(e, widget)}
-                aria-pressed={onDashboard(widget)}
+                onClick={() => openPanel(widget)}
+                aria-current={onDashboard(widget) || undefined}
                 title={collapsed ? t(label) : undefined}
               >
                 <span className="tnav-icon">{icon}</span>
                 <span className="tnav-label">{t(label)}</span>
                 {badge && <span className="tnav-badge">{badge}</span>}
                 {onDashboard(widget) && <span className="tnav-dot" aria-hidden="true" />}
-                {blocked === widget && <span className="tnav-full">{t("full")}</span>}
               </button>
             ) : (
               <Link

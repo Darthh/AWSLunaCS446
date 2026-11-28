@@ -5,7 +5,6 @@ html[data-sidebar] .tnav-section-head { font-size: calc(0.68rem * var(--sidebar-
 html[data-sidebar] .tnav :is(.tnav-chat-search input, .tnav-chat-empty) { font-size: calc(0.7rem * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav-badge { font-size: calc(0.6rem * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav-recent .tnav-item { font-size: calc(0.72rem * var(--sidebar-scale, 1)); }
-html[data-sidebar] .tnav-full { font-size: calc(0.62rem * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav :is(.tnav-item, .tnav-section-head) { min-height: calc(var(--row-h) * var(--sidebar-scale, 1)); gap: calc(8px * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav-collapse { min-height: calc(34px * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav-icon { flex-basis: calc(14px * var(--sidebar-scale, 1)); }
@@ -14,6 +13,7 @@ html[data-sidebar] .tnav-collapse svg { width: calc(16px * var(--sidebar-scale, 
 html[data-sidebar] .tnav-chevron svg { width: calc(12px * var(--sidebar-scale, 1)); height: calc(12px * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav-chat-delete svg { width: calc(13px * var(--sidebar-scale, 1)); height: calc(13px * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav-chat-search input { height: calc(26px * var(--sidebar-scale, 1)); }
+.tnav { --tnav-luna-blue: #1b5faa; }
 .tnav-head {
   display: flex;
   align-items: center;
@@ -28,10 +28,16 @@ html[data-sidebar] .tnav-chat-search input { height: calc(26px * var(--sidebar-s
   min-width: 0;
   align-items: center;
   gap: 7px;
-  color: var(--text);
+  color: var(--tnav-luna-blue);
   font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
+}
+.tnav-brand-mark {
+  flex: 0 0 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url("/brand/luna-mark-dark.png") center / contain no-repeat;
 }
 .tnav-head .tnav-collapse {
   justify-content: center;
@@ -117,7 +123,7 @@ html[data-sidebar] .tnav-footer .tnav-account {
   min-height: 36px;
   padding-inline: 12px;
   border-radius: 999px;
-  background: #1b5faa;
+  background: var(--tnav-luna-blue);
   color: #fff;
   font-size: 14px;
   font-weight: 500;

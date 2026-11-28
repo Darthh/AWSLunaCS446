@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import DataPanel from "@/components/DataPanel";
-import AddWidget from "@/components/AddWidget";
-import { MAX_WIDGETS, WIDGETS } from "@/lib/dashboardWidgets";
+import { WIDGETS } from "@/lib/dashboardWidgets";
 import { useDashboard } from "@/components/DashboardProvider";
 import HomeCompareCard from "@/components/HomeCompareCard";
 import ChartPanel from "@/components/ChartPanel";
@@ -123,10 +122,7 @@ export default function Home({ initialFg = null, defaultTicker = "SPY" }) {
     [dates, fg],
   );
 
-  // The arrangement lives in DashboardProvider, because the navigation rail
-  // toggles panels too and two copies of this state would let the rail
-  // highlight what the dashboard is not showing.
-  const { layout, add, remove, resize } = useDashboard();
+  const { layout, remove, resize } = useDashboard();
 
   // The four widgets fed by this page's own state rather than fetching for
   // themselves. Built here so the panel wrapper below is the same for every
@@ -181,39 +177,28 @@ export default function Home({ initialFg = null, defaultTicker = "SPY" }) {
   };
 
   return (
-    <>
-      <div className="dash-bar">
-        <AddWidget layout={layout} onAdd={add} />
-        <span className="dash-count">
-          {layout.length} / {MAX_WIDGETS}
-        </span>
-      </div>
+    <div className="dgrid home-grid">
+      {layout.map(({ id, span, rows }) => {
+        const widget = WIDGETS[id];
+        if (!widget) return null;
+        const { Component } = widget;
+        return (
+          <DataPanel
+            key={id}
+            id={`home-${id}`}
+            title={id === "chart" ? `Market sentiment and ${ticker}` : widget.label}
+            span={span}
+            actions={id === "chart" ? <FearGreedAlertButton /> : null}
+            rows={rows ?? 1}
+            onResize={(size) => resize(id, size)}
+            onClose={() => remove(id)}
+          >
+            {Component ? <Component /> : localWidgets[id]}
+          </DataPanel>
+        );
+      })}
 
-      <div className="dgrid home-grid">
-        {layout.map(({ id, span, rows }) => {
-          const widget = WIDGETS[id];
-          if (!widget) return null;
-          const { Component } = widget;
-          return (
-            <DataPanel
-              key={id}
-              id={`home-${id}`}
-              title={id === "chart" ? `Market sentiment and ${ticker}` : widget.label}
-              span={span}
-              actions={id === "chart" ? <FearGreedAlertButton /> : null}
-              rows={rows ?? 1}
-              onResize={(size) => resize(id, size)}
-              onClose={() => remove(id)}
-            >
-              {Component ? <Component /> : localWidgets[id]}
-            </DataPanel>
-          );
-        })}
-
-        {layout.length === 0 && (
-          <AIWorkspace />
-        )}
-      </div>
-    </>
+      {layout.length === 0 && <AIWorkspace />}
+    </div>
   );
 }

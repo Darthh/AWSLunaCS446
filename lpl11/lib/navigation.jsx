@@ -263,7 +263,6 @@ export const NAV_LINKS = [
       { href: "/maps", label: "Stock maps", icon: MapIcon, widget: "maps" },
       { href: "/supply-chain", label: "Supply chain", icon: ChainIcon, widget: "supplyChain" },
       { href: "/screener", label: "Stock screener", icon: ScreenerIcon, widget: "screener" },
-      { href: "/market-movers", label: "Market movers", icon: HotIcon },
       { href: "/earnings-calendar", label: "Earnings calendar", icon: CalendarIcon, widget: "earnings" },
       { href: "/market-cap", label: "Companies by market cap", icon: RankIcon, widget: "marketCap" },
       { href: "/company-world-map", label: "Company world map", icon: WorldMapIcon, widget: "worldMap" },

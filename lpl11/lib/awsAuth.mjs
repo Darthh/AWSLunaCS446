@@ -3,7 +3,7 @@ import { fromNodeProviderChain } from "@aws-sdk/credential-providers";
 // A renewable local profile must take precedence over expired keys in .env.local.
 // Hosted runtimes always use their execution role and its automatic renewal.
 export function awsClientOptions(env = process.env) {
-  const profile = env.BEDROCK_AWS_PROFILE;
+  const profile = env.BEDROCK_AWS_PROFILE || env.AWS_PROFILE;
   const hosted = env.AWS_LAMBDA_FUNCTION_NAME || env.AWS_CONTAINER_CREDENTIALS_RELATIVE_URI || env.AWS_CONTAINER_CREDENTIALS_FULL_URI;
   return {
     region: env.BEDROCK_REGION || env.AWS_REGION || "us-east-1",
@@ -15,7 +15,9 @@ export function awsClientOptions(env = process.env) {
 export function awsChatError(error) {
   const name = error?.name;
   if (["ExpiredTokenException", "ExpiredToken", "InvalidClientTokenId", "UnrecognizedClientException", "InvalidSignatureException", "CredentialsProviderError"].includes(name)) {
-    return "AWS authentication is unavailable or expired. Renew the server's AWS sign-in; for persistent hosting, use an AWS execution role with automatically refreshed credentials.";
+    return process.env.AWS_LAMBDA_FUNCTION_NAME
+      ? "The AWS chat service could not authenticate. Try again shortly."
+      : "The local server could not sign in to AWS. Refresh its configured AWS CLI profile or choose Local hosted.";
   }
   if (name === "AccessDeniedException") return "AWS denied model access. The server's IAM role needs permission to invoke this model and its cross-region inference profile.";
   if (name === "ThrottlingException" || name === "ServiceUnavailableException") return "AWS model capacity is temporarily unavailable. Try again shortly.";

@@ -1,18 +1,11 @@
 // What can be put on the home dashboard, and how each one is loaded.
 //
-// The dashboard holds at most MAX_WIDGETS at a time. That is a real constraint
-// rather than a stylistic one: every widget here is a page's worth of component
-// that fetches its own data, so a dashboard of eight is eight simultaneous
-// upstream fan-outs on first paint.
-//
 // Every entry is loaded with next/dynamic, so a widget's code only ships when
 // someone actually puts it on their dashboard - otherwise adding the treemap,
 // the supply chain and the world map to this list would put all three in the
 // home page's bundle for every visitor, including the ones who never add them.
 
 import dynamic from "next/dynamic";
-
-export const MAX_WIDGETS = 4;
 
 // A widget is loading whenever its chunk is in flight; the panel it sits in
 // already has a title bar, so the placeholder only has to hold the space.
@@ -162,9 +155,13 @@ export function readLayout() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
     if (!Array.isArray(saved)) return DEFAULT_LAYOUT;
+    const seen = new Set();
     const clean = saved
-      .filter((w) => w && WIDGETS[w.id])
-      .slice(0, MAX_WIDGETS)
+      .filter((w) => {
+        if (!w || !Object.hasOwn(WIDGETS, w.id) || seen.has(w.id)) return false;
+        seen.add(w.id);
+        return true;
+      })
       .map((w) => ({
         id: w.id,
         span: Math.min(12, Math.max(3, Number(w.span) || WIDGETS[w.id].span)),

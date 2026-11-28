@@ -15106,104 +15106,6 @@ html[data-layout="terminal"] header.site h1 {
   font-size: 0.9rem;
 }
 
-/* ── Dashboard controls ────────────────────────────────────────────────────
-   The home page is arranged by the reader: panels can be closed, resized and
-   put back, up to a limit. These are the controls for that. */
-
-.dash-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 0 6px;
-}
-.dash-count {
-  color: var(--text-soft);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
-}
-.dash-add {
-  position: relative;
-}
-.dash-add-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 8px;
-  background: var(--chip-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.74rem;
-  cursor: pointer;
-}
-.dash-add-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.dash-add-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  z-index: 30;
-  min-width: 240px;
-  padding: 4px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-}
-/* Why the rest of the list is disabled, said where the disabling happens
-   rather than left for the reader to infer from a dead menu. */
-.dash-add-note {
-  margin: 0 0 4px;
-  padding: 4px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--chip-bg);
-  color: var(--text-soft);
-  font-size: 0.7rem;
-}
-.dash-add-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 0 6px;
-  height: var(--row-h);
-  background: none;
-  border: 0;
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.76rem;
-  text-align: left;
-  cursor: pointer;
-}
-.dash-add-item:hover:not(:disabled) {
-  background: var(--hover-bg);
-  color: var(--accent);
-}
-.dash-add-item:disabled {
-  color: var(--text-soft);
-  cursor: default;
-}
-.dash-add-on {
-  margin-left: auto;
-  font-size: 0.66rem;
-  color: var(--text-soft);
-}
-.dash-empty {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 24px;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text-soft);
-  font-size: 0.8rem;
-  text-align: center;
-}
-
 /* ---- Empty dashboard / Luna AI workspace ------------------------------ */
 /* Open WebUI's strongest idea is the restraint: one prompt surface in the
    middle of a quiet canvas. This keeps that silhouette while using Luna's
@@ -15808,26 +15710,6 @@ html[data-layout="terminal"] .home-grid > .dpanel[data-dragging="true"] {
    badge keeps it and the dot simply follows. */
 .tnav-badge + .tnav-dot {
   margin-left: 4px;
-}
-
-/* A nav click that could not add a panel because the dashboard is full. The
-   row says so for a couple of seconds rather than doing nothing, which is what
-   a click on a button that looks enabled has to do.
-   The message is its own element rather than appended to the label - the label
-   is `overflow: hidden` for ellipsis, which would clip it. */
-.tnav-item[data-blocked="true"] {
-  color: #dc2626;
-  background: color-mix(in srgb, #dc2626 14%, transparent);
-}
-.tnav-full {
-  margin-left: auto;
-  padding-left: 6px;
-  font-size: 0.62rem;
-  white-space: nowrap;
-  color: #dc2626;
-}
-.tnav[data-collapsed="true"] .tnav-full {
-  display: none;
 }
 
 /* ── Advisor Tools workspace ─────────────────────────────────────────────

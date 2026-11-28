@@ -259,6 +259,20 @@ Resources:
               - Effect: Allow
                 Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
                 Resource: !Sub 'arn:${AWS::Partition}:s3:::${CodeBucket}/terminal-cache/*'
+              - Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/openai.gpt-oss-120b-1:0'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.anthropic.claude-sonnet-4-6'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:us-east-1::foundation-model/anthropic.claude-sonnet-4-6'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:us-east-2::foundation-model/anthropic.claude-sonnet-4-6'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:us-west-2::foundation-model/anthropic.claude-sonnet-4-6'
+              - Effect: Allow
+                Action: dynamodb:UpdateItem
+                Resource: !GetAtt Data.Arn
+                Condition:
+                  ForAllValues:StringEquals:
+                    dynamodb:LeadingKeys: ['AI#GLOBAL']
 
   TerminalFunction:
     Type: AWS::Lambda::Function
@@ -278,6 +292,8 @@ Resources:
           CACHE_BUCKET_KEY_PREFIX: terminal-cache
           CACHE_BUCKET_REGION: !Ref 'AWS::Region'
           OPEN_NEXT_BUILD_ID: !Ref TerminalBuildId
+          LUNA_CLASS_CHAT_TABLE: !Ref Data
+          BEDROCK_REGION: !Ref 'AWS::Region'
           LUNA_CLASS_API_ORIGIN: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
           LUNA_CLASS_COGNITO_HOST: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com'
           LUNA_CLASS_COGNITO_CLIENT_ID: !Ref UserPoolClient

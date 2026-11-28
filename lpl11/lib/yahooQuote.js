@@ -32,6 +32,8 @@ export async function fetchYahooQuote(symbol, revalidate = 60) {
       changePct: ((price - prevClose) / prevClose) * 100,
       name: meta.longName || meta.shortName || null,
       currency: meta.currency || null,
+      marketTime: Number.isFinite(meta.regularMarketTime) ? new Date(meta.regularMarketTime * 1000).toISOString() : null,
+      marketTimeZone: meta.exchangeTimezoneName || null,
     };
   } catch {
     return null;
