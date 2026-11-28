@@ -498,10 +498,43 @@ html[data-pattern="snow"] body {
   background-attachment: fixed;
 }
 html[data-theme="christmas"][data-pattern="snow"] body {
+  isolation: isolate;
   background-image: url("/brand/christmas-night.svg");
   background-size: calc(100% - var(--christmas-rail-width, 0px)) 100dvh;
   background-position: right bottom;
   background-repeat: no-repeat;
+}
+html[data-theme="christmas"][data-pattern="snow"] body::before,
+html[data-theme="christmas"][data-pattern="snow"] body::after {
+  content: "";
+  position: fixed;
+  inset: -192px 0 0 var(--christmas-rail-width, 0px);
+  z-index: -1;
+  pointer-events: none;
+  animation: christmas-snowfall 10s linear infinite;
+}
+html[data-theme="christmas"][data-pattern="snow"] body::before {
+  background-image:
+    radial-gradient(circle at 21px 46px, #fffc 1px, transparent 1.8px),
+    radial-gradient(circle at 57px 118px, #fff9 1px, transparent 1.7px),
+    radial-gradient(circle at 37px 174px, #e4eeffb3 0.8px, transparent 1.5px);
+  background-size: 97px 192px, 131px 192px, 83px 192px;
+}
+html[data-theme="christmas"][data-pattern="snow"] body::after {
+  background-image:
+    radial-gradient(circle at 68px 19px, #fff 1.6px, transparent 2.6px),
+    radial-gradient(circle at 102px 143px, #f4f7ffdc 1.2px, transparent 2.4px);
+  background-size: 171px 192px, 227px 192px;
+  animation-duration: 5s;
+}
+@keyframes christmas-snowfall {
+  to { transform: translateY(192px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="christmas"][data-pattern="snow"] body::before,
+  html[data-theme="christmas"][data-pattern="snow"] body::after {
+    animation: none;
+  }
 }
 html[data-theme="christmas"] body:has(.tnav) {
   --christmas-rail-width: var(--tnav-w);

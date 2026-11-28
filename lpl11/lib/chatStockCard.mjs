@@ -9,9 +9,12 @@ export function isChatStockSymbolAllowed(symbol) {
 export const STOCK_RANGES = [
   { key: "1d", label: "1D" },
   { key: "1m", label: "1M" },
+  { key: "3m", label: "3M" },
   { key: "6m", label: "6M" },
   { key: "1y", label: "1Y" },
   { key: "2y", label: "2Y" },
+  { key: "3y", label: "3Y" },
+  { key: "5y", label: "5Y" },
 ];
 
 const STOCK_TOPIC = /\b(stock|shares?|ticker|quote|chart|price|trading|performance)\b/i;

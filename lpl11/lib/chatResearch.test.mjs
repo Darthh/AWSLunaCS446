@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { researchMessages } from "./chatResearch.mjs";
+import { researchMessages, selectChatSources } from "./chatResearch.mjs";
 
 test("grounds the current question without changing visible history or granting sources a system role", () => {
   const history = [{ role: "user", content: "Research NVDA" }, { role: "assistant", content: "What period?" }, { role: "user", content: "This week" }];
@@ -21,4 +21,16 @@ test("caps evidence at six sources", () => {
   const result = researchMessages([{ role: "user", content: "Research" }], sources, "today");
   assert.match(result[0].content, /source-5/);
   assert.doesNotMatch(result[0].content, /source-6/);
+});
+
+test("keeps the first six distinct web sources and supplies missing legacy titles", () => {
+  const sources = selectChatSources([
+    null,
+    { url: "javascript:alert(1)" },
+    { url: "https://example.com" },
+    { url: "https://example.com/", title: "Duplicate" },
+    ...Array.from({ length: 6 }, (_, i) => ({ title: `Source ${i + 2}`, url: `https://example.org/${i}` })),
+  ]);
+  assert.equal(sources.length, 6);
+  assert.deepEqual(sources.map(({ title }) => title), ["example.com", "Source 2", "Source 3", "Source 4", "Source 5", "Source 6"]);
 });

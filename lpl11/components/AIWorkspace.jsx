@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import "./AIWorkspace.css";
-import { researchMessages } from "@/lib/chatResearch.mjs";
+import { researchMessages, selectChatSources } from "@/lib/chatResearch.mjs";
 import LunaAILogo from "@/components/LunaAILogo";
 import ChatSuggestions from "@/components/ChatSuggestions";
 import ChatGreeting from "@/components/ChatGreeting";
@@ -43,6 +43,31 @@ function Rich({ text }) {
     parts.push(paragraph.slice(last));
     return <p key={index}>{parts}</p>;
   });
+}
+
+function ChatSources({ sources }) {
+  const links = selectChatSources(sources);
+  if (!links.length) return null;
+
+  return (
+    <div className="ai-sources" aria-label="Web sources">
+      <span>Sources</span>
+      {links.map((source, index) => {
+        const host = new URL(source.url).hostname;
+        return (
+          <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+            <span className="ai-source-icon" aria-hidden="true">
+              {host[0].toUpperCase()}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=32`}
+                alt="" width="16" height="16" loading="lazy" referrerPolicy="no-referrer" onError={hideBrokenLogo} />
+            </span>
+            <span>{index + 1}. {source.title}</span>
+          </a>
+        );
+      })}
+    </div>
+  );
 }
 
 function StockQuoteCard({ card }) {
@@ -530,7 +555,7 @@ export default function AIWorkspace({ chatId = null }) {
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Web search failed.");
-        sources = result.sources;
+        sources = selectChatSources(result.sources);
         outgoing = researchMessages(outgoing, sources, result.retrievedAt);
         setSearching(false);
         update("");
@@ -543,8 +568,8 @@ export default function AIWorkspace({ chatId = null }) {
         });
         answer = await readHostedResponse(response, update, data => {
           if (data?.result?.draft && drafts.length < 3) drafts.push(data.result.draft);
-          for (const source of data?.result?.sources || []) {
-            if (!sources.some(existing => existing.url === source.url)) sources.push(source);
+          if (Array.isArray(data?.result?.sources)) {
+            sources = selectChatSources([...sources, ...data.result.sources]);
           }
         });
       } else if (mode === "ollama") {
@@ -628,7 +653,7 @@ export default function AIWorkspace({ chatId = null }) {
                   setMessages(next);
                   saveChat({ id: activeChatId.current, title: next[0]?.content.slice(0, 60) || "Chat", messages: next });
                 }} />)}
-                {message.sources?.length > 0 && <div className="ai-sources" aria-label="Web sources"><span>Sources</span>{message.sources.map((source, i) => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{i + 1}. {source.title}</a>)}</div>}
+                <ChatSources sources={message.sources} />
               </article>
             ))}
           </div>

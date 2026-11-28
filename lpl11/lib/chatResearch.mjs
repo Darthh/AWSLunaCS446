@@ -1,5 +1,26 @@
+export function selectChatSources(sources) {
+  const byUrl = new Map();
+  for (const source of Array.isArray(sources) ? sources : []) {
+    if (typeof source?.url !== "string") continue;
+    let url;
+    try {
+      url = new URL(source.url);
+    } catch {
+      continue;
+    }
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || byUrl.has(url.href)) continue;
+    byUrl.set(url.href, {
+      ...source,
+      url: url.href,
+      title: typeof source.title === "string" && source.title.trim() ? source.title.trim() : url.hostname,
+    });
+    if (byUrl.size === 6) break;
+  }
+  return [...byUrl.values()];
+}
+
 export function researchMessages(messages, sources, retrievedAt) {
-  const evidence = sources.slice(0, 6).map((source, index) => ({
+  const evidence = selectChatSources(sources).map((source, index) => ({
     id: index + 1, title: source.title, url: source.url,
     publishedDate: source.publishedDate, excerpt: source.excerpt,
   }));

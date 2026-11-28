@@ -93,7 +93,7 @@ html[data-layout="terminal"] #content .ai-workspace .ai-welcome h2 { font-size: 
 .ai-stock-change.negative { color: var(--ai-stock-down); }
 .ai-stock-ranges {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   margin: 0 20px 5px;
   padding-top: 9px;
   border-top: 1px solid var(--border);
@@ -138,7 +138,19 @@ html[data-layout="terminal"] #content .ai-workspace .ai-welcome h2 { font-size: 
 .ai-stock-stats dd { margin: 3px 0 0; overflow: hidden; color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 .ai-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; font-size: 0.72rem; }
 .ai-sources > span { width: 100%; color: var(--text-soft); }
-.ai-sources a { max-width: 100%; overflow-wrap: anywhere; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; }
+.ai-sources a { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; overflow-wrap: anywhere; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; }
+.ai-source-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 0 0 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--chip-bg);
+  font-size: 10px;
+  font-weight: 600;
+}
+.ai-source-icon img { position: absolute; inset: 0; border-radius: inherit; background: var(--panel); }
 @media (max-width: 700px) {
   .ai-workspace .ai-welcome { justify-content: center; align-items: center; gap: 8px; }
   .ai-workspace .ai-welcome h2,
@@ -152,6 +164,9 @@ html[data-layout="terminal"] #content .ai-workspace .ai-welcome h2 { font-size: 
   .ai-stock-chart { height: 112px; padding-inline: 10px; }
   .ai-stock-stats { grid-template-columns: 1fr 1fr; gap: 12px 0; margin-inline: 15px; }
   .ai-stock-stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 480px) {
+  .ai-stock-ranges { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 2px; }
 }
 .ai-attachments { position: relative; flex-shrink: 0; }
 .ai-workspace .ai-add-files { width: 30px; height: 30px; padding: 0; justify-content: center; border-radius: 8px; background: transparent; color: var(--text); }
