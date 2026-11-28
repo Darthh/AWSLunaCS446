@@ -13,19 +13,6 @@ import { useCourseAccount } from "./CourseAccount";
 import SettingsMenu from "./SettingsMenu";
 import SidebarSearch from "./SidebarSearch";
 
-// A roof over a door: the overview every other page hangs off.
-const HomeIcon = (
-  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
-    <path
-      d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
-    <path d="M9.5 21v-6h5v6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-  </svg>
-);
-
 const ChatIcon = (
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
@@ -223,17 +210,6 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
         <div className="tnav-scroll" onClick={(event) => {
           if (smallScreen && event.target.closest("a[href]")) setMobileOpen(false);
         }}>
-          {/* The dashboard is the first thing in the rail: it is the page every
-              other destination here is a deeper cut of. */}
-          <Link
-            href="/dashboard"
-            className={pathname === "/dashboard" ? "tnav-item top active" : "tnav-item top"}
-            title={collapsed ? t("Home") : undefined}
-          >
-            <span className="tnav-icon">{HomeIcon}</span>
-            <span className="tnav-label">{t("Home")}</span>
-          </Link>
-
           <Link
             href="/dashboard/chat"
             className={pathname === "/dashboard/chat" ? "tnav-item top active" : "tnav-item top"}

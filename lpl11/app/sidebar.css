@@ -14,6 +14,10 @@ html[data-sidebar] .tnav-chevron svg { width: calc(12px * var(--sidebar-scale, 1
 html[data-sidebar] .tnav-chat-delete svg { width: calc(13px * var(--sidebar-scale, 1)); height: calc(13px * var(--sidebar-scale, 1)); }
 html[data-sidebar] .tnav-chat-search input { height: calc(26px * var(--sidebar-scale, 1)); }
 .tnav { --tnav-luna-blue: #1b5faa; }
+html[data-theme="christmas"] .tnav {
+  --tnav-luna-blue: #93bcff;
+  background: linear-gradient(165deg, #0a0d24 0%, #121633 55%, #1a1f45 100%);
+}
 .tnav-head {
   display: flex;
   align-items: center;
@@ -130,6 +134,15 @@ html[data-sidebar] .tnav-footer .tnav-account {
 }
 .tnav-footer .tnav-account:hover:not(:disabled) { background: #164f8e; color: #fff; }
 .tnav-footer .tnav-account:focus-visible { outline-color: #fff; outline-offset: -3px; }
+html[data-theme="christmas"][data-sidebar] .tnav-footer .tnav-account {
+  color: #0a0d24;
+}
+html[data-theme="christmas"][data-sidebar] .tnav-footer .tnav-account:hover:not(:disabled) {
+  background-color: #b1cdff;
+}
+html[data-theme="christmas"] .tnav-footer .tnav-account:focus-visible {
+  outline-color: #0a0d24;
+}
 .tnav-footer .tnav-account .tnav-icon { flex-basis: 20px; }
 .tnav-footer .tnav-account .tnav-icon svg { width: 20px; height: 20px; }
 .tnav-footer .tnav-account:disabled { cursor: wait; opacity: .6; }

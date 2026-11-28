@@ -9,7 +9,6 @@ export const THEME_GROUPS = [
       ["luna", "Luna"],
       ["sepia", "Sepia"],
       ["lavender", "Lavender"],
-      ["christmas", "Christmas"],
     ],
   },
   {
@@ -18,6 +17,7 @@ export const THEME_GROUPS = [
       ["dark", "Dark"],
       ["midnight", "Midnight"],
       ["bloomberg", "Bloomberg"],
+      ["christmas", "Christmas"],
     ],
   },
 ];

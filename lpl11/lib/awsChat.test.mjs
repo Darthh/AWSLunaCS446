@@ -6,11 +6,11 @@ import { BedrockRuntimeClient, ConverseCommand, ConverseStreamCommand } from "@a
 
 test("model selection cannot author arbitrary provider IDs", () => {
   assert.equal(hostedModel("openai.gpt-expensive"), null);
-  assert.deepEqual(HOSTED_MODELS.map(({ id }) => id), ["aws-gpt", "aws-claude"]);
+  assert.deepEqual(HOSTED_MODELS.map(({ id }) => id), ["aws-claude", "aws-gpt"]);
   assert.equal(hostedModel("aws-gpt", {}).provider, "bedrock");
-  assert.equal(DEFAULT_HOSTED_MODEL, "aws-gpt");
-  assert.equal(hostedModel(DEFAULT_HOSTED_MODEL, {}).model, "openai.gpt-oss-120b-1:0");
-  assert.equal(hostedModel("aws-claude", {}).model, "us.anthropic.claude-sonnet-4-6");
+  assert.equal(DEFAULT_HOSTED_MODEL, "aws-claude");
+  assert.equal(hostedModel(DEFAULT_HOSTED_MODEL, {}).model, "us.anthropic.claude-sonnet-4-6");
+  assert.equal(hostedModel("aws-gpt", {}).model, "openai.gpt-oss-120b-1:0");
 });
 
 const tools = [{ name: "no_data_needed", description: "Conceptual question", input_schema: { type: "object", properties: {} } }];

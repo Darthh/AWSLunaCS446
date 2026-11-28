@@ -219,35 +219,42 @@ html[data-theme="neon"] {
   --gauge-tick-text: #b48ede;
 }
 /* Warm paper: the one light theme that isn't clinical white. */
-/* Christmas pairs a frosted background with evergreen text and cranberry controls. */
+/* Night palette shared with the main LunaTerminal Christmas scene. */
 html[data-theme="christmas"] {
-  --bg: #eaf3ee;
-  --panel: #fffdf8;
-  --border: #b9cdbf;
-  --text: #1b342b;
-  --text-soft: #495f55;
-  --accent: #a02b3f;
-  --fg-line: #23634d;
-  --price-line: #a02b3f;
-  --grid: #d7e2d8;
-  --chip-bg: #f2f6f0;
-  --hover-bg: #e9f0e7;
-  --code-bg: #ecf1eb;
-  --overlay-bg: #eaf3eec9;
-  --tick-color: #54695b;
-  --tooltip-bg: #fffdf8;
-  --tooltip-text: #1b342b;
-  --tooltip-border: #b9cdbf;
-  --switch-track-bg: #b9cdbf;
-  --watermark-color: #55725f32;
-  --marker-color: #1b342b;
-  --needle-color: #1b342b;
-  --gauge-inactive-band: #dce8de;
-  --gauge-inactive-text: #495f55;
-  --gauge-active-text: #1b342b;
-  --gauge-tick-text: #495f55;
-  --snow-glow: #bfd8c9;
-  --snow-dusk: #efded0;
+  color-scheme: dark;
+  --bg: #1d2250;
+  --panel: #232a5a;
+  --border: #434b76;
+  --text: #eef0fb;
+  --text-soft: #b6bddb;
+  --accent: #f0646a;
+  --fg-line: #92debd;
+  --price-line: #ffc17a;
+  --grid: #343b6a;
+  --chip-bg: #252d5e;
+  --hover-bg: #30386b;
+  --code-bg: #171d46;
+  --overlay-bg: #0a0d24bd;
+  --tick-color: #b6bddb;
+  --tooltip-bg: #232a5a;
+  --tooltip-text: #eef0fb;
+  --tooltip-border: #434b76;
+  --switch-track-bg: #434b76;
+  --watermark-color: #b6bddb32;
+  --marker-color: #eef0fb;
+  --needle-color: #eef0fb;
+  --gauge-inactive-band: #343b6a;
+  --gauge-inactive-text: #b6bddb;
+  --gauge-active-text: #171d46;
+  --gauge-tick-text: #b6bddb;
+}
+html[data-theme="christmas"] .ai-workspace:has(.ai-stage:not(.has-chat)) {
+  min-height: 100dvh;
+}
+html[data-theme="christmas"] .ai-stage:not(.has-chat) .ai-suggestions {
+  background: #1d22509c;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(5px);
 }
 
 html[data-theme="sepia"] {
@@ -485,14 +492,27 @@ html[data-pattern="dots"] body {
 html[data-pattern="snow"] body {
   background-image:
     radial-gradient(circle, #fffc 1px, transparent 1.7px),
-    radial-gradient(circle, #fffe 1.6px, transparent 2.5px),
-    radial-gradient(circle, #fff9 2px, transparent 3.2px),
-    radial-gradient(ellipse at 88% 4%, var(--snow-glow, transparent), transparent 66%),
-    radial-gradient(ellipse at 36% 92%, var(--snow-dusk, transparent), transparent 64%);
-  background-size: 43px 57px, 101px 133px, 179px 151px, 100% 100%, 100% 100%;
-  background-position: 9px 3px, 16px 31px, 62px 17px, center, center;
-  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+    radial-gradient(circle, #fff9 2px, transparent 3.2px);
+  background-size: 43px 57px, 151px 133px;
+  background-position: 9px 3px, 62px 17px;
   background-attachment: fixed;
+}
+html[data-theme="christmas"][data-pattern="snow"] body {
+  background-image: url("/brand/christmas-night.svg");
+  background-size: calc(100% - var(--christmas-rail-width, 0px)) 100dvh;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+}
+html[data-theme="christmas"] body:has(.tnav) {
+  --christmas-rail-width: var(--tnav-w);
+}
+html[data-theme="christmas"] body:has(.tnav[data-collapsed="true"]) {
+  --christmas-rail-width: var(--tnav-w-collapsed);
+}
+@media (max-width: 800px) {
+  html[data-theme="christmas"] body:has(.tnav) {
+    --christmas-rail-width: var(--tnav-w-collapsed);
+  }
 }
 
 html[data-pattern="synapse"] body {

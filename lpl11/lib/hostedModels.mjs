@@ -1,6 +1,6 @@
 export const HOSTED_MODELS = [
-  { id: "aws-gpt", label: "GPT-OSS 120B · AWS", detail: "OpenAI · live market tools" },
   { id: "aws-claude", label: "Claude Sonnet 4.6 · AWS", detail: "Anthropic · live market tools" },
+  { id: "aws-gpt", label: "GPT-OSS 120B · AWS", detail: "OpenAI · live market tools" },
 ];
 
 export const DEFAULT_HOSTED_MODEL = HOSTED_MODELS[0].id;
