@@ -1,7 +1,7 @@
 // Fixed-window rate limiter for API routes.
 //
 // On AWS, Lambda runs many instances at once, so a per-instance counter lets
-// a visitor through N times the cap - and the paid routes (AI chat, Exa
+// a visitor through N times the cap - and the paid routes (AI chat, web
 // research) are what this guards. With RATE_LIMIT_TABLE set, the count is one
 // atomic DynamoDB counter per key and window, shared by every instance, and
 // DynamoDB deletes it when the window has passed (TTL on `expiresAt`).

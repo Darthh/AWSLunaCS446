@@ -268,11 +268,14 @@ Resources:
                   - !Sub 'arn:${AWS::Partition}:bedrock:us-east-2::foundation-model/anthropic.claude-sonnet-4-6'
                   - !Sub 'arn:${AWS::Partition}:bedrock:us-west-2::foundation-model/anthropic.claude-sonnet-4-6'
               - Effect: Allow
+                Action: bedrock-agentcore:InvokeWebSearch
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:aws:tool/web-search.v1'
+              - Effect: Allow
                 Action: dynamodb:UpdateItem
                 Resource: !GetAtt Data.Arn
                 Condition:
                   ForAllValues:StringEquals:
-                    dynamodb:LeadingKeys: ['AI#GLOBAL']
+                    dynamodb:LeadingKeys: ['AI#GLOBAL', 'WEB_SEARCH#GLOBAL']
 
   TerminalFunction:
     Type: AWS::Lambda::Function

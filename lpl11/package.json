@@ -26,7 +26,7 @@
     "@auth/prisma-adapter": "^2.11.2",
     "@aws-crypto/sha256-js": "^5.2.0",
     "@aws-sdk/client-athena": "^3.1146.0",
-    "@aws-sdk/client-bedrock-agentcore": "^3.1146.0",
+    "@aws-sdk/client-bedrock-agentcore": "^3.1179.0",
     "@aws-sdk/client-bedrock-data-automation-runtime": "^3.1146.0",
     "@aws-sdk/client-bedrock-runtime": "^3.1146.0",
     "@aws-sdk/client-dynamodb": "^3.1146.0",

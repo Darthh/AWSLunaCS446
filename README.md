@@ -43,7 +43,7 @@ Company research often requires switching between filing databases, watchlists, 
 | Company search | Look up an issuer by ticker or name, compare fiscal-year revenue, and open dated SEC filings. |
 | Private watchlist | Add and remove saved companies. DynamoDB stores one entry per user and ticker so repeat saves are idempotent. |
 | Sourced research answers | **Ask Luna** uses Amazon Nova Micro with retrieved EDGAR facts and numbered SEC links. |
-| Terminal chat | The separate [Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) offers GPT-OSS 120B and Claude Sonnet 4.6 through Bedrock, with Ollama and compatible endpoints under **Local hosted**. |
+| Terminal chat | The separate [Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) offers GPT-OSS 120B and Claude Sonnet 4.6 through Bedrock, with Ollama and compatible endpoints under **Local hosted**. **Web search** uses the standalone AgentCore API and shows links to its sources. |
 | Reproducible AWS deployment | One CloudFormation stack defines the class infrastructure. Scripts package the original Luna-LPL11 interface with OpenNext and deploy the separate research Lambda. |
 | Measured performance | A three-run AWS experiment compares warm DynamoDB cache hits with direct EDGAR retrieval. |
 
@@ -86,6 +86,7 @@ The separate terminal chat uses the inherited Yahoo Finance quote feed for stock
 | Research requests | API Gateway limits the research route to 2 requests per second with a burst of 2. A warm cache avoids the two SEC calls. |
 | Research AI | 5 answers per Cognito user per UTC day. Each Nova Micro call has a 360-token output limit and a 12-second deadline. |
 | Shared AI allowance | 30 AI requests per UTC day across the class research API and terminal chat combined. |
+| Web search | The terminal Lambda uses its execution role and a separate DynamoDB allowance of 30 searches per UTC day. AWS provides 5,000 free AgentCore searches per month. [AWS search allowance](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-agentcore-free-web-search-queries/) |
 | Budget alerts | The $1 monthly budget and separate $5 class lab budget were verified for the report. The alerts remain outside the CloudFormation stack. |
 | Cleanup | Remove the class stack and its artifact bucket after the demo using the [teardown steps](#aws-deployment-and-teardown). |
 
