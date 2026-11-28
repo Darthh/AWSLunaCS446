@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: { position: "bottom-right" },
   // There's a stray package-lock.json in the home directory above this one, and
   // turbopack picks the outermost lockfile it finds as the workspace root -
   // which points it at all of C:\Users\patri. It then tries to scan that whole

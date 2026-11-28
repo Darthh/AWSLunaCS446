@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronIcon, NAV_LINKS } from "@/lib/navigation";
@@ -8,6 +8,11 @@ import { useLanguage } from "./LanguageProvider";
 import { useDashboard } from "./DashboardProvider";
 import { CHAT_HISTORY_EVENT, deleteChat, readChats, searchChats, syncChats, setChatAccount } from "@/lib/chatHistory";
 import { useSession } from "next-auth/react";
+import AuthButtons from "./AuthButtons";
+import BrandMark from "./BrandMark";
+import { useCourseAccount } from "./CourseAccount";
+import SettingsMenu from "./SettingsMenu";
+import SidebarSearch from "./SidebarSearch";
 
 // A roof over a door: the overview every other page hangs off.
 const HomeIcon = (
@@ -29,17 +34,28 @@ const ChatIcon = (
   </svg>
 );
 
-// The left rail of the terminal: every destination on screen at once, grouped
-// the way the old header menus grouped them, rather than hidden behind hover
-// menus. This is the change that makes the site read as a workspace instead of
-// a website - a terminal shows you where you can go without asking.
-//
-// The tree itself is lib/navigation.jsx, shared with the top bar so a new page
-// is added once.
+// Hugeicons Wallet 01, Stroke Rounded. MIT license in licenses/hugeicons.txt.
+const AccountIcon = (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 3H5C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7H18C18 6.07003 18 5.60504 17.8978 5.22354C17.6204 4.18827 16.8117 3.37962 15.7765 3.10222C15.395 3 14.93 3 14 3Z" />
+    <path d="M3 5V15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15V13C21 10.1716 21 8.75736 20.1213 7.87868C19.2426 7 17.8284 7 15 7H7" />
+    <path d="M21 12H19C18.535 12 18.3025 12 18.1118 12.0511C17.5941 12.1898 17.1898 12.5941 17.0511 13.1118C17 13.3025 17 13.535 17 14C17 14.465 17 14.6975 17.0511 14.8882C17.1898 15.4059 17.5941 15.8102 18.1118 15.9489C18.3025 16 18.535 16 19 16H21" />
+  </svg>
+);
 
 // Collapsed state and which sections are open both persist: a rail that forgets
 // how you left it is a rail you re-arrange on every navigation.
 const KEYS = { collapsed: "navCollapsed", open: "navOpenSections" };
+const smallViewport = "(max-width: 800px)";
+
+function subscribeToViewport(callback) {
+  const query = window.matchMedia(smallViewport);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+const isSmallViewport = () => window.matchMedia(smallViewport).matches;
+const isServerViewport = () => false;
 
 // Sections start open. The rail exists so every destination is visible without
 // asking - starting it closed would just rebuild the hover menus it replaced,
@@ -63,8 +79,9 @@ function readPrefs() {
 }
 
 
-export default function TerminalNav() {
+export default function TerminalNav({ appearance, onAppearanceChange }) {
   const { data: session, status: authStatus } = useSession();
+  const course = useCourseAccount();
   const accountId = session?.user?.id;
   const pathname = usePathname();
   const { t } = useLanguage();
@@ -78,7 +95,11 @@ export default function TerminalNav() {
       NAV_LINKS.filter((l) => l.items).map((l) => [l.label, true])
     ),
   }));
-  const { collapsed, open } = prefs;
+  const smallScreen = useSyncExternalStore(subscribeToViewport, isSmallViewport, isServerViewport);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const collapseButton = useRef(null);
+  const { open } = prefs;
+  const collapsed = smallScreen ? !mobileOpen : prefs.collapsed;
   const [allChats, setAllChats] = useState([]);
   const [chatQuery, setChatQuery] = useState("");
   const dashboard = useDashboard();
@@ -96,6 +117,7 @@ export default function TerminalNav() {
   const onWidgetClick = useCallback(
     (event, id) => {
       event.preventDefault();
+      if (smallScreen) setMobileOpen(false);
       if (!pathnameIsHome) {
         if (!dashboard.has(id)) dashboard.add(id);
         router.push("/dashboard");
@@ -106,7 +128,7 @@ export default function TerminalNav() {
         window.setTimeout(() => setBlocked((cur) => (cur === id ? null : cur)), 2200);
       }
     },
-    [dashboard, pathnameIsHome, router]
+    [dashboard, pathnameIsHome, router, smallScreen]
   );
 
   useEffect(() => {
@@ -135,6 +157,10 @@ export default function TerminalNav() {
   }, [accountId, authStatus]);
 
   const toggleCollapsed = useCallback(() => {
+    if (smallScreen) {
+      setMobileOpen((value) => !value);
+      return;
+    }
     setPrefs((p) => {
       const collapsed = !p.collapsed;
       try {
@@ -142,7 +168,12 @@ export default function TerminalNav() {
       } catch {}
       return { ...p, collapsed };
     });
-  }, []);
+  }, [smallScreen]);
+
+  function closeMobile() {
+    setMobileOpen(false);
+    collapseButton.current?.focus();
+  }
 
   const toggleSection = useCallback((label) => {
     setPrefs((p) => {
@@ -173,157 +204,195 @@ export default function TerminalNav() {
   }, [pathname, router]);
 
   return (
-    <nav className="tnav" data-collapsed={collapsed ? "true" : "false"} aria-label={t("Main")}>
-      <button
-        type="button"
-        className="tnav-collapse"
-        onClick={toggleCollapsed}
-        aria-expanded={!collapsed}
-        title={collapsed ? t("Expand sidebar") : t("Collapse sidebar")}
+    <>
+      {smallScreen && mobileOpen && <button className="tnav-scrim" type="button" tabIndex={-1} aria-label="Close sidebar" onClick={closeMobile} />}
+      <nav
+        className="tnav"
+        data-collapsed={collapsed}
+        data-mobile-open={smallScreen && mobileOpen}
+        aria-label={t("Main")}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && smallScreen && mobileOpen && !event.defaultPrevented && !event.target.closest(".settings-menu")) closeMobile();
+        }}
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-          <path
-            d="M4 6h16M4 12h16M4 18h16"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span className="tnav-collapse-label">{t("Collapse")}</span>
-      </button>
-
-      <div className="tnav-scroll">
-        {/* The dashboard is the first thing in the rail: it is the page every
-            other destination here is a deeper cut of. */}
-        <Link
-          href="/dashboard"
-          className={pathname === "/dashboard" ? "tnav-item top active" : "tnav-item top"}
-          title={collapsed ? t("Home") : undefined}
-        >
-          <span className="tnav-icon">{HomeIcon}</span>
-          <span className="tnav-label">{t("Home")}</span>
-        </Link>
-
-        <Link
-          href="/dashboard/chat"
-          className={pathname === "/dashboard/chat" ? "tnav-item top active" : "tnav-item top"}
-          onClick={() => window.dispatchEvent(new Event("luna-new-chat"))}
-          title={collapsed ? t("New chat") : undefined}
-        >
-          <span className="tnav-icon">{ChatIcon}</span>
-          <span className="tnav-label">{t("New chat")}</span>
-        </Link>
-        {allChats.length > 0 && (
-          <div className="tnav-recent" aria-label={t("Recent chats")}>
-            <label className="tnav-chat-search">
-              <span className="sr-only">{t("Search past chats")}</span>
-              <input
-                type="search"
-                value={chatQuery}
-                onChange={(event) => setChatQuery(event.target.value)}
-                placeholder={t("Search past chats")}
+        <div className="tnav-head">
+          <Link href="/dashboard/chat" className="tnav-brand" aria-label="Luna Terminal" onClick={() => setMobileOpen(false)}>
+            <BrandMark size={24} />
+            <span className="tnav-label">Luna Terminal</span>
+          </Link>
+          <button
+            type="button"
+            className="tnav-collapse"
+            ref={collapseButton}
+            onClick={toggleCollapsed}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? t("Expand sidebar") : t("Collapse sidebar")}
+            title={collapsed ? t("Expand sidebar") : t("Collapse sidebar")}
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <path
+                d="M4 6h16M4 12h16M4 18h16"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
               />
-            </label>
-            {visibleChats.map((chat) => (
-              <div className="tnav-chat-row" key={chat.id}>
-                <Link href={`/dashboard/chat/${encodeURIComponent(chat.id)}`}
-                  className={pathname === `/dashboard/chat/${chat.id}` ? "tnav-item active" : "tnav-item"}
-                  title={collapsed ? chat.title : undefined}>
-                  <span className="tnav-label">{chat.title}</span>
-                </Link>
-                <button type="button" className="tnav-chat-delete" onClick={() => removeChat(chat)} aria-label={`${t("Delete chat")}: ${chat.title}`} title={t("Delete chat")}>
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-              </div>
-            ))}
-            {chatQuery.trim() && visibleChats.length === 0 && <p className="tnav-chat-empty">{t("No matching chats")}</p>}
-          </div>
-        )}
+            </svg>
+          </button>
+        </div>
 
-        {NAV_LINKS.map(({ href, label, icon, items, badge, widget }) =>
-          items ? (
-            <div className="tnav-section" key={label}>
+        <SidebarSearch />
+        <div className="tnav-scroll" onClick={(event) => {
+          if (smallScreen && event.target.closest("a[href]")) setMobileOpen(false);
+        }}>
+          {/* The dashboard is the first thing in the rail: it is the page every
+              other destination here is a deeper cut of. */}
+          <Link
+            href="/dashboard"
+            className={pathname === "/dashboard" ? "tnav-item top active" : "tnav-item top"}
+            title={collapsed ? t("Home") : undefined}
+          >
+            <span className="tnav-icon">{HomeIcon}</span>
+            <span className="tnav-label">{t("Home")}</span>
+          </Link>
+
+          <Link
+            href="/dashboard/chat"
+            className={pathname === "/dashboard/chat" ? "tnav-item top active" : "tnav-item top"}
+            onClick={() => window.dispatchEvent(new Event("luna-new-chat"))}
+            title={collapsed ? t("New chat") : undefined}
+          >
+            <span className="tnav-icon">{ChatIcon}</span>
+            <span className="tnav-label">{t("New chat")}</span>
+          </Link>
+          {allChats.length > 0 && (
+            <div className="tnav-recent" aria-label={t("Recent chats")}>
+              <label className="tnav-chat-search">
+                <span className="sr-only">{t("Search past chats")}</span>
+                <input
+                  type="search"
+                  value={chatQuery}
+                  onChange={(event) => setChatQuery(event.target.value)}
+                  placeholder={t("Search past chats")}
+                />
+              </label>
+              {visibleChats.map((chat) => (
+                <div className="tnav-chat-row" key={chat.id}>
+                  <Link href={`/dashboard/chat/${encodeURIComponent(chat.id)}`}
+                    className={pathname === `/dashboard/chat/${chat.id}` ? "tnav-item active" : "tnav-item"}
+                    title={collapsed ? chat.title : undefined}>
+                    <span className="tnav-label">{chat.title}</span>
+                  </Link>
+                  <button type="button" className="tnav-chat-delete" onClick={() => removeChat(chat)} aria-label={`${t("Delete chat")}: ${chat.title}`} title={t("Delete chat")}>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </button>
+                </div>
+              ))}
+              {chatQuery.trim() && visibleChats.length === 0 && <p className="tnav-chat-empty">{t("No matching chats")}</p>}
+            </div>
+          )}
+
+          {NAV_LINKS.map(({ href, label, icon, items, badge, widget }) =>
+            items ? (
+              <div className="tnav-section" key={label}>
+                <button
+                  type="button"
+                  className="tnav-section-head"
+                  onClick={() => toggleSection(label)}
+                  aria-expanded={Boolean(open[label])}
+                  title={collapsed ? t(label) : undefined}
+                >
+                  <span className="tnav-icon">{icon}</span>
+                  <span className="tnav-label">{t(label)}</span>
+                  <span className="tnav-chevron" data-open={open[label] ? "true" : "false"}>
+                    {ChevronIcon}
+                  </span>
+                </button>
+                {/* Kept mounted and hidden rather than unmounted, so collapsing a
+                    section does not throw away the links' focus order. */}
+                <div className="tnav-items" hidden={!open[label]}>
+                  {items.map((item) =>
+                    item.widget ? (
+                      <button
+                        key={item.href}
+                        type="button"
+                        className={onDashboard(item.widget) ? "tnav-item on" : "tnav-item"}
+                        data-blocked={blocked === item.widget ? "true" : undefined}
+                        onClick={(e) => onWidgetClick(e, item.widget)}
+                        aria-pressed={onDashboard(item.widget)}
+                        title={collapsed ? t(item.label) : undefined}
+                      >
+                        <span className="tnav-icon">{item.icon}</span>
+                        <span className="tnav-label">{t(item.label)}</span>
+                        {item.badge && <span className="tnav-badge">{item.badge}</span>}
+                        {/* A dot rather than a tick: it marks the row without
+                            moving the label, and reads at icon-only width too. */}
+                        {onDashboard(item.widget) && <span className="tnav-dot" aria-hidden="true" />}
+                        {blocked === item.widget && <span className="tnav-full">{t("full")}</span>}
+                      </button>
+                    ) : (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={isActive(item.href) ? "tnav-item active" : "tnav-item"}
+                        title={collapsed ? t(item.label) : undefined}
+                      >
+                        <span className="tnav-icon">{item.icon}</span>
+                        <span className="tnav-label">{t(item.label)}</span>
+                        {item.badge && <span className="tnav-badge">{item.badge}</span>}
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+            ) : widget ? (
               <button
+                key={href}
                 type="button"
-                className="tnav-section-head"
-                onClick={() => toggleSection(label)}
-                aria-expanded={Boolean(open[label])}
+                className={onDashboard(widget) ? "tnav-item top on" : "tnav-item top"}
+                data-blocked={blocked === widget ? "true" : undefined}
+                onClick={(e) => onWidgetClick(e, widget)}
+                aria-pressed={onDashboard(widget)}
                 title={collapsed ? t(label) : undefined}
               >
                 <span className="tnav-icon">{icon}</span>
                 <span className="tnav-label">{t(label)}</span>
-                <span className="tnav-chevron" data-open={open[label] ? "true" : "false"}>
-                  {ChevronIcon}
-                </span>
+                {badge && <span className="tnav-badge">{badge}</span>}
+                {onDashboard(widget) && <span className="tnav-dot" aria-hidden="true" />}
+                {blocked === widget && <span className="tnav-full">{t("full")}</span>}
               </button>
-              {/* Kept mounted and hidden rather than unmounted, so collapsing a
-                  section does not throw away the links' focus order. */}
-              <div className="tnav-items" hidden={!open[label]}>
-                {items.map((item) =>
-                  item.widget ? (
-                    <button
-                      key={item.href}
-                      type="button"
-                      className={onDashboard(item.widget) ? "tnav-item on" : "tnav-item"}
-                      data-blocked={blocked === item.widget ? "true" : undefined}
-                      onClick={(e) => onWidgetClick(e, item.widget)}
-                      aria-pressed={onDashboard(item.widget)}
-                      title={collapsed ? t(item.label) : undefined}
-                    >
-                      <span className="tnav-icon">{item.icon}</span>
-                      <span className="tnav-label">{t(item.label)}</span>
-                      {item.badge && <span className="tnav-badge">{item.badge}</span>}
-                      {/* A dot rather than a tick: it marks the row without
-                          moving the label, and reads at icon-only width too. */}
-                      {onDashboard(item.widget) && <span className="tnav-dot" aria-hidden="true" />}
-                      {blocked === item.widget && <span className="tnav-full">{t("full")}</span>}
-                    </button>
-                  ) : (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={isActive(item.href) ? "tnav-item active" : "tnav-item"}
-                      title={collapsed ? t(item.label) : undefined}
-                    >
-                      <span className="tnav-icon">{item.icon}</span>
-                      <span className="tnav-label">{t(item.label)}</span>
-                      {item.badge && <span className="tnav-badge">{item.badge}</span>}
-                    </Link>
-                  )
-                )}
-              </div>
-            </div>
-          ) : widget ? (
-            <button
-              key={href}
-              type="button"
-              className={onDashboard(widget) ? "tnav-item top on" : "tnav-item top"}
-              data-blocked={blocked === widget ? "true" : undefined}
-              onClick={(e) => onWidgetClick(e, widget)}
-              aria-pressed={onDashboard(widget)}
-              title={collapsed ? t(label) : undefined}
-            >
-              <span className="tnav-icon">{icon}</span>
-              <span className="tnav-label">{t(label)}</span>
-              {badge && <span className="tnav-badge">{badge}</span>}
-              {onDashboard(widget) && <span className="tnav-dot" aria-hidden="true" />}
-              {blocked === widget && <span className="tnav-full">{t("full")}</span>}
-            </button>
-          ) : (
-            <Link
-              key={href}
-              href={href}
-              className={isActive(href) ? "tnav-item top active" : "tnav-item top"}
-              title={collapsed ? t(label) : undefined}
-            >
-              <span className="tnav-icon">{icon}</span>
-              <span className="tnav-label">{t(label)}</span>
-              {badge && <span className="tnav-badge">{badge}</span>}
-            </Link>
-          )
-        )}
-      </div>
+            ) : (
+              <Link
+                key={href}
+                href={href}
+                className={isActive(href) ? "tnav-item top active" : "tnav-item top"}
+                title={collapsed ? t(label) : undefined}
+              >
+                <span className="tnav-icon">{icon}</span>
+                <span className="tnav-label">{t(label)}</span>
+                {badge && <span className="tnav-badge">{badge}</span>}
+              </Link>
+            )
+          )}
+        </div>
 
-    </nav>
+        <div className="tnav-footer">
+          <SettingsMenu appearance={appearance} onAppearanceChange={onAppearanceChange} />
+          {session?.user && !course.session ? <AuthButtons /> : (
+            <button
+              className="tnav-item tnav-account"
+              type="button"
+              aria-label={course.session ? "Sign out" : "Login"}
+              title={course.session ? "Sign out" : "Login"}
+              disabled={!course.ready || course.pending}
+              onClick={course.authenticate}
+            >
+              <span className="tnav-icon">{AccountIcon}</span>
+              <span className="tnav-label">{course.session ? "Sign out" : "Login"}</span>
+            </button>
+          )}
+          {course.error && <p className="tnav-account-error" role="status">{course.error}</p>}
+        </div>
+      </nav>
+    </>
   );
 }

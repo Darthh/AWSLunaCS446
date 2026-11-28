@@ -132,14 +132,6 @@ const RankIcon = svg(
   </>
 );
 
-// A dollar sign inside a market-price ring: the SPY-only RSI strategy.
-const DollarIcon = svg(
-  <>
-    <circle cx="12" cy="12" r="9" {...stroke} />
-    <path d="M15.5 8.2c-.8-.8-1.9-1.2-3.3-1.2-1.8 0-3.2.9-3.2 2.3 0 3.7 6.4 1.7 6.4 5.4 0 1.5-1.4 2.5-3.4 2.5-1.5 0-2.8-.5-3.7-1.4M12 5v14" {...stroke} />
-  </>
-);
-
 // A four-pane grid: several charts at once rather than one at a time.
 const GridChartIcon = svg(
   <>
@@ -260,17 +252,14 @@ export const NAV_LINKS = [
       { href: "/stock/NVDA", label: "Stock quote", icon: CandleIcon, widget: "stockInfo" },
       { href: "/chart-metrics", label: "Charted metrics", icon: ScatterIcon, widget: "scatter" },
       { href: "/portfolio-comparison", label: "Portfolio comparison", icon: CompareIcon, widget: "portfolio" },
-      { href: "/regression-analysis", label: "Regression analysis", icon: ScatterIcon, widget: "regression" },
       { href: "/graphs/historical", label: "Historical metrics", icon: MultiplesIcon, widget: "valuation" },
       { href: "/graphs/comparison", label: "Company comparison", icon: CompareLinesIcon, widget: "valuationCompare" },
-      { href: "/rsi-le", label: "Live chart", icon: DollarIcon },
     ],
   },
   {
     label: "Research tools",
     icon: ToolsIcon,
     items: [
-      { href: "/dashboard/cs446", label: "Company filings", icon: ScreenerIcon },
       { href: "/maps", label: "Stock maps", icon: MapIcon, widget: "maps" },
       { href: "/supply-chain", label: "Supply chain", icon: ChainIcon, widget: "supplyChain" },
       { href: "/screener", label: "Stock screener", icon: ScreenerIcon, widget: "screener" },
@@ -278,8 +267,6 @@ export const NAV_LINKS = [
       { href: "/earnings-calendar", label: "Earnings calendar", icon: CalendarIcon, widget: "earnings" },
       { href: "/market-cap", label: "Companies by market cap", icon: RankIcon, widget: "marketCap" },
       { href: "/company-world-map", label: "Company world map", icon: WorldMapIcon, widget: "worldMap" },
-      { href: "/dashboard#fear-greed", label: "Market sentiment", icon: DashboardIcon, widget: "gauge" },
-      { href: "/dashboard#upcoming-events", label: "Upcoming events", icon: CalendarIcon, widget: "events" },
       { href: "/dashboard#popular-stocks", label: "Most popular stocks", icon: HotIcon, widget: "popular" },
     ],
   },

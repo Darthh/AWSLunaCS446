@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { clearCourseSession, fetchCourse, restoreCourseSession, signInToCourse, signOutOfCourse } from "./courseSession.mjs";
+import { useCourseAccount } from "./CourseAccount";
+import { fetchCourse } from "./courseSession.mjs";
 import styles from "./CourseResearch.module.css";
 
 const defaultQuestion = "Summarize the latest reported annual results and how they changed from the prior year.";
@@ -13,8 +14,11 @@ function Source({ children, href }) {
 }
 
 export default function CourseResearch() {
-  const [session, setSession] = useState(null);
-  const [ready, setReady] = useState(false);
+  const { session, ready, invalidate } = useCourseAccount();
+  return <ResearchWorkspace key={session ? "signed-in" : "signed-out"} session={session} ready={ready} invalidate={invalidate} />;
+}
+
+function ResearchWorkspace({ session, ready, invalidate }) {
   const [query, setQuery] = useState("");
   const [matches, setMatches] = useState([]);
   const [watchlist, setWatchlist] = useState([]);
@@ -24,35 +28,15 @@ export default function CourseResearch() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const currentSearch = useRef(null);
-  const restoring = useRef(null);
 
   const onError = useCallback((error) => {
     if (error.name === "AbortError") return;
     if (error.status === 401) {
-      clearCourseSession();
-      setSession(null);
-      setMatches([]);
-      setWatchlist([]);
-      setResearch(null);
-      setAnswer(null);
-      setStatus("Your session expired. Sign in to continue.");
+      invalidate();
     } else {
       setStatus(error.message);
     }
-  }, []);
-
-  useEffect(() => {
-    let mounted = true;
-    restoring.current ??= restoreCourseSession();
-    restoring.current.then((value) => {
-      if (mounted) setSession(value);
-    }).catch((error) => {
-      if (mounted) onError(error);
-    }).finally(() => {
-      if (mounted) setReady(true);
-    });
-    return () => { mounted = false; };
-  }, [onError]);
+  }, [invalidate]);
 
   useEffect(() => {
     if (!session) return;
@@ -61,23 +45,6 @@ export default function CourseResearch() {
       .then(({ companies }) => setWatchlist(companies)).catch(onError);
     return () => controller.abort();
   }, [session, onError]);
-
-  async function authenticate() {
-    try {
-      if (session) {
-        setSession(null);
-        setWatchlist([]);
-        setResearch(null);
-        setMatches([]);
-        setAnswer(null);
-        await signOutOfCourse();
-      } else {
-        await signInToCourse();
-      }
-    } catch (error) {
-      onError(error);
-    }
-  }
 
   async function openCompany(company, signal) {
     setResearch(null);
@@ -155,12 +122,9 @@ export default function CourseResearch() {
           <h1 className="watchlist-title">Company filings</h1>
           <p className="watchlist-sub">Research reported fundamentals and recent SEC filings.</p>
         </div>
-        <button className="watchlist-tape-btn" type="button" disabled={!ready || busy} onClick={authenticate}>
-          {session ? "Sign out of filings" : "Sign in"}
-        </button>
       </div>
       {status && <p className="watchlist-sub" role="status">{status}</p>}
-      {!session && !status && <p className="watchlist-sub">{ready ? "Sign in to search issuers, save a watchlist, and ask Luna." : "Checking sign-in…"}</p>}
+      {!session && !status && <p className="watchlist-sub">{ready ? "Sign in from the sidebar to search issuers, save a watchlist, and ask Luna." : "Checking sign-in…"}</p>}
       {session && (
         <div className={styles.workspace}>
           <section className="whatif-card">

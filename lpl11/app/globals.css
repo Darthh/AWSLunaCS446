@@ -14178,23 +14178,20 @@ html:is(
    site grew out of is still a setting. */
 
 html[data-layout="terminal"] {
-  /* The rails stick under the top bar, so its height is a real measurement
-     rather than a guess - it is what both rails offset by and subtract from
-     their own height. Kept in one place so a change to the bar's padding does
-     not silently misalign them. */
-  --header-h: 48px;
-  --tnav-w: 210px;
+  --header-h: 0px;
+  --tnav-w: 224px;
   --tnav-w-collapsed: 48px;
   --trail-w: 42px;
-  --row-h: 26px;
+  --row-h: 30px;
 }
 
 .terminal-shell {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) var(--trail-w);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 0;
-  min-height: calc(100vh - var(--header-h, 56px));
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* The page itself. `minmax(0, 1fr)` above is what lets a wide table scroll
@@ -14213,28 +14210,19 @@ html[data-layout="terminal"] .layout {
   gap: 8px;
 }
 
-/* The top bar is pinned in the terminal: the search and account controls are
-   part of the workspace, not part of the page that scrolls away from you. */
-html[data-layout="terminal"] header.site {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  height: var(--header-h);
-  padding: 0 12px;
-}
-
 /* ── Navigation rail ─────────────────────────────────────────────────────── */
 .tnav {
   position: sticky;
-  top: var(--header-h, 56px);
+  top: 0;
   width: var(--tnav-w);
-  height: calc(100vh - var(--header-h, 56px));
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--panel);
   border-right: 1px solid var(--border);
   font-size: 0.78rem;
-  transition: width 0.12s ease;
+  z-index: 20;
 }
 .tnav[data-collapsed="true"] {
   width: var(--tnav-w-collapsed);
@@ -14243,8 +14231,7 @@ html[data-layout="terminal"] header.site {
    display so the transition has something to animate against. */
 .tnav[data-collapsed="true"] .tnav-label,
 .tnav[data-collapsed="true"] .tnav-chevron,
-.tnav[data-collapsed="true"] .tnav-badge,
-.tnav[data-collapsed="true"] .tnav-collapse-label {
+.tnav[data-collapsed="true"] .tnav-badge {
   display: none;
 }
 
@@ -14252,16 +14239,7 @@ html[data-layout="terminal"] header.site {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding-bottom: 12px;
-}
-
-/* Luna alternates navigation rows within each group. */
-html[data-theme="luna"] :is(
-  .tnav-scroll > .tnav-item:nth-child(even of .tnav-item),
-  .tnav-items > .tnav-item:nth-child(even),
-  .tnav-chat-row:nth-child(even of .tnav-chat-row) .tnav-item
-):not(.active):not(.on):not(:hover):not([data-blocked="true"]) {
-  background: #F8F6F9;
+  padding: 6px 8px 12px;
 }
 
 .tnav-collapse,
@@ -14283,7 +14261,6 @@ html[data-theme="luna"] :is(
   white-space: nowrap;
 }
 .tnav-collapse {
-  border-bottom: 1px solid var(--border);
   min-height: 34px;
   color: var(--text-soft);
 }
@@ -14810,19 +14787,6 @@ html[data-layout="terminal"] .down {
 }
 html[data-layout="terminal"] .flat {
   color: var(--text-soft);
-}
-
-/* Below the breakpoint there is no room for three columns, so the rails fold
-   away and the page is the page again - the same content, no horizontal
-   scrolling to reach it. */
-@media (max-width: 1100px) {
-  .terminal-shell {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .tnav,
-  .trail {
-    display: none;
-  }
 }
 
 /* ── Terminal density ──────────────────────────────────────────────────────
@@ -17055,11 +17019,11 @@ a.cmp-ticker:hover {
 .brand-mark-dark-surface .brand-mark-image-light {
   display: block;
 }
-html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="ocean"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="ume"], [data-theme="organs"]) header.site .brand-mark-image-dark,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="ocean"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="ume"], [data-theme="organs"]) :is(header.site, .tnav-brand) .brand-mark-image-dark,
 html[data-theme="luna"] header.site .brand-mark-image-dark {
   display: none;
 }
-html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="ocean"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="ume"], [data-theme="organs"]) header.site .brand-mark-image-light,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="ocean"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="ume"], [data-theme="organs"]) :is(header.site, .tnav-brand) .brand-mark-image-light,
 html[data-theme="luna"] header.site .brand-mark-image-light {
   display: block;
 }

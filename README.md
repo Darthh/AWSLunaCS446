@@ -9,7 +9,7 @@ Search a public company by name or ticker, read its SEC filings and annual funda
 
 ## Demo
 
-1. Open Luna Terminal and choose **Research tools → Company filings → Sign in**. Cognito accounts are created by the project owner. For a newly provisioned account, choose **Forgot your password?**, receive the code by email, and set a password.
+1. Open the live class demo linked above and choose **Login** at the bottom of the sidebar. Cognito accounts are created by the project owner. For a newly provisioned account, choose **Forgot your password?**, receive the code by email, and set a password.
 2. Search for **AAPL**. Open a filing link or inspect the annual revenue history.
 3. Select **Save to watchlist**. Sign out and back in to show the saved ticker persists.
 4. Choose **Ask Luna** with the suggested question, then follow a numbered source link to EDGAR.
@@ -29,7 +29,7 @@ npm test
 npm start
 ```
 
-Open [the original Luna chat](http://localhost:3000/dashboard/chat) or [Company filings](http://localhost:3000/dashboard/cs446). Localhost runs the imported Luna Next.js app with its original pages, fonts, themes, and navigation. Company filings is added under Research tools and uses the class AWS backend.
+Open [Luna chat](http://localhost:3000/dashboard/chat) or the [class research demo](http://localhost:3000/dashboard/cs446). The terminal uses one left sidebar for navigation, stock search, settings, and sign-in. The class research demo uses the AWS backend.
 
 ## AWS deployment
 
@@ -56,4 +56,4 @@ Keep the report and experiment files. Run `./scripts/teardown.ps1 -AccountId YOU
 
 ## Luna-LPL11 provenance
 
-`lpl11/` was imported from [Darthh/Luna-LPL11-Hackathon](https://github.com/Darthh/Luna-LPL11-Hackathon) at `80a6abdfbfd9172a62ff240fe9f92058ae49f8ed`. It retains its MIT license, existing Next.js app, and workshop documentation. The class changes extend its navigation with Company filings and reuse the original OpenNext build for the independent class stack.
+`lpl11/` was imported from [Darthh/Luna-LPL11-Hackathon](https://github.com/Darthh/Luna-LPL11-Hackathon) at `80a6abdfbfd9172a62ff240fe9f92058ae49f8ed`. It retains its MIT license, existing Next.js app, and workshop documentation. The class build adds the SEC research route and reuses the original OpenNext build for the independent AWS stack.

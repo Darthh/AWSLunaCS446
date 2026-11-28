@@ -59,31 +59,44 @@ export default function SettingsMenu({ appearance, onAppearanceChange }) {
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
+  const triggerRef = useRef(null);
 
   useEffect(() => {
     if (!open) return;
     function onClickAway(e) {
       if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false);
     }
+    function onEscape(e) {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
     document.addEventListener("mousedown", onClickAway);
-    return () => document.removeEventListener("mousedown", onClickAway);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("mousedown", onClickAway);
+      document.removeEventListener("keydown", onEscape);
+    };
   }, [open]);
 
   return (
     <div className="settings-menu" ref={menuRef}>
       <button
         type="button"
-        className="theme-toggle"
+        className="tnav-item tnav-settings-trigger"
+        ref={triggerRef}
         onClick={() => setOpen((v) => !v)}
         aria-label="Settings"
         aria-expanded={open}
+        aria-controls="terminal-settings"
         title="Settings"
       >
-        <GearIcon />
-        <span className="theme-toggle-label">Settings</span>
+        <span className="tnav-icon" aria-hidden="true"><GearIcon /></span>
+        <span className="tnav-label">Settings</span>
       </button>
       {open && (
-        <div className="settings-panel">
+        <section className="settings-panel" id="terminal-settings" aria-label="Settings">
           <ProfileSettings />
           <h3>Appearance</h3>
           {/* Nineteen palettes is too many for one flat list, so they're
@@ -151,7 +164,7 @@ export default function SettingsMenu({ appearance, onAppearanceChange }) {
               Sign out
             </button>
           )}
-        </div>
+        </section>
       )}
     </div>
   );

@@ -130,7 +130,7 @@ export default function RootLayout({ children }) {
         <a href="#content" className="skip-link">
           Skip to content
         </a>
-        <AuthSessionProvider>
+        <AuthSessionProvider enabled={Boolean(process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET)}>
           <WatchlistProvider>
             <LanguageProvider>
               <PageChrome>{children}</PageChrome>

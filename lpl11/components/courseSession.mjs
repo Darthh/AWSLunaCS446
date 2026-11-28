@@ -25,7 +25,7 @@ const random = () => base64url(crypto.getRandomValues(new Uint8Array(32)));
 
 export async function restoreCourseSession() {
   const query = new URLSearchParams(location.search);
-  if (!query.has("code") && !query.has("error")) {
+  if (location.pathname !== "/dashboard/cs446" || (!query.has("code") && !query.has("error"))) {
     const previous = read(sessionKey);
     return previous?.expires > Date.now() ? previous : null;
   }
