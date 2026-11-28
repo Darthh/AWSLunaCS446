@@ -35,7 +35,7 @@
   --radius-pill: 999px;
 
   /* Shadows are mixed out of the theme's own background, so a card on the
-     sepia theme casts a warm shadow and one on ocean casts a cold one. No
+     sepia theme casts a warm shadow and one on midnight casts a cool one. No
      pure-black shadow anywhere. Defined once here; every theme inherits it
      because it resolves against whatever --bg is in scope. */
   --shadow-tint: color-mix(in srgb, var(--bg) 45%, #000);
@@ -58,13 +58,11 @@
    derived because CSS cannot branch on a custom property's lightness. */
 html[data-theme="dark"],
 html[data-theme="midnight"],
-html[data-theme="ocean"],
 html[data-theme="terminal"],
 html[data-theme="neon"],
 html[data-theme="bloomberg"],
 html[data-theme="cyberpunk"],
 html[data-theme="retrowave"],
-html[data-theme="ume"],
 html[data-theme="organs"] {
   color-scheme: dark;
 }
@@ -162,33 +160,6 @@ html[data-theme="midnight"] {
   --bg-effect-color: #ffffff;
   --bg-effect-intensity: 0.5;
 }
-html[data-theme="ocean"] {
-  --bg: #0b1a2c;
-  --panel: #0f2338;
-  --border: #1e5074;
-  --text: #cfe8f5;
-  --text-soft: #7fa9c4;
-  --accent: #2b8fd1;
-  --fg-line: #7dd3fc;
-  --price-line: #ff8f6b;
-  --grid: #16324a;
-  --chip-bg: #102842;
-  --hover-bg: #132c48;
-  --code-bg: #102842;
-  --overlay-bg: rgba(11, 26, 44, 0.78);
-  --tick-color: #7fa9c4;
-  --tooltip-bg: #0f2338;
-  --tooltip-text: #cfe8f5;
-  --tooltip-border: #1e5074;
-  --switch-track-bg: #1e5074;
-  --watermark-color: rgba(127, 169, 196, 0.2);
-  --marker-color: #cfe8f5;
-  --needle-color: #cfe8f5;
-  --gauge-inactive-band: #102842;
-  --gauge-inactive-text: #7fa9c4;
-  --gauge-active-text: #0b1a2c;
-  --gauge-tick-text: #7fa9c4;
-}
 html[data-theme="terminal"] {
   --bg: #0a0e0a;
   --panel: #0f140f;
@@ -248,6 +219,37 @@ html[data-theme="neon"] {
   --gauge-tick-text: #b48ede;
 }
 /* Warm paper: the one light theme that isn't clinical white. */
+/* Christmas pairs a frosted background with evergreen text and cranberry controls. */
+html[data-theme="christmas"] {
+  --bg: #eaf3ee;
+  --panel: #fffdf8;
+  --border: #b9cdbf;
+  --text: #1b342b;
+  --text-soft: #495f55;
+  --accent: #a02b3f;
+  --fg-line: #23634d;
+  --price-line: #a02b3f;
+  --grid: #d7e2d8;
+  --chip-bg: #f2f6f0;
+  --hover-bg: #e9f0e7;
+  --code-bg: #ecf1eb;
+  --overlay-bg: #eaf3eec9;
+  --tick-color: #54695b;
+  --tooltip-bg: #fffdf8;
+  --tooltip-text: #1b342b;
+  --tooltip-border: #b9cdbf;
+  --switch-track-bg: #b9cdbf;
+  --watermark-color: #55725f32;
+  --marker-color: #1b342b;
+  --needle-color: #1b342b;
+  --gauge-inactive-band: #dce8de;
+  --gauge-inactive-text: #495f55;
+  --gauge-active-text: #1b342b;
+  --gauge-tick-text: #495f55;
+  --snow-glow: #bfd8c9;
+  --snow-dusk: #efded0;
+}
+
 html[data-theme="sepia"] {
   --bg: #f4ecdf;
   --panel: #fdf8ef;
@@ -410,16 +412,6 @@ html[data-theme="retrowave"] {
   --price-line: #ff9e4f;
   --bg-effect-color: #e94560;
 }
-html[data-theme="ume"] {
-  --bg: #2b1b2e;
-  --panel: #1e1420;
-  --border: #6c4675;
-  --text: #f5c2e7;
-  --accent: #f5a0c0;
-  --fg-line: #8fd3f4;
-  --price-line: #f7b267;
-  --bg-effect-color: #f5a0c0;
-}
 html[data-theme="organs"] {
   --bg: #0a0406;
   --panel: #15080a;
@@ -438,7 +430,6 @@ html[data-theme="lavender"],
 html[data-theme="cute"],
 html[data-theme="cyberpunk"],
 html[data-theme="retrowave"],
-html[data-theme="ume"],
 html[data-theme="organs"] {
   --text-soft: color-mix(in srgb, var(--text) 58%, var(--bg));
   --grid: color-mix(in srgb, var(--border) 50%, var(--bg));
@@ -491,6 +482,19 @@ html[data-pattern="dots"] body {
   background-size: 20px 20px;
   background-attachment: fixed;
 }
+html[data-pattern="snow"] body {
+  background-image:
+    radial-gradient(circle, #fffc 1px, transparent 1.7px),
+    radial-gradient(circle, #fffe 1.6px, transparent 2.5px),
+    radial-gradient(circle, #fff9 2px, transparent 3.2px),
+    radial-gradient(ellipse at 88% 4%, var(--snow-glow, transparent), transparent 66%),
+    radial-gradient(ellipse at 36% 92%, var(--snow-dusk, transparent), transparent 64%);
+  background-size: 43px 57px, 101px 133px, 179px 151px, 100% 100%, 100% 100%;
+  background-position: 9px 3px, 16px 31px, 62px 17px, center, center;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
 html[data-pattern="synapse"] body {
   background-image: linear-gradient(
       color-mix(in srgb, var(--bg-effect-color, var(--accent)) calc(14% * var(--bg-effect-intensity)), transparent) 1px,
@@ -3468,13 +3472,11 @@ body:has(.cwm-shell) .site-footer {
 }
 html[data-theme="dark"] .cwm-shell,
 html[data-theme="midnight"] .cwm-shell,
-html[data-theme="ocean"] .cwm-shell,
 html[data-theme="terminal"] .cwm-shell,
 html[data-theme="bloomberg"] .cwm-shell,
 html[data-theme="cyberpunk"] .cwm-shell,
 html[data-theme="retrowave"] .cwm-shell,
 html[data-theme="neon"] .cwm-shell,
-html[data-theme="ume"] .cwm-shell,
 html[data-theme="organs"] .cwm-shell {
   --cwm-tile-filter: grayscale(1) invert(.91) sepia(.12) hue-rotate(145deg) saturate(.68) brightness(.5);
   --cwm-map-shade: color-mix(in srgb, var(--bg) 42%, transparent);
@@ -13961,25 +13963,21 @@ button:disabled:focus-visible {
 html:is(
   [data-theme="dark"],
   [data-theme="midnight"],
-  [data-theme="ocean"],
   [data-theme="terminal"],
   [data-theme="bloomberg"],
   [data-theme="cyberpunk"],
   [data-theme="retrowave"],
   [data-theme="neon"],
-  [data-theme="ume"],
   [data-theme="organs"]
 ) .lilo-logo-light { display: none; }
 html:is(
   [data-theme="dark"],
   [data-theme="midnight"],
-  [data-theme="ocean"],
   [data-theme="terminal"],
   [data-theme="bloomberg"],
   [data-theme="cyberpunk"],
   [data-theme="retrowave"],
   [data-theme="neon"],
-  [data-theme="ume"],
   [data-theme="organs"]
 ) .lilo-logo-dark { display: block; }
 .lilo-launcher-label {
@@ -16901,11 +16899,11 @@ a.cmp-ticker:hover {
 .brand-mark-dark-surface .brand-mark-image-light {
   display: block;
 }
-html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="ocean"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="ume"], [data-theme="organs"]) :is(header.site, .tnav-brand) .brand-mark-image-dark,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="organs"]) :is(header.site, .tnav-brand) .brand-mark-image-dark,
 html[data-theme="luna"] header.site .brand-mark-image-dark {
   display: none;
 }
-html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="ocean"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="ume"], [data-theme="organs"]) :is(header.site, .tnav-brand) .brand-mark-image-light,
+html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="terminal"], [data-theme="neon"], [data-theme="bloomberg"], [data-theme="cyberpunk"], [data-theme="retrowave"], [data-theme="organs"]) :is(header.site, .tnav-brand) .brand-mark-image-light,
 html[data-theme="luna"] header.site .brand-mark-image-light {
   display: block;
 }

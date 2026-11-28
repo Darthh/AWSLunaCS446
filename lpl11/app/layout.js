@@ -1,6 +1,4 @@
 import "./globals.css";
-import "./halloween.css";
-import "./padres.css";
 import "./sidebar.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
@@ -104,8 +102,13 @@ var t=localStorage.getItem(K.theme);
 /* The Luna palette shipped as "lpl" first. Without this line anyone who
    picked it then would silently land on the default instead. */
 if(t==='lpl'||t==='light'){t='luna';localStorage.setItem(K.theme,t);}
-if(T.indexOf(t)===-1)t=X.theme;d.dataset.theme=t;
-var p=localStorage.getItem(K.pattern);if(P.indexOf(p)===-1)p=TP[t]||'none';d.dataset.pattern=p;
+var knownTheme=T.indexOf(t)!==-1;
+var savedPattern=localStorage.getItem(K.pattern);
+var p=P.indexOf(savedPattern)!==-1?savedPattern:knownTheme?(TP[t]||X.pattern):X.pattern;
+d.dataset.theme=knownTheme?t:X.theme;
+d.dataset.pattern=p;
+if(t!==null&&!knownTheme)localStorage.setItem(K.theme,X.theme);
+if(savedPattern!==null&&savedPattern!==p)localStorage.setItem(K.pattern,p);
 var f=localStorage.getItem(K.font);if(!F[f])f=X.font;d.style.setProperty('--font-ui',F[f]);
 var n=localStorage.getItem(K.density);if(D.indexOf(n)===-1)n=X.density;d.dataset.density=n;
 var w=localStorage.getItem(K.weight);if(W.indexOf(w)===-1)w=X.weight;d.dataset.weight=w;

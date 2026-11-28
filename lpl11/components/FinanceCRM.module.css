@@ -13,7 +13,7 @@
   --crm-danger: color-mix(in srgb, #ce4444 65%, var(--text));
   color-scheme: light;
 }
-:global(html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="ocean"], [data-theme="bloomberg"], [data-theme="ume"])) :is(.crm, .drawer) {
+:global(html:is([data-theme="dark"], [data-theme="midnight"], [data-theme="bloomberg"])) :is(.crm, .drawer) {
   color-scheme: dark;
 }
 .crm {

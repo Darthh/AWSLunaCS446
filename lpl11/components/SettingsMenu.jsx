@@ -99,8 +99,6 @@ export default function SettingsMenu({ appearance, onAppearanceChange }) {
         <section className="settings-panel" id="terminal-settings" aria-label="Settings">
           <ProfileSettings />
           <h3>Appearance</h3>
-          {/* Nineteen palettes is too many for one flat list, so they're
-              grouped by how light or loud they are. */}
           <div className="opt">
             <span>Theme</span>
             <select

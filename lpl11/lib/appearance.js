@@ -9,7 +9,7 @@ export const THEME_GROUPS = [
       ["luna", "Luna"],
       ["sepia", "Sepia"],
       ["lavender", "Lavender"],
-      ["padres", "Padres"],
+      ["christmas", "Christmas"],
     ],
   },
   {
@@ -17,10 +17,7 @@ export const THEME_GROUPS = [
     themes: [
       ["dark", "Dark"],
       ["midnight", "Midnight"],
-      ["ocean", "Ocean"],
       ["bloomberg", "Bloomberg"],
-      ["ume", "Ume"],
-      ["halloween", "Halloween"],
     ],
   },
 ];
@@ -37,7 +34,7 @@ export const PATTERNS = [
   ["petals", "Petals"],
   ["sparkles", "Sparkles"],
   ["embers", "Embers"],
-  ["haunted", "Haunted night"],
+  ["snow", "Snow"],
 ];
 
 // Each theme's background is a choice the palette was designed around, so
@@ -45,15 +42,12 @@ export const PATTERNS = [
 export const THEME_PATTERN = {
   sepia: "dots",
   lavender: "petals",
+  christmas: "snow",
   luna: "dots",
   // Dark keeps the star field from the pre-terminal site for people who select it.
   dark: "constellations",
   midnight: "rain",
-  ocean: "constellations",
-  ume: "petals",
   bloomberg: "none",
-  halloween: "haunted",
-  padres: "none",
 };
 
 export const FONTS = {

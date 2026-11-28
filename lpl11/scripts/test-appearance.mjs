@@ -19,8 +19,6 @@ import {
 } from "../lib/appearance.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Palettes live in globals.css or in a theme's own stylesheet beside it
-// (app/padres.css); the root layout imports both.
 const css = readdirSync(join(root, "app"))
   .filter((f) => f.endsWith(".css"))
   .map((f) => readFileSync(join(root, "app", f), "utf8"))
@@ -80,7 +78,12 @@ assert.ok(!Object.hasOwn(THEME_PATTERN, "cyberpunk"), "Cyberpunk has no theme pa
 assert.ok(!Object.hasOwn(THEME_PATTERN, "retrowave"), "Retrowave has no theme pattern");
 assert.ok(!Object.hasOwn(THEME_PATTERN, "neon"), "Neon has no theme pattern");
 assert.ok(!Object.hasOwn(THEME_PATTERN, "organs"), "Organs has no theme pattern");
-assert.ok(THEME_GROUPS.find((group) => group.label === "Dark")?.themes.some(([value]) => value === "ume"), "Ume belongs in the Dark group");
+for (const theme of ["halloween", "ume", "padres", "ocean"]) {
+  assert.ok(!THEMES.includes(theme), theme + " is no longer selectable");
+  assert.ok(!css.includes('data-theme="' + theme + '"'), theme + " has no remaining palette rules");
+}
+assert.ok(!patternNames.includes("haunted"), "Haunted night was removed with Halloween");
+assert.equal(THEME_PATTERN.christmas, "snow");
 
 // The defaults have to be selectable, or the settings menu opens on a value
 // its own dropdown doesn't contain.
