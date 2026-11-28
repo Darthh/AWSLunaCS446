@@ -43,7 +43,7 @@ Company research often requires switching between filing databases, watchlists, 
 | Company search | Look up an issuer by ticker or name, compare fiscal-year revenue, and open dated SEC filings. |
 | Private watchlist | Add and remove saved companies. DynamoDB stores one entry per user and ticker so repeat saves are idempotent. |
 | Sourced research answers | **Ask Luna** uses Amazon Nova Micro with retrieved EDGAR facts and numbered SEC links. |
-| Terminal chat | The separate [Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) offers GPT-OSS 120B and Claude Sonnet 4.6 through Bedrock, with Ollama and compatible endpoints under **Local hosted**. **Web search** uses the standalone AgentCore API and shows links to its sources. |
+| Terminal chat | GPT-OSS 120B and Claude Sonnet 4.6 run through Bedrock, with Ollama and compatible endpoints under **Local hosted**. **Web search** uses Amazon Bedrock AgentCore Web Search and displays up to six numbered source links with site icons. [Open Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) |
 | Reproducible AWS deployment | One CloudFormation stack defines the class infrastructure. Scripts package the original Luna-LPL11 interface with OpenNext and deploy the separate research Lambda. |
 | Measured performance | A three-run AWS experiment compares warm DynamoDB cache hits with direct EDGAR retrieval. |
 
@@ -60,6 +60,7 @@ Company research often requires switching between filing databases, watchlists, 
 | AWS Lambda | Hosts the Next.js terminal through OpenNext and runs the class research API in a separate function. Both run on demand for the intermittent demo workload. |
 | Amazon DynamoDB | On-demand capacity suits small key-based reads and writes. The table stores user-scoped watchlists, six-hour research cache entries, and atomic AI usage counters. |
 | Amazon Bedrock | Provides managed inference without hosting a model server. The research Lambda uses Nova Micro for short filing summaries. The terminal Lambda uses its execution role to call GPT and Claude. |
+| Amazon Bedrock AgentCore Web Search | The terminal Lambda uses its IAM execution role to call `InvokeWebSearch` on the AWS-managed `web-search.v1` tool. Luna passes the retrieved excerpts to the selected chat model as evidence. [AgentCore Web Search documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html) |
 | Amazon CloudWatch | Captures request IDs, status, latency, cache outcomes, and AI token usage for troubleshooting. The class log groups retain logs for seven days. |
 | AWS CloudFormation | Versions the infrastructure in source control and groups the class resources so they can be redeployed or removed together. |
 | AWS Budgets | The existing monthly and class lab alerts provide spending visibility outside the class stack. |
@@ -75,6 +76,8 @@ The research handler requires a Cognito **access token** and derives the watchli
 
 The recorded AWS smoke test verified that unauthenticated calls and ID tokens were rejected, two Cognito accounts had isolated watchlists, repeated saves produced one entry, and the Bedrock answer included citations. The observed AAPL response reported about **$478.8 billion** in fiscal 2026 revenue versus **$416.2 billion** in fiscal 2025. [Live smoke evidence](docs/results/terminal-smoke.json) · [Apple fiscal 2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm)
 
+To try web search, open **New chat**, enable **Web search**, and ask “What did NVIDIA report in its latest earnings?” Open a numbered link in the answer’s **Sources** list to review the original page. [Open New chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat)
+
 ## Data sources and cost controls
 
 The class research API reads the SEC’s public EDGAR submissions and XBRL company facts endpoints without an API key. Luna identifies its application and contact in the request user agent, fetches at most two SEC resources on a cache miss, and reuses normalized facts for six hours. The SEC publishes a fair-access maximum of 10 automated requests per second. [EDGAR API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC fair-access guidance](https://www.sec.gov/about/webmaster-frequently-asked-questions) · [SEC reuse policy](https://www.sec.gov/about/privacy-information)
@@ -86,7 +89,7 @@ The separate terminal chat uses the inherited Yahoo Finance quote feed for stock
 | Research requests | API Gateway limits the research route to 2 requests per second with a burst of 2. A warm cache avoids the two SEC calls. |
 | Research AI | 5 answers per Cognito user per UTC day. Each Nova Micro call has a 360-token output limit and a 12-second deadline. |
 | Shared AI allowance | 30 AI requests per UTC day across the class research API and terminal chat combined. |
-| Web search | The terminal Lambda uses its execution role and a separate DynamoDB allowance of 30 searches per UTC day. AWS provides 5,000 free AgentCore searches per month. [AWS search allowance](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-agentcore-free-web-search-queries/) |
+| Web search | A separate DynamoDB counter caps the class deployment at 30 searches per UTC day. AWS includes 5,000 free AgentCore web searches per month, shared across supported Regions and accounts in an AWS organization. [AWS search allowance](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-agentcore-free-web-search-queries/) |
 | Budget alerts | The $1 monthly budget and separate $5 class lab budget were verified for the report. The alerts remain outside the CloudFormation stack. |
 | Cleanup | Remove the class stack and its artifact bucket after the demo using the [teardown steps](#aws-deployment-and-teardown). |
 
