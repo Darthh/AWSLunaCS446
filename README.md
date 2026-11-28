@@ -1,28 +1,133 @@
-# Luna Terminal | CS 446 AWS final project
+<p align="center">
+  <img src="lpl11/public/brand/luna-icon-256.png" alt="Luna Terminal crescent moon logo" width="112">
+</p>
 
-Search a public company by name or ticker, read its SEC filings and annual fundamentals, save it to a private watchlist, and ask Luna a research question with source links.
+<h1 align="center">Luna Terminal</h1>
 
-- [Live class demo](https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446)
-- [System design and experiment report](docs/REPORT.md)
-- [System design and experiment report PDF](output/pdf/Patrick_Valdivia_CS446_Final_Project_Report.pdf)
-- [Raw experiment results](docs/results/latency.csv) and [live AWS terminal verification](docs/results/terminal-smoke.json)
+<p align="center"><strong>An AI-powered financial research workspace on AWS.</strong><br>Search a company, save it to a private watchlist, and ask a question with sources.</p>
 
-## Demo
+<p align="center">
+  <a href="https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446"><img src="https://img.shields.io/badge/AWS-Class_demo-1b5faa" alt="AWS class demo"></a>
+  <a href="output/pdf/Patrick_Valdivia_CS446_Final_Project_Report.pdf"><img src="https://img.shields.io/badge/CS_446-Final_report-1b5faa" alt="CS 446 final report"></a>
+  <a href="lpl11/LICENSE"><img src="https://img.shields.io/badge/Luna--LPL11-MIT-1b5faa" alt="MIT license for the imported Luna-LPL11 terminal"></a>
+</p>
 
-1. Open the live class demo linked above and choose **Login** at the bottom of the sidebar. Cognito accounts are created by the project owner. For a newly provisioned account, choose **Forgot your password?**, receive the code by email, and set a password.
-2. Search for **AAPL**. Open a filing link or inspect the annual revenue history.
-3. Select **Save to watchlist**. Sign out and back in to show the saved ticker persists.
-4. Choose **Ask Luna** with the suggested question, then follow a numbered source link to EDGAR.
+Built for **CS 446 Cloud Computing, Fall 2026** by Patrick Valdivia. The class workflow runs on AWS in `us-east-1`. It uses SEC filings and reported financials to help students, individual investors, and independent advisors research a company in one place.
 
-The catalog includes eight example companies. The class build uses public issuer disclosures and annual fundamentals. Exchange price charts, market-wide sentiment, external news feeds, portfolio performance comparisons, and subscriptions are proposals for a later release.
+[Live class demo](https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446) · [Final report PDF](output/pdf/Patrick_Valdivia_CS446_Final_Project_Report.pdf) · [Report source](docs/REPORT.md) · [Canvas rubric](https://csusm.instructure.com/courses/51735/assignments/925384)
 
-## Source and data terms
+## Contents
 
-Luna calls the SEC's public XBRL company facts and submissions APIs from Lambda. The APIs require no data key. The class build displays dated numeric facts and links to filings. It uses its declared application and contact in the request user agent, caps API traffic, and caches company responses for six hours. The SEC publishes public-information reuse guidance and limits automated access to 10 requests per second across the user's machines. [EDGAR API guide](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC reuse and access policy](https://www.sec.gov/about/privacy-information) · [SEC fair-access FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions)
+- [Why Luna Terminal exists](#why-luna-terminal-exists)
+- [What the project implements](#what-the-project-implements)
+- [Architecture and trust boundaries](#architecture-and-trust-boundaries)
+- [Demo walkthrough](#demo-walkthrough)
+- [Data sources and cost controls](#data-sources-and-cost-controls)
+- [Experiment design and data collection](#experiment-design-and-data-collection)
+- [Results and interpretation](#results-and-interpretation)
+- [Getting started](#getting-started)
+- [AWS deployment and teardown](#aws-deployment-and-teardown)
+- [Changes from the proposal](#changes-from-the-proposal)
+- [Repository map and license](#repository-map-and-license)
+- [AI-use disclosure](#ai-use-disclosure)
 
-The general Luna chat also uses the inherited Yahoo Finance quote feed. Yahoo's terms require express prior permission for automated access. [Yahoo Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+## Why Luna Terminal exists
 
-## Local development
+Company research often requires switching between filing databases, watchlists, and chat tools. Luna brings a small research workflow into one terminal and gives readers the original source behind the answer. The class demo uses eight covered issuers so the workflow and its data requirements are easy to verify.
+
+## What the project implements
+
+| Capability | Implementation |
+| --- | --- |
+| Sign-in | Invite-only email accounts in Amazon Cognito. |
+| Company search | Look up an issuer by ticker or name, compare fiscal-year revenue, and open dated SEC filings. |
+| Private watchlist | Add and remove saved companies. DynamoDB stores one entry per user and ticker so repeat saves are idempotent. |
+| Sourced research answers | **Ask Luna** uses Amazon Nova Micro with retrieved EDGAR facts and numbered SEC links. |
+| Terminal chat | The separate [Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) offers GPT-OSS 120B and Claude Sonnet 4.6 through Bedrock, with Ollama and compatible endpoints under **Local hosted**. |
+| Reproducible AWS deployment | One CloudFormation stack defines the class infrastructure. Scripts package the original Luna-LPL11 interface with OpenNext and deploy the separate research Lambda. |
+| Measured performance | A three-run AWS experiment compares warm DynamoDB cache hits with direct EDGAR retrieval. |
+
+## Architecture and trust boundaries
+
+![Class research architecture from the browser through Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB, the SEC, Bedrock, and CloudWatch](docs/architecture.png)
+
+| AWS service | Role and reason for choosing it |
+| --- | --- |
+| Amazon S3 | Private buckets store static terminal assets and deployment artifacts. S3 serves these files without a dedicated web server. |
+| Amazon CloudFront | Provides one HTTPS entry point. It serves static assets through origin access control and forwards research API requests with CDN caching disabled. |
+| Amazon Cognito | Manages invited users, hosted login, and password recovery. The browser uses the authorization code flow with PKCE and a state check in place of a browser client secret. |
+| Amazon API Gateway | Routes terminal and research requests through an HTTP API, validates Cognito JWTs on the class research path, and throttles requests. |
+| AWS Lambda | Hosts the Next.js terminal through OpenNext and runs the class research API in a separate function. Both run on demand for the intermittent demo workload. |
+| Amazon DynamoDB | On-demand capacity suits small key-based reads and writes. The table stores user-scoped watchlists, six-hour research cache entries, and atomic AI usage counters. |
+| Amazon Bedrock | Provides managed inference without hosting a model server. The research Lambda uses Nova Micro for short filing summaries. The terminal Lambda uses its execution role to call GPT and Claude. |
+| Amazon CloudWatch | Captures request IDs, status, latency, cache outcomes, and AI token usage for troubleshooting. The class log groups retain logs for seven days. |
+| AWS CloudFormation | Versions the infrastructure in source control and groups the class resources so they can be redeployed or removed together. |
+| AWS Budgets | The existing monthly and class lab alerts provide spending visibility outside the class stack. |
+
+The research handler requires a Cognito **access token** and derives the watchlist owner from the token’s subject. Nova Micro receives the selected company’s retrieved SEC evidence for the question. The backend returns original filing URLs alongside the answer.
+
+## Demo walkthrough
+
+1. Open the [live class demo](https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446). Choose **Login** in the lower-left sidebar. With a newly invited account, use **Forgot your password?** to set a password by email.
+2. Search for **AAPL**. Open a dated 10-K link and review the annual revenue history.
+3. Choose **Save to watchlist**. Sign out and back in to verify the ticker persists. Saving it again produces one entry.
+4. Choose **Ask Luna** and use the suggested question about the latest annual results versus the prior year. Follow a numbered source link to EDGAR.
+
+The recorded AWS smoke test verified that unauthenticated calls and ID tokens were rejected, two Cognito accounts had isolated watchlists, repeated saves produced one entry, and the Bedrock answer included citations. The observed AAPL response reported about **$478.8 billion** in fiscal 2026 revenue versus **$416.2 billion** in fiscal 2025. [Live smoke evidence](docs/results/terminal-smoke.json) · [Apple fiscal 2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm)
+
+## Data sources and cost controls
+
+The class research API reads the SEC’s public EDGAR submissions and XBRL company facts endpoints without an API key. Luna identifies its application and contact in the request user agent, fetches at most two SEC resources on a cache miss, and reuses normalized facts for six hours. The SEC publishes a fair-access maximum of 10 automated requests per second. [EDGAR API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC fair-access guidance](https://www.sec.gov/about/webmaster-frequently-asked-questions) · [SEC reuse policy](https://www.sec.gov/about/privacy-information)
+
+The separate terminal chat uses the inherited Yahoo Finance quote feed for stock quotes. Yahoo requires express prior permission for automated access under its terms. [Yahoo Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+
+| Cost control | Setting |
+| --- | --- |
+| Research requests | API Gateway limits the research route to 2 requests per second with a burst of 2. A warm cache avoids the two SEC calls. |
+| Research AI | 5 answers per Cognito user per UTC day. Each Nova Micro call has a 360-token output limit and a 12-second deadline. |
+| Shared AI allowance | 30 AI requests per UTC day across the class research API and terminal chat combined. |
+| Budget alerts | The $1 monthly budget and separate $5 class lab budget were verified for the report. The alerts remain outside the CloudFormation stack. |
+| Cleanup | Remove the class stack and its artifact bucket after the demo using the [teardown steps](#aws-deployment-and-teardown). |
+
+The recorded Nova Micro example used 508 input tokens and 183 output tokens. At the AWS example rates used in the report, that was approximately **$0.000043 for model inference**. Overall deployment costs also depend on request volume, regional pricing, and other AWS services. [AWS Bedrock pricing example](https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/)
+
+## Experiment design and data collection
+
+**Hypothesis.** A warm DynamoDB cache reduces pooled client-side p95 latency for repeated AAPL research requests by **at least 35%** compared with retrieving the same filings and facts directly from EDGAR.
+
+| Variable | Definition |
+| --- | --- |
+| Independent | **Cached** reads a warm DynamoDB entry. **Bypass** skips DynamoDB research cache reads and writes and fetches the same two EDGAR resources. |
+| Dependent | Client elapsed milliseconds from request dispatch until the full HTTP response body was read. |
+| Controlled | Same AAPL ticker, CloudFront URL, `us-east-1` stack, one client process on Node.js v24.16.0, test account, request cadence, and response schema. CDN caching was disabled for API requests. |
+| Validation fields | Run, pair, mode, HTTP status, cache marker, request ID, canonical payload SHA-256, and an error field for failed requests. |
+
+1. Enable benchmark mode on the AWS stack and use an authenticated test account. Target `/api/class-research/research/AAPL` through CloudFront.
+2. For each of **three runs**, make two unmeasured warm-up requests and confirm a DynamoDB **HIT**.
+3. Send **12 pairs per run**, one request per arm in each pair. Alternate which arm goes first, invert the first pair’s order across successive runs, and wait 550 ms between completed requests and the next dispatch.
+4. Start `performance.now()` just before dispatch and stop after reading the full response body. The client uses a 28-second deadline, bearer authentication, and a `no-store` request.
+5. Check for HTTP 200 and the expected **HIT** or **BYPASS** marker. Sort JSON keys and drop the retrieval timestamp before hashing so both arms can be compared against the same payload.
+
+The saved dataset has **72 measured observations**, 36 per arm. All returned HTTP 200 with the expected marker and identical canonical filing data. [Raw CSV](docs/results/latency.csv) · [Raw JSON with run configuration](docs/results/latency.json) · [Benchmark script](scripts/benchmark.mjs)
+
+## Results and interpretation
+
+| Run | n per arm | Cached p50 (ms) | Cached p95 (ms) | Bypass p50 (ms) | Bypass p95 (ms) | p95 reduction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 12 | 285.65 | 341.29 | 984.47 | 1,316.95 | 74.08% |
+| 2 | 12 | 242.91 | 313.81 | 973.48 | 1,115.70 | 71.87% |
+| 3 | 12 | 275.94 | 426.58 | 926.54 | 1,007.38 | 57.65% |
+| **Pooled** | **36** | **275.94** | **378.49** | **940.99** | **1,181.45** | **67.96%** |
+
+![Individual cached and bypass response times alongside p50 and p95 for each run](docs/results/latency.png)
+
+The analysis used the median, an inclusive linearly interpolated p95, and paired latency differences. **The hypothesis was supported under the measured conditions.** Pooled p95 fell by 67.96%, above the 35% threshold, and each run exceeded the threshold. The cached request was faster in **36 of 36 pairs**, with a median saving of **695.84 ms**. Avoiding the two upstream SEC calls is a plausible explanation. [Computed summary](docs/results/summary.json) · [Analysis script](scripts/analyze.py)
+
+The experiment used one ticker, one region, one machine, and sequential requests. Each run had 12 measurements per arm, so individual p95 estimates are sensitive to unusually slow requests. The timings cover the research API and exclude the terminal proxy, rendering, and AI generation. More tickers, cold caches, concurrent clients, and additional regions would test how far the results generalize.
+
+## Getting started
+
+Use Node.js 22 or newer. Run these commands from the repository root.
 
 ```powershell
 npm ci
@@ -31,33 +136,47 @@ npm test
 npm start
 ```
 
-Open [Luna chat](http://localhost:3000/dashboard/chat) or the [class research demo](http://localhost:3000/dashboard/cs446). The terminal uses one left sidebar for navigation, stock search, settings, and sign-in. Click a research tool to put its panel first on the dashboard. The class research demo uses the AWS backend.
+Open [local Luna chat](http://localhost:3000/dashboard/chat). For both hosted chat models on localhost, first run the AWS sign-in command below and set `$env:AWS_PROFILE = "aws-luna-cs446"` in the same PowerShell session before starting the app. To use your own model server, choose **Local hosted** in chat. The local Company filings page uses the deployed research backend by default.
 
-For hosted chat on localhost, run the AWS login command below, set the profile in the same PowerShell session with `$env:AWS_PROFILE = "aws-luna-cs446"`, and start the app. Select **Local hosted** in chat to use Ollama or a compatible endpoint without AWS credentials.
+## AWS deployment and teardown
 
-## AWS deployment
-
-The PowerShell scripts use the AWS CLI v2 and Node.js 22 or newer. Obtain AWS CLI access for the intended account and pass its ID when running the script.
+Use PowerShell, AWS CLI v2, Node.js 22 or newer, and an AWS profile for the intended class account. CloudFormation outputs include the website URL, Cognito pool ID, and Cognito client ID.
 
 ```powershell
 aws login --profile aws-luna-cs446 --region us-east-1
+$env:AWS_PROFILE = "aws-luna-cs446"
+$env:AWS_REGION = "us-east-1"
 ./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID
 ```
 
-The script packages Luna-LPL11 with OpenNext, uploads the terminal and research Lambda bundles to a private artifact bucket, deploys CloudFormation, and serves the original terminal's static assets from S3 through CloudFront. Luna chat uses GPT-OSS 120B and Claude Sonnet 4.6 through Bedrock. The terminal Lambda uses its execution role for credentials. The authenticated research API uses Nova Micro. Both AWS chat entry points share a limit of 30 AI requests per UTC day.
+For an invited reviewer, run `node scripts/provision-user.mjs POOL_ID REVIEWER_EMAIL` with the class profile active. The script generates the initial password in memory. The reviewer uses the hosted reset flow. The code repository is private and requires GitHub access for the reviewer.
 
-To provision a demo user, install the development dependencies with `npm ci` and run `node scripts/provision-user.mjs POOL_ID OWNER_EMAIL` with the class AWS profile and region configured. Give the user the live site's reset instructions above. The initial password is generated in memory and never printed.
+| Task | Command |
+| --- | --- |
+| Verify the deployed demo | `node scripts/verify-aws.mjs SITE_URL POOL_ID CLIENT_ID .build/smoke --smoke-only` |
+| Reproduce the benchmark | `./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID -Benchmark`, then `node scripts/verify-aws.mjs SITE_URL POOL_ID CLIENT_ID docs/results`. Requires permission to create temporary Cognito test users. The script removes them when it finishes. |
+| Regenerate the statistics and figure | Run `python scripts/analyze.py` with Matplotlib installed. It reads the saved JSON under `docs/results`. |
+| Restore demo settings after measuring | Run `./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID`. The normal configuration disables bypass mode. |
 
-## Experiment
+After the demo, retain the report and results and run `./scripts/teardown.ps1 -AccountId YOUR_AWS_ACCOUNT_ID`. The script checks the selected account, empties the site bucket, waits for CloudFormation to delete the stack, and removes the separate artifact bucket. Teardown is pending while the class demo is available. The account’s existing AWS Budgets alerts sit outside the stack. [Teardown script](scripts/teardown.ps1)
 
-Deploy using `-Benchmark` for the measurement window. Run `npm ci` for the verification dependencies and set `AWS_PROFILE` and `AWS_REGION`. Use `node scripts/verify-aws.mjs SITE_URL POOL_ID CLIENT_ID` to create short-lived test users, run the live smoke checks, collect three alternating runs with both arms, and remove the test users. Run `python scripts/analyze.py` with Matplotlib installed to regenerate the summary and figure. Results in the repository are from the class AWS deployment.
+## Changes from the proposal
 
-Re-run the deployment without `-Benchmark` after collecting the experiment. The normal demo enables only standard cache behavior.
+The proposal covered charts, market sentiment, company news, portfolio comparisons, watchlists, and AI research. The class demo narrowed that scope to a complete **sign-in → search → watchlist → cited answer** workflow and added Cognito. SEC EDGAR provides the demo’s fundamentals and issuer filings. Broader market coverage, publisher news, portfolio comparison, and subscriptions remain outside the evaluated workflow. The imported terminal still includes separate research views and general chat.
 
-## After the demo
+## Repository map and license
 
-Keep the report and experiment files. Run `./scripts/teardown.ps1 -AccountId YOUR_AWS_ACCOUNT_ID` when the class demo is finished. It empties the site's S3 bucket, deletes the stack and waits for resource deletion, then removes the class artifact bucket. The account's existing AWS Budgets alerts sit outside this stack.
+| Path | Purpose |
+| --- | --- |
+| [lpl11/](lpl11/) | Imported Next.js terminal, class demo UI, and OpenNext build. |
+| [src/](src/) | Authenticated company search, SEC retrieval, watchlists, and sourced answers. |
+| [infra/template.yml](infra/template.yml) | CloudFormation template for the class AWS stack. |
+| [scripts/](scripts/) | Deployment, temporary test users, benchmark, analysis, and teardown. |
+| [test/](test/) | Class API tests for access control, watchlist isolation, cache behavior, and answer sources. |
+| [docs/](docs/) | Report source, architecture diagram, and raw and analyzed experiment data. |
 
-## Luna-LPL11 provenance
+The terminal was imported from [Darthh/Luna-LPL11-Hackathon](https://github.com/Darthh/Luna-LPL11-Hackathon) at `80a6abdfbfd9172a62ff240fe9f92058ae49f8ed`. It retains its original [MIT license](lpl11/LICENSE).
 
-`lpl11/` was imported from [Darthh/Luna-LPL11-Hackathon](https://github.com/Darthh/Luna-LPL11-Hackathon) at `80a6abdfbfd9172a62ff240fe9f92058ae49f8ed`. It retains its MIT license, existing Next.js app, and workshop documentation. The class build adds the SEC research route and reuses the original OpenNext build for the independent AWS stack.
+## AI-use disclosure
+
+OpenAI Codex helped with debugging and guidance.
