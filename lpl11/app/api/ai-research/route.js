@@ -16,13 +16,13 @@ export async function POST(request) {
   });
   try {
     if (!await reserveClassWebSearch()) {
-      return Response.json({ error: "The daily web search limit has been reached. Try again tomorrow UTC or turn off Web search." }, { status: 429 });
+      return Response.json({ error: "The daily web search limit has been reached." }, { status: 429 });
     }
     const sources = await searchAgentCore(body.query);
-    if (!sources.length) return Response.json({ error: "No web sources found. Try a more specific question or turn off Web search." }, { status: 404 });
+    if (!sources.length) return Response.json({ error: "No web sources were found." }, { status: 404 });
     return Response.json({ sources, retrievedAt: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("AgentCore Web Search failed", error?.name, error?.$metadata?.requestId);
-    return Response.json({ error: "Web search is temporarily unavailable. Retry or turn off Web search." }, { status: 503 });
+    return Response.json({ error: "Web search is temporarily unavailable." }, { status: 503 });
   }
 }

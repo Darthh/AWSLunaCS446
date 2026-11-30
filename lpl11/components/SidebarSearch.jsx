@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { blankBrokenLogo, logoUrl } from "@/lib/companyLogo";
 import WatchlistButton from "./WatchlistButton";
 import { useLanguage } from "./LanguageProvider";
 
@@ -107,9 +108,13 @@ export default function SidebarSearch() {
                 className={`tnav-stock-item${i === activeIdx ? " active" : ""}`}
                 onClick={() => openStock(s.symbol)}
               >
-                <span className="tnav-stock-symbol">{s.symbol}</span>
-                <span className="tnav-stock-name">{s.name}</span>
-                <span className="tnav-stock-exch">{s.exchange}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="tnav-stock-logo" src={logoUrl(s.symbol, 48)} alt="" width="24" height="24" onError={blankBrokenLogo} />
+                <span className="tnav-stock-label">
+                  <span className="tnav-stock-symbol">{s.symbol}</span>
+                  <span className="tnav-stock-name">{s.name}</span>
+                  <span className="tnav-stock-exch">{s.exchange}</span>
+                </span>
               </button>
               <WatchlistButton symbol={s.symbol} name={s.name} onError={setSaveError} />
             </div>

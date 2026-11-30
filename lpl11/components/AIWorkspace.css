@@ -18,8 +18,6 @@ html[data-layout="terminal"] #content .ai-workspace .ai-welcome h2 { font-size: 
 .ai-workspace .ai-composer textarea { min-height: 46px; padding: 15px 16px 6px; font-size: 15px; }
 .ai-workspace .ai-composer-tools { min-height: 38px; padding: 3px 9px 9px 15px; gap: 12px; }
 .ai-workspace .ai-tool-button { font-size: 13px; min-height: 30px; }
-.ai-workspace .ai-web-toggle { flex-shrink: 0; }
-.ai-workspace .ai-web-toggle[aria-pressed="true"] { color: var(--accent); }
 .ai-workspace .ai-model-trigger { margin-left: auto; min-width: 0; }
 .ai-model-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ai-model-trigger svg { flex: none; }
@@ -138,6 +136,7 @@ html[data-layout="terminal"] #content .ai-workspace .ai-welcome h2 { font-size: 
 .ai-stock-stats dd { margin: 3px 0 0; overflow: hidden; color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 .ai-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; font-size: 0.72rem; }
 .ai-sources > span { width: 100%; color: var(--text-soft); }
+.ai-message .ai-search-notice { margin-top: 10px; color: var(--text-soft); font-size: 0.75rem; }
 .ai-sources a { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; overflow-wrap: anywhere; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; }
 .ai-source-icon {
   display: grid;

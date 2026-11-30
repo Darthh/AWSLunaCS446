@@ -43,7 +43,7 @@ Company research often requires switching between filing databases, watchlists, 
 | Company search | Look up an issuer by ticker or name, compare fiscal-year revenue, and open dated SEC filings. |
 | Private watchlist | Add and remove saved companies. DynamoDB stores one entry per user and ticker so repeat saves are idempotent. |
 | Sourced research answers | **Ask Luna** uses Amazon Nova Micro with retrieved EDGAR facts and numbered SEC links. |
-| Terminal chat | GPT-OSS 120B and Claude Sonnet 4.6 run through Bedrock, with Ollama and compatible endpoints under **Local hosted**. **Web search** uses Amazon Bedrock AgentCore Web Search and displays up to six numbered source links with site icons. [Open Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) |
+| Terminal chat | GPT-OSS 120B and Claude Sonnet 4.6 run through Bedrock, with Ollama and compatible endpoints under **Local hosted**. Luna automatically sends each new question to Amazon Bedrock AgentCore Web Search and displays up to six numbered source links with site icons. [Open Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) |
 | Reproducible AWS deployment | One CloudFormation stack defines the class infrastructure. Scripts package the original Luna-LPL11 interface with OpenNext and deploy the separate research Lambda. |
 | Measured performance | A three-run AWS experiment compares warm DynamoDB cache hits with direct EDGAR retrieval. |
 
@@ -76,7 +76,7 @@ The research handler requires a Cognito **access token** and derives the watchli
 
 The recorded AWS smoke test verified that unauthenticated calls and ID tokens were rejected, two Cognito accounts had isolated watchlists, repeated saves produced one entry, and the Bedrock answer included citations. The observed AAPL response reported about **$478.8 billion** in fiscal 2026 revenue versus **$416.2 billion** in fiscal 2025. [Live smoke evidence](docs/results/terminal-smoke.json) · [Apple fiscal 2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm)
 
-To try web search, open **New chat**, enable **Web search**, and ask “What did NVIDIA report in its latest earnings?” Open a numbered link in the answer’s **Sources** list to review the original page. [Open New chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat)
+To try web search, open **New chat** and ask “What did NVIDIA report in its latest earnings?” Open a numbered link in the answer’s **Sources** list to review the original page. When search is unavailable or reaches its limit, Luna continues with the other information available to the selected model. [Open New chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat)
 
 ## Data sources and cost controls
 

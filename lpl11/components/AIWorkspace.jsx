@@ -362,7 +362,6 @@ export default function AIWorkspace({ chatId = null }) {
   const { data: session, status: authStatus } = useSession();
   const accountId = session?.user?.id;
   const [accountStatus, setAccountStatus] = useState("");
-  const [webSearch, setWebSearch] = useState(false);
   const [searching, setSearching] = useState(false);
   const modelWindow = useRef(null);
   const modelTrigger = useRef(null);
@@ -396,6 +395,7 @@ export default function AIWorkspace({ chatId = null }) {
     setInput("");
     setError("");
     setBusy(false);
+    setSearching(false);
     setAccountStatus("");
     if (!chatId) {
       setMode("hosted");
@@ -409,6 +409,8 @@ export default function AIWorkspace({ chatId = null }) {
       setMessages([]);
       setInput("");
       setError("");
+      setBusy(false);
+      setSearching(false);
       setMode("hosted");
       setHostedModel(DEFAULT_HOSTED_MODEL);
       setSettingsOpen(false);
@@ -465,7 +467,7 @@ export default function AIWorkspace({ chatId = null }) {
       const names = await ollamaModels();
       setInstalledModels(names);
       setOllamaModel(current => names.includes(current) ? current : names[0] || "");
-      setModelStatus(names.length ? "Connected to Ollama. Enable Web search to research online." : "No chat models installed. Run ollama pull llama3.2, then refresh models.");
+      setModelStatus(names.length ? "Connected to Ollama." : "No chat models installed. Run ollama pull llama3.2, then refresh models.");
     } catch (reason) {
       setInstalledModels([]);
       setOllamaModel("");
@@ -498,11 +500,12 @@ export default function AIWorkspace({ chatId = null }) {
     setSettingsOpen(false);
     setMessages([...history, { role: "assistant", content: "" }]);
     let sources = [];
+    let searchNotice;
     let drafts = [];
     const isCurrent = () => accountRef.current === ownerAtStart && activeChatId.current === conversationId;
     const update = (content) => { if (isCurrent()) setMessages((current) => [
       ...current.slice(0, -1),
-      { ...current.at(-1), role: "assistant", content, sources, model: activeLabel },
+      { ...current.at(-1), role: "assistant", content, sources, searchNotice, model: activeLabel },
     ]); };
 
     let pending = true;
@@ -547,24 +550,33 @@ export default function AIWorkspace({ chatId = null }) {
       } catch {
         setMemoryScope("unavailable");
       }
-      if (webSearch) {
-        setSearching(true);
+      if (!isCurrent()) return;
+      setSearching(true);
+      try {
         const response = await fetch("/api/ai-research", {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ query: question }),
+          signal: AbortSignal.timeout(15_000),
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Web search failed.");
-        sources = selectChatSources(result.sources);
-        outgoing = researchMessages(outgoing, sources, result.retrievedAt);
-        setSearching(false);
-        update("");
+        if (!response.ok) {
+          searchNotice = result.error || "Web search is temporarily unavailable.";
+        } else {
+          sources = selectChatSources(result.sources);
+          if (sources.length) outgoing = researchMessages(outgoing, sources, result.retrievedAt);
+          else searchNotice = "No web sources were found.";
+        }
+      } catch {
+        searchNotice = "Web search is temporarily unavailable.";
       }
+      if (!isCurrent()) return;
+      setSearching(false);
+      update("");
       if (mode === "hosted") {
         const response = await fetch("/api/ai-chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: outgoing, model: hostedModel, webResearch: webSearch, conversationId, documentIds, workspace: true }),
+          body: JSON.stringify({ messages: outgoing, model: hostedModel, conversationId, documentIds, workspace: true }),
         });
         answer = await readHostedResponse(response, update, data => {
           if (data?.result?.draft && drafts.length < 3) drafts.push(data.result.draft);
@@ -605,7 +617,7 @@ export default function AIWorkspace({ chatId = null }) {
         !stockCards.some(card => card.symbol === lookup.symbol));
       stockCards.push(...await loadStockCards(answerLookups));
       if (!isCurrent()) return;
-      const assistantMessage = { role: "assistant", content: answer, sources, model: activeLabel, stockCards, documents: drafts };
+      const assistantMessage = { role: "assistant", content: answer, sources, searchNotice, model: activeLabel, stockCards, documents: drafts };
       setMessages([...history, assistantMessage]);
       saveChat({
         id: conversationId,
@@ -654,6 +666,7 @@ export default function AIWorkspace({ chatId = null }) {
                   saveChat({ id: activeChatId.current, title: next[0]?.content.slice(0, 60) || "Chat", messages: next });
                 }} />)}
                 <ChatSources sources={message.sources} />
+                {message.searchNotice && <p className="ai-search-notice">{message.searchNotice}</p>}
               </article>
             ))}
           </div>
@@ -677,10 +690,6 @@ export default function AIWorkspace({ chatId = null }) {
           />
           <div className="ai-composer-tools">
             {mode === "hosted" && <AIResearchPanel disabled={busy} selected={documentIds} onSelect={setDocumentIds} />}
-            <button type="button" className="ai-tool-button ai-web-toggle" disabled={busy} onClick={() => setWebSearch((on) => !on)} aria-pressed={webSearch} title="Search the web before answering. Your question is sent to Luna's search service.">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-              Web search
-            </button>
             <button ref={modelTrigger} type="button" className="ai-tool-button ai-model-trigger" disabled={busy} onClick={() => setSettingsOpen((open) => !open)} aria-expanded={settingsOpen} aria-controls="ai-model-window" aria-haspopup="dialog">
               <span>{activeLabel}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
             </button>
@@ -697,7 +706,7 @@ export default function AIWorkspace({ chatId = null }) {
             <div className="ai-settings-head">
               <div>
                 <strong>{mode === "hosted" ? "AI model" : "Local hosted model"}</strong>
-                <p>{mode === "hosted" ? "Uses Luna's configured AI provider and live market tools." : mode === "ollama" ? "Uses Ollama on this computer. No API key or Luna account required; chat is sent directly to Ollama." : "Your endpoint and key stay in this browser and are sent only to the endpoint below."}</p>
+                <p>{mode === "hosted" ? "Uses Luna's configured AI provider and live market tools." : mode === "ollama" ? "Uses Ollama on this computer. Luna sends your latest question to its web search service." : "Luna sends your latest question to its web search service. The API key goes only to the endpoint below."}</p>
               </div>
               <button type="button" onClick={() => setSettingsOpen(false)} aria-label="Close connection settings">×</button>
             </div>
