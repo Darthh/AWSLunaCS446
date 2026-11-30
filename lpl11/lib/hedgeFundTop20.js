@@ -1,10237 +1,10164 @@
-// Generated 2026-08-30 from SEC 13F filings for 2026-06-30 by
-// scripts/build-hedge-aggregate.mjs. Don't edit by hand - see that file, and
-// rerun it after the next filing deadline.
-//
-// Building these live is minutes of EDGAR at its rate limit and gigabytes of
-// XML, and a filed 13F never changes, so the leaderboards are read once a
-// quarter and served from here. Empty `increased` sends the API back to
-// building them live.
+// Q3 2026 SEC 13F boards and public holdings weights copied from FearGreedFlow
+// or read from EDGAR. Norges Bank requested confidential treatment for its
+// holdings. Pershing Square Capital Management filed a notice for the quarter.
+// Rebuild with scripts/build-hedge-aggregate.mjs after a filing deadline.
 export const HEDGE_TOP20 = {
-  "asOf": "2026-06-30",
-  "generated": "2026-08-30",
-  "funds": 55,
+  "asOf": "2026-09-30",
+  "generated": "2026-11-29",
+  "funds": 56,
   "increased": [
     {
       "ticker": "SPY",
       "name": "STATE STR SPDR S&P 500 ETF T",
-      "value": 72281035958,
-      "added": 38885132927.05896,
-      "funds": 27,
-      "adds": 17,
-      "reduces": 9,
-      "opened": 6
-    },
-    {
-      "ticker": "IVV",
-      "name": "ISHARES TR",
-      "value": 94624850605,
-      "added": 35576762235.377945,
-      "funds": 25,
-      "adds": 22,
-      "reduces": 3,
-      "opened": 5
-    },
-    {
-      "ticker": "AMZN",
-      "name": "AMAZON COM INC",
-      "value": 65629764753,
-      "added": 14384565939.305704,
-      "funds": 49,
-      "adds": 31,
-      "reduces": 18,
-      "opened": 2
-    },
-    {
-      "ticker": "SPCX",
-      "name": "SPACE EXPLORATION TECHN CORP",
-      "value": 10883735091,
-      "added": 10883735091,
-      "funds": 31,
-      "adds": 31,
-      "reduces": 0,
-      "opened": 31
-    },
-    {
-      "ticker": "MU",
-      "name": "MICRON TECHNOLOGY INC",
-      "value": 39435013880,
-      "added": 10753072551.889359,
-      "funds": 39,
-      "adds": 13,
-      "reduces": 26,
-      "opened": 5
+      "value": 63087457603,
+      "added": 15988976231,
+      "funds": 28,
+      "adds": 15,
+      "reduces": 13,
+      "opened": 3
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA CORPORATION",
-      "value": 76112897829,
-      "added": 10715266134.9015,
-      "funds": 45,
-      "adds": 21,
-      "reduces": 23,
-      "opened": 2
-    },
-    {
-      "ticker": "MSFT",
-      "name": "MICROSOFT CORP",
-      "value": 52352460004,
-      "added": 9621447438.813448,
-      "funds": 47,
-      "adds": 29,
-      "reduces": 17,
-      "opened": 2
-    },
-    {
-      "ticker": "AAPL",
-      "name": "APPLE INC",
-      "value": 52822511739,
-      "added": 8256212672.20046,
-      "funds": 36,
-      "adds": 22,
-      "reduces": 14,
+      "value": 91981468022,
+      "added": 10859171356,
+      "funds": 44,
+      "adds": 24,
+      "reduces": 19,
       "opened": 2
     },
     {
       "ticker": "META",
       "name": "META PLATFORMS INC",
-      "value": 27536262349,
-      "added": 7024661193.489505,
-      "funds": 45,
-      "adds": 21,
-      "reduces": 24,
-      "opened": 2
-    },
-    {
-      "ticker": "KLAC",
-      "name": "KLA CORP",
-      "value": 7329316860,
-      "added": 6607665386.895452,
-      "funds": 31,
-      "adds": 29,
-      "reduces": 2,
-      "opened": 7
-    },
-    {
-      "ticker": "QQQ",
-      "name": "INVESCO QQQ TR",
-      "value": 13223117310,
-      "added": 6339122752.927384,
-      "funds": 23,
-      "adds": 13,
-      "reduces": 10,
-      "opened": 7
-    },
-    {
-      "ticker": "GOOGL",
-      "name": "ALPHABET INC",
-      "value": 39231990916,
-      "added": 5909806972.74677,
-      "funds": 43,
+      "value": 38883498746,
+      "added": 9080496992,
+      "funds": 47,
       "adds": 25,
-      "reduces": 23,
+      "reduces": 22,
       "opened": 3
-    },
-    {
-      "ticker": "AMD",
-      "name": "ADVANCED MICRO DEVICES INC",
-      "value": 20186018852,
-      "added": 5846205563.844694,
-      "funds": 39,
-      "adds": 23,
-      "reduces": 16,
-      "opened": 5
     },
     {
       "ticker": "INTC",
       "name": "INTEL CORP",
-      "value": 15744474992,
-      "added": 4982046881.32312,
-      "funds": 41,
-      "adds": 30,
-      "reduces": 11,
-      "opened": 11
-    },
-    {
-      "ticker": "TSM",
-      "name": "TAIWAN SEMICONDUCTOR MANUFAC",
-      "value": 27917504156,
-      "added": 4680586236.155458,
-      "funds": 43,
-      "adds": 17,
-      "reduces": 26,
-      "opened": 1
-    },
-    {
-      "ticker": "SNDK",
-      "name": "SANDISK CORP",
-      "value": 24842215392,
-      "added": 4375410592.957396,
-      "funds": 39,
-      "adds": 14,
-      "reduces": 25,
-      "opened": 5
-    },
-    {
-      "ticker": "BKNG",
-      "name": "BOOKING HOLDINGS INC",
-      "value": 4525578313,
-      "added": 4303651832.053449,
-      "funds": 28,
-      "adds": 28,
-      "reduces": 0,
-      "opened": 6
-    },
-    {
-      "ticker": "GOOG",
-      "name": "ALPHABET INC",
-      "value": 28219834420,
-      "added": 3990142991.730032,
-      "funds": 34,
-      "adds": 20,
-      "reduces": 12,
-      "opened": 2
-    },
-    {
-      "ticker": "INTU",
-      "name": "INTUIT",
-      "value": 5501769359,
-      "added": 3760239495.138329,
-      "funds": 27,
-      "adds": 21,
-      "reduces": 6,
-      "opened": 7
-    },
-    {
-      "ticker": "SMCI",
-      "name": "SUPER MICRO COMPUTER INC",
-      "value": 3989252316,
-      "added": 3352384514.459619,
-      "funds": 31,
-      "adds": 27,
-      "reduces": 8,
-      "opened": 8
-    }
-  ],
-  "mostOwned": [
-    {
-      "ticker": "IVV",
-      "name": "ISHARES TR",
-      "value": 94624850605,
-      "added": 35576762235.377945,
-      "funds": 25,
-      "adds": 22,
-      "reduces": 3,
-      "opened": 5
-    },
-    {
-      "ticker": "NVDA",
-      "name": "NVIDIA CORPORATION",
-      "value": 76112897829,
-      "added": 10715266134.9015,
-      "funds": 45,
-      "adds": 21,
-      "reduces": 23,
-      "opened": 2
-    },
-    {
-      "ticker": "SPY",
-      "name": "STATE STR SPDR S&P 500 ETF T",
-      "value": 72281035958,
-      "added": 38885132927.05896,
-      "funds": 27,
-      "adds": 17,
-      "reduces": 9,
-      "opened": 6
-    },
-    {
-      "ticker": "AMZN",
-      "name": "AMAZON COM INC",
-      "value": 65629764753,
-      "added": 14384565939.305704,
-      "funds": 49,
-      "adds": 31,
-      "reduces": 18,
-      "opened": 2
-    },
-    {
-      "ticker": "AAPL",
-      "name": "APPLE INC",
-      "value": 52822511739,
-      "added": 8256212672.20046,
-      "funds": 36,
-      "adds": 22,
-      "reduces": 14,
-      "opened": 2
+      "value": 19972566363,
+      "added": 8148923554,
+      "funds": 44,
+      "adds": 34,
+      "reduces": 10,
+      "opened": 3
     },
     {
       "ticker": "MSFT",
       "name": "MICROSOFT CORP",
-      "value": 52352460004,
-      "added": 9621447438.813448,
-      "funds": 47,
-      "adds": 29,
-      "reduces": 17,
+      "value": 71235769366,
+      "added": 7729564360,
+      "funds": 43,
+      "adds": 18,
+      "reduces": 24,
       "opened": 2
     },
     {
       "ticker": "MU",
       "name": "MICRON TECHNOLOGY INC",
-      "value": 39435013880,
-      "added": 10753072551.889359,
-      "funds": 39,
-      "adds": 13,
-      "reduces": 26,
-      "opened": 5
-    },
-    {
-      "ticker": "GOOGL",
-      "name": "ALPHABET INC",
-      "value": 39231990916,
-      "added": 5909806972.74677,
-      "funds": 43,
-      "adds": 25,
-      "reduces": 23,
+      "value": 33370680977,
+      "added": 7365507455,
+      "funds": 40,
+      "adds": 22,
+      "reduces": 18,
       "opened": 3
     },
     {
-      "ticker": "GOOG",
-      "name": "ALPHABET INC",
-      "value": 28219834420,
-      "added": 3990142991.730032,
-      "funds": 34,
-      "adds": 20,
-      "reduces": 12,
-      "opened": 2
-    },
-    {
-      "ticker": "TSM",
-      "name": "TAIWAN SEMICONDUCTOR MANUFAC",
-      "value": 27917504156,
-      "added": 4680586236.155458,
-      "funds": 43,
-      "adds": 17,
-      "reduces": 26,
-      "opened": 1
-    },
-    {
-      "ticker": "META",
-      "name": "META PLATFORMS INC",
-      "value": 27536262349,
-      "added": 7024661193.489505,
-      "funds": 45,
-      "adds": 21,
-      "reduces": 24,
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 66448383624,
+      "added": 6007696266,
+      "funds": 49,
+      "adds": 18,
+      "reduces": 31,
       "opened": 2
     },
     {
       "ticker": "AVGO",
       "name": "BROADCOM INC",
-      "value": 25150697657,
-      "added": 2141702192.7681162,
+      "value": 24784073969,
+      "added": 5373021711,
       "funds": 42,
-      "adds": 22,
-      "reduces": 20,
+      "adds": 25,
+      "reduces": 16,
+      "opened": 2
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 29627408260,
+      "added": 4868712101,
+      "funds": 36,
+      "adds": 18,
+      "reduces": 15,
+      "opened": 4
+    },
+    {
+      "ticker": "QQQ",
+      "name": "INVESCO QQQ TR",
+      "value": 14432803464,
+      "added": 4722401818,
+      "funds": 22,
+      "adds": 18,
+      "reduces": 4,
       "opened": 3
     },
     {
-      "ticker": "SNDK",
-      "name": "SANDISK CORP",
-      "value": 24842215392,
-      "added": 4375410592.957396,
-      "funds": 39,
-      "adds": 14,
-      "reduces": 25,
+      "ticker": "VOO",
+      "name": "VANGUARD INDEX FDS",
+      "value": 7782906319,
+      "added": 4592263151,
+      "funds": 18,
+      "adds": 10,
+      "reduces": 8,
+      "opened": 3
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC",
+      "value": 16324683871,
+      "added": 4454061445,
+      "funds": 34,
+      "adds": 19,
+      "reduces": 13,
       "opened": 5
+    },
+    {
+      "ticker": "SHOP",
+      "name": "SHOPIFY INC",
+      "value": 7261882328,
+      "added": 4442309766,
+      "funds": 32,
+      "adds": 21,
+      "reduces": 11,
+      "opened": 9
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 37164207185,
+      "added": 4107693379,
+      "funds": 44,
+      "adds": 21,
+      "reduces": 21,
+      "opened": 4
+    },
+    {
+      "ticker": "MA",
+      "name": "MASTERCARD INCORPORATED",
+      "value": 15561498953,
+      "added": 4007101596,
+      "funds": 37,
+      "adds": 21,
+      "reduces": 14,
+      "opened": 6
+    },
+    {
+      "ticker": "SOXX",
+      "name": "ISHARES TR",
+      "value": 5316850005,
+      "added": 3964405130,
+      "funds": 22,
+      "adds": 15,
+      "reduces": 6,
+      "opened": 8
+    },
+    {
+      "ticker": "TSM",
+      "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+      "value": 24795148713,
+      "added": 3854651747,
+      "funds": 41,
+      "adds": 22,
+      "reduces": 18,
+      "opened": 1
+    },
+    {
+      "ticker": "SKHY",
+      "name": "SK HYNIX INC",
+      "value": 3836612659,
+      "added": 3836612659,
+      "funds": 28,
+      "adds": 28,
+      "reduces": 0,
+      "opened": 28
+    },
+    {
+      "ticker": "PG",
+      "name": "PROCTER & GAMBLE CO",
+      "value": 8147289703,
+      "added": 3504068102,
+      "funds": 31,
+      "adds": 21,
+      "reduces": 10,
+      "opened": 5
+    },
+    {
+      "ticker": "AMAT",
+      "name": "APPLIED MATLS INC",
+      "value": 11064067180,
+      "added": 3320500792,
+      "funds": 34,
+      "adds": 23,
+      "reduces": 11,
+      "opened": 3
+    }
+  ],
+  "mostOwned": [
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORPORATION",
+      "value": 91981468022,
+      "added": 10859171356,
+      "funds": 44,
+      "adds": 24,
+      "reduces": 19,
+      "opened": 2
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP",
+      "value": 71235769366,
+      "added": 7729564360,
+      "funds": 43,
+      "adds": 18,
+      "reduces": 24,
+      "opened": 2
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC",
+      "value": 66448383624,
+      "added": 6007696266,
+      "funds": 49,
+      "adds": 18,
+      "reduces": 31,
+      "opened": 2
+    },
+    {
+      "ticker": "IVV",
+      "name": "ISHARES TR",
+      "value": 63816767390,
+      "added": 742769355,
+      "funds": 25,
+      "adds": 8,
+      "reduces": 17,
+      "opened": 1
+    },
+    {
+      "ticker": "SPY",
+      "name": "STATE STR SPDR S&P 500 ETF T",
+      "value": 63087457603,
+      "added": 15988976231,
+      "funds": 28,
+      "adds": 15,
+      "reduces": 13,
+      "opened": 3
+    },
+    {
+      "ticker": "AAPL",
+      "name": "APPLE INC",
+      "value": 54320528777,
+      "added": 2645991383,
+      "funds": 33,
+      "adds": 10,
+      "reduces": 23,
+      "opened": 1
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS INC",
+      "value": 38883498746,
+      "added": 9080496992,
+      "funds": 47,
+      "adds": 25,
+      "reduces": 22,
+      "opened": 3
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET INC",
+      "value": 37164207185,
+      "added": 4107693379,
+      "funds": 44,
+      "adds": 21,
+      "reduces": 21,
+      "opened": 4
+    },
+    {
+      "ticker": "MU",
+      "name": "MICRON TECHNOLOGY INC",
+      "value": 33370680977,
+      "added": 7365507455,
+      "funds": 40,
+      "adds": 22,
+      "reduces": 18,
+      "opened": 3
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET INC",
+      "value": 29627408260,
+      "added": 4868712101,
+      "funds": 36,
+      "adds": 18,
+      "reduces": 15,
+      "opened": 4
     },
     {
       "ticker": "V",
       "name": "VISA INC",
-      "value": 24152802767,
-      "added": 2062368159.1436388,
-      "funds": 37,
-      "adds": 23,
-      "reduces": 14,
+      "value": 25609128364,
+      "added": 2416665207,
+      "funds": 34,
+      "adds": 14,
+      "reduces": 18,
       "opened": 3
     },
     {
-      "ticker": "LRCX",
-      "name": "LAM RESEARCH CORP",
-      "value": 20534383822,
-      "added": 1006787747.4921277,
-      "funds": 37,
-      "adds": 16,
-      "reduces": 20,
+      "ticker": "TSM",
+      "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+      "value": 24795148713,
+      "added": 3854651747,
+      "funds": 41,
+      "adds": 22,
+      "reduces": 18,
+      "opened": 1
+    },
+    {
+      "ticker": "AVGO",
+      "name": "BROADCOM INC",
+      "value": 24784073969,
+      "added": 5373021711,
+      "funds": 42,
+      "adds": 25,
+      "reduces": 16,
+      "opened": 2
+    },
+    {
+      "ticker": "GE",
+      "name": "GE AEROSPACE",
+      "value": 20711258440,
+      "added": 1252531014,
+      "funds": 29,
+      "adds": 19,
+      "reduces": 10,
+      "opened": 5
+    },
+    {
+      "ticker": "INTC",
+      "name": "INTEL CORP",
+      "value": 19972566363,
+      "added": 8148923554,
+      "funds": 44,
+      "adds": 34,
+      "reduces": 10,
       "opened": 3
     },
     {
       "ticker": "AMD",
       "name": "ADVANCED MICRO DEVICES INC",
-      "value": 20186018852,
-      "added": 5846205563.844694,
-      "funds": 39,
-      "adds": 23,
-      "reduces": 16,
-      "opened": 5
+      "value": 16513926884,
+      "added": 1982117178,
+      "funds": 34,
+      "adds": 13,
+      "reduces": 20,
+      "opened": 0
     },
     {
       "ticker": "TSLA",
       "name": "TESLA INC",
-      "value": 16617314924,
-      "added": 1516942350.4461985,
-      "funds": 35,
-      "adds": 18,
-      "reduces": 15,
-      "opened": 3
+      "value": 16324683871,
+      "added": 4454061445,
+      "funds": 34,
+      "adds": 19,
+      "reduces": 13,
+      "opened": 5
     },
     {
-      "ticker": "INTC",
-      "name": "INTEL CORP",
-      "value": 15744474992,
-      "added": 4982046881.32312,
-      "funds": 41,
-      "adds": 30,
-      "reduces": 11,
-      "opened": 11
+      "ticker": "LRCX",
+      "name": "LAM RESEARCH CORP",
+      "value": 15881678291,
+      "added": 1897565713,
+      "funds": 33,
+      "adds": 20,
+      "reduces": 13,
+      "opened": 0
+    },
+    {
+      "ticker": "MA",
+      "name": "MASTERCARD INCORPORATED",
+      "value": 15561498953,
+      "added": 4007101596,
+      "funds": 37,
+      "adds": 21,
+      "reduces": 14,
+      "opened": 6
     },
     {
       "ticker": "JPM",
       "name": "JPMORGAN CHASE & CO",
-      "value": 15090523916,
-      "added": 2032206892.9569855,
+      "value": 15544605981,
+      "added": 1665635598,
       "funds": 32,
-      "adds": 14,
-      "reduces": 17,
-      "opened": 3
-    },
-    {
-      "ticker": "QQQ",
-      "name": "INVESCO QQQ TR",
-      "value": 13223117310,
-      "added": 6339122752.927384,
-      "funds": 23,
-      "adds": 13,
-      "reduces": 10,
-      "opened": 7
+      "adds": 19,
+      "reduces": 12,
+      "opened": 4
     }
   ],
   "weights": {
     "0001446194": [
       {
         "ticker": "SPY",
-        "value": 10909248540
+        "value": 15894053431
       },
       {
         "ticker": "QQQ",
-        "value": 4289697163
+        "value": 6425685127
       },
       {
         "ticker": "NVDA",
-        "value": 4164972194
-      },
-      {
-        "ticker": "MU",
-        "value": 3284950048
-      },
-      {
-        "ticker": "MSFT",
-        "value": 2958946086
-      },
-      {
-        "ticker": "TSM",
-        "value": 2356978443
-      },
-      {
-        "ticker": "GOOG",
-        "value": 2072380442
-      },
-      {
-        "ticker": "AMZN",
-        "value": 1866054668
+        "value": 4114075687
       },
       {
         "ticker": "AAPL",
-        "value": 1859427360
+        "value": 2062853426
       },
       {
-        "ticker": "AVGO",
-        "value": 1821810055
+        "ticker": "GOOG",
+        "value": 1825134625
       },
       {
-        "ticker": "META",
-        "value": 1690517783
-      },
-      {
-        "ticker": "TSLA",
-        "value": 1503868759
-      },
-      {
-        "ticker": "IWM",
-        "value": 1494454524
-      },
-      {
-        "ticker": "SOXX",
-        "value": 1485083685
+        "ticker": "MU",
+        "value": 1734311157
       },
       {
         "ticker": "GOOGL",
-        "value": 1435512406
+        "value": 1673748601
       },
       {
-        "ticker": "AMD",
-        "value": 1107887154
+        "ticker": "TSM",
+        "value": 1638447898
       },
       {
-        "ticker": "INTC",
-        "value": 1038185214
+        "ticker": "TSLA",
+        "value": 1605050804
       },
       {
-        "ticker": "PLTR",
-        "value": 897485725
+        "ticker": "AVGO",
+        "value": 1433109461
       },
       {
-        "ticker": "IVV",
-        "value": 835419746
+        "ticker": "AMZN",
+        "value": 1233201810
       },
       {
-        "ticker": "UNH",
-        "value": 782950078
+        "ticker": "SOXX",
+        "value": 1185946486
       },
       {
         "ticker": "ORCL",
-        "value": 773168051
+        "value": 1093920176
       },
       {
-        "ticker": "SNDK",
-        "value": 731624923
+        "ticker": "META",
+        "value": 1061858594
       },
       {
-        "ticker": "NFLX",
-        "value": 609572930
+        "ticker": "INTC",
+        "value": 984089884
+      },
+      {
+        "ticker": "IWM",
+        "value": 916336717
+      },
+      {
+        "ticker": "UNH",
+        "value": 907854180
+      },
+      {
+        "ticker": "MSFT",
+        "value": 873236869
       },
       {
         "ticker": "TLT",
-        "value": 607468995
+        "value": 804399827
       },
       {
-        "ticker": "MRVL",
-        "value": 598922442
+        "ticker": "CNEQ",
+        "value": 778666190
+      },
+      {
+        "ticker": "VCIT",
+        "value": 757652382
+      },
+      {
+        "ticker": "LQD",
+        "value": 746181609
+      },
+      {
+        "ticker": "SNDK",
+        "value": 615407792
+      },
+      {
+        "ticker": "XOM",
+        "value": 516814741
+      },
+      {
+        "ticker": "IEMG",
+        "value": 473590026
       }
     ],
     "0001595888": [
       {
         "ticker": "SPY",
-        "value": 33051037288
-      },
-      {
-        "ticker": "AMZN",
-        "value": 3408305378
-      },
-      {
-        "ticker": "SNDK",
-        "value": 2632513225
+        "value": 15280354393
       },
       {
         "ticker": "NVDA",
-        "value": 2362184506
+        "value": 5441553621
       },
       {
-        "ticker": "QQQ",
-        "value": 2054593557
+        "ticker": "SOXX",
+        "value": 2894255342
+      },
+      {
+        "ticker": "AMZN",
+        "value": 2747550956
       },
       {
         "ticker": "MSFT",
-        "value": 1661024115
+        "value": 2746558985
       },
       {
-        "ticker": "CRWV",
-        "value": 1382115289
+        "ticker": "GOOG",
+        "value": 2055627857
       },
       {
-        "ticker": "IEMG",
-        "value": 1313723524
+        "ticker": "AVGO",
+        "value": 1963562290
       },
       {
-        "ticker": "META",
-        "value": 1275307712
-      },
-      {
-        "ticker": "BE",
-        "value": 1261791025
-      },
-      {
-        "ticker": "AAPL",
-        "value": 1137672661
-      },
-      {
-        "ticker": "CSCO",
-        "value": 1090077546
-      },
-      {
-        "ticker": "INTC",
-        "value": 1021105812
-      },
-      {
-        "ticker": "DELL",
-        "value": 1001240898
-      },
-      {
-        "ticker": "PLTR",
-        "value": 974479642
-      },
-      {
-        "ticker": "AMD",
-        "value": 944782730
-      },
-      {
-        "ticker": "ORCL",
-        "value": 919572379
-      },
-      {
-        "ticker": "SMCI",
-        "value": 844328078
-      },
-      {
-        "ticker": "IBIT",
-        "value": 828194979
+        "ticker": "TSLA",
+        "value": 1337342401
       },
       {
         "ticker": "MU",
-        "value": 806848710
+        "value": 1335210179
       },
       {
-        "ticker": "CLS",
-        "value": 766439328
+        "ticker": "ORCL",
+        "value": 1272817133
       },
       {
-        "ticker": "TSEM",
-        "value": 763288150
+        "ticker": "QQQ",
+        "value": 1167384431
       },
       {
-        "ticker": "PANW",
-        "value": 750411782
+        "ticker": "AAPL",
+        "value": 992082565
       },
       {
-        "ticker": "UNH",
-        "value": 740272774
+        "ticker": "IBIT",
+        "value": 957268768
       },
       {
-        "ticker": "HWM",
-        "value": 727742452
+        "ticker": "GOOGL",
+        "value": 867023450
+      },
+      {
+        "ticker": "EFA",
+        "value": 762766717
+      },
+      {
+        "ticker": "SMCI",
+        "value": 645091601
+      },
+      {
+        "ticker": "SNDK",
+        "value": 636857157
+      },
+      {
+        "ticker": "MSTR",
+        "value": 630592559
+      },
+      {
+        "ticker": "IEMG",
+        "value": 614466500
+      },
+      {
+        "ticker": "META",
+        "value": 570742041
+      },
+      {
+        "ticker": "DRAM",
+        "value": 551228465
+      },
+      {
+        "ticker": "FBTC",
+        "value": 509206981
+      },
+      {
+        "ticker": "BRK-B",
+        "value": 503044527
+      },
+      {
+        "ticker": "WBD",
+        "value": 471573142
+      },
+      {
+        "ticker": "WDC",
+        "value": 445598939
       }
     ],
     "0001423053": [
       {
         "ticker": "IVV",
-        "value": 13237745847
-      },
-      {
-        "ticker": "AMZN",
-        "value": 2593616595
-      },
-      {
-        "ticker": "NVDA",
-        "value": 2364156792
-      },
-      {
-        "ticker": "AAPL",
-        "value": 2111192551
+        "value": 11233213626
       },
       {
         "ticker": "MSFT",
-        "value": 1406436474
+        "value": 2995257526
       },
       {
-        "ticker": "WBD",
-        "value": 1188711014
+        "ticker": "NVDA",
+        "value": 2663091220
       },
       {
-        "ticker": "LLY",
-        "value": 1134008290
-      },
-      {
-        "ticker": "AVGO",
-        "value": 1096122842
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 1068743932
-      },
-      {
-        "ticker": "BLK",
-        "value": 1055010170
-      },
-      {
-        "ticker": "AMD",
-        "value": 929124881
-      },
-      {
-        "ticker": "GOOG",
-        "value": 899413175
-      },
-      {
-        "ticker": "SPCX",
-        "value": 876491980
-      },
-      {
-        "ticker": "ABBV",
-        "value": 797644194
-      },
-      {
-        "ticker": "ABT",
-        "value": 780112378
-      },
-      {
-        "ticker": "KLAC",
-        "value": 766668040
-      },
-      {
-        "ticker": "HWM",
-        "value": 758174177
+        "ticker": "SPY",
+        "value": 2527722645
       },
       {
         "ticker": "MA",
-        "value": 753846672
+        "value": 2109865213
       },
       {
-        "ticker": "JPM",
-        "value": 724860828
-      },
-      {
-        "ticker": "ORCL",
-        "value": 696996050
-      },
-      {
-        "ticker": "MU",
-        "value": 693177694
-      },
-      {
-        "ticker": "KO",
-        "value": 638252807
-      },
-      {
-        "ticker": "NFLX",
-        "value": 631325868
+        "ticker": "AAPL",
+        "value": 1520533354
       },
       {
         "ticker": "META",
-        "value": 631066179
+        "value": 1335902665
       },
       {
-        "ticker": "WMT",
-        "value": 624008915
+        "ticker": "WBD",
+        "value": 1294975700
+      },
+      {
+        "ticker": "PG",
+        "value": 1221473852
+      },
+      {
+        "ticker": "NSC",
+        "value": 1204977945
+      },
+      {
+        "ticker": "AMZN",
+        "value": 1194400434
+      },
+      {
+        "ticker": "TSLA",
+        "value": 904701634
+      },
+      {
+        "ticker": "JPM",
+        "value": 902582977
+      },
+      {
+        "ticker": "ARKK",
+        "value": 892323937
+      },
+      {
+        "ticker": "MRVL",
+        "value": 829096792
+      },
+      {
+        "ticker": "DRAM",
+        "value": 801301031
+      },
+      {
+        "ticker": "LLY",
+        "value": 788530350
+      },
+      {
+        "ticker": "MU",
+        "value": 783359647
+      },
+      {
+        "ticker": "AVGO",
+        "value": 774579045
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 757363778
+      },
+      {
+        "ticker": "INTC",
+        "value": 757140731
+      },
+      {
+        "ticker": "UNH",
+        "value": 747115354
+      },
+      {
+        "ticker": "NOW",
+        "value": 739278494
+      },
+      {
+        "ticker": "BLK",
+        "value": 736298918
+      },
+      {
+        "ticker": "GOOG",
+        "value": 731963357
       }
     ],
     "0000354204": [
       {
         "ticker": "NVDA",
-        "value": 18975560025
+        "value": 21448144835
       },
       {
         "ticker": "AAPL",
-        "value": 17215574642
+        "value": 19872600657
       },
       {
         "ticker": "MSFT",
-        "value": 11417674188
+        "value": 15762044256
       },
       {
         "ticker": "AMZN",
-        "value": 10012255168
-      },
-      {
-        "ticker": "MU",
-        "value": 7812936894
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 6366198267
+        "value": 11160517438
       },
       {
         "ticker": "META",
-        "value": 6359612103
+        "value": 8663317430
+      },
+      {
+        "ticker": "MU",
+        "value": 6705110980
       },
       {
         "ticker": "JPM",
-        "value": 6356573729
+        "value": 6258300331
       },
       {
-        "ticker": "GOOG",
-        "value": 4985515817
+        "ticker": "GOOGL",
+        "value": 6061994900
       },
       {
         "ticker": "AVGO",
-        "value": 4942086882
+        "value": 5078910954
+      },
+      {
+        "ticker": "GOOG",
+        "value": 4778868830
       },
       {
         "ticker": "LLY",
-        "value": 4802407409
+        "value": 4500650320
+      },
+      {
+        "ticker": "XOM",
+        "value": 4371239391
       },
       {
         "ticker": "JNJ",
-        "value": 3907906534
+        "value": 3970271770
       },
       {
         "ticker": "BRK-B",
-        "value": 3740583089
+        "value": 3678059824
       },
       {
         "ticker": "V",
-        "value": 3105639296
-      },
-      {
-        "ticker": "CSCO",
-        "value": 2945611946
-      },
-      {
-        "ticker": "CAT",
-        "value": 2919766070
-      },
-      {
-        "ticker": "LRCX",
-        "value": 2579975512
-      },
-      {
-        "ticker": "INTC",
-        "value": 2465518080
-      },
-      {
-        "ticker": "AMD",
-        "value": 2286811926
-      },
-      {
-        "ticker": "MRK",
-        "value": 2246948350
-      },
-      {
-        "ticker": "MA",
-        "value": 2190708541
-      },
-      {
-        "ticker": "ASML",
-        "value": 2181016069
+        "value": 3333767213
       },
       {
         "ticker": "CVX",
-        "value": 2179056374
+        "value": 2676051283
       },
       {
-        "ticker": "TSLA",
-        "value": 2150954151
+        "ticker": "SHEL",
+        "value": 2520726555
       },
       {
-        "ticker": "KLAC",
-        "value": 2113768674
+        "ticker": "MA",
+        "value": 2367129630
+      },
+      {
+        "ticker": "MRK",
+        "value": 2365042019
+      },
+      {
+        "ticker": "CSCO",
+        "value": 2261120074
+      },
+      {
+        "ticker": "CAT",
+        "value": 2242515983
+      },
+      {
+        "ticker": "ASML",
+        "value": 2102853678
+      },
+      {
+        "ticker": "INTC",
+        "value": 2100748107
+      },
+      {
+        "ticker": "PG",
+        "value": 2043075415
+      },
+      {
+        "ticker": "AMD",
+        "value": 1980711177
       }
     ],
     "0001859606": [
       {
         "ticker": "SPY",
-        "value": 1155268125
+        "value": 1019846033
       },
       {
-        "ticker": "MU",
-        "value": 803537052
-      },
-      {
-        "ticker": "TSM",
-        "value": 702596686
-      },
-      {
-        "ticker": "NVDA",
-        "value": 486958433
+        "ticker": "IWM",
+        "value": 484381166
       },
       {
         "ticker": "DIA",
-        "value": 271866905
+        "value": 294447907
       },
       {
-        "ticker": "ORCL",
-        "value": 210121339
+        "ticker": "TSM",
+        "value": 227715906
       },
       {
-        "ticker": "AAPL",
-        "value": 201921774
-      },
-      {
-        "ticker": "MSFT",
-        "value": 175272027
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 142155711
-      },
-      {
-        "ticker": "GOOG",
-        "value": 126692125
-      },
-      {
-        "ticker": "COIN",
-        "value": 110917277
-      },
-      {
-        "ticker": "PLTR",
-        "value": 105364910
-      },
-      {
-        "ticker": "AMZN",
-        "value": 99053389
-      },
-      {
-        "ticker": "DDOG",
-        "value": 82158941
-      },
-      {
-        "ticker": "NFLX",
-        "value": 74922876
-      },
-      {
-        "ticker": "NET",
-        "value": 74873682
-      },
-      {
-        "ticker": "PYPL",
-        "value": 71511607
-      },
-      {
-        "ticker": "AVGO",
-        "value": 71227784
-      },
-      {
-        "ticker": "ADBE",
-        "value": 68015385
-      },
-      {
-        "ticker": "LYG",
-        "value": 63034770
-      },
-      {
-        "ticker": "SMCI",
-        "value": 47922962
-      },
-      {
-        "ticker": "SHEL",
-        "value": 45978118
-      },
-      {
-        "ticker": "NOW",
-        "value": 45257781
+        "ticker": "TLT",
+        "value": 97366637
       },
       {
         "ticker": "BRK-B",
-        "value": 38283338
+        "value": 95729892
       },
       {
-        "ticker": "COST",
-        "value": 36805132
+        "ticker": "META",
+        "value": 94804957
+      },
+      {
+        "ticker": "PLTR",
+        "value": 86970020
+      },
+      {
+        "ticker": "AVGO",
+        "value": 79095012
+      },
+      {
+        "ticker": "XLP",
+        "value": 78018543
+      },
+      {
+        "ticker": "EWZ",
+        "value": 73723449
+      },
+      {
+        "ticker": "JPM",
+        "value": 69699926
+      },
+      {
+        "ticker": "ORCL",
+        "value": 63909031
+      },
+      {
+        "ticker": "AMZN",
+        "value": 63561653
+      },
+      {
+        "ticker": "MSFT",
+        "value": 61735208
+      },
+      {
+        "ticker": "GOOG",
+        "value": 57419801
+      },
+      {
+        "ticker": "SLV",
+        "value": 56733244
+      },
+      {
+        "ticker": "SOXX",
+        "value": 52360371
+      },
+      {
+        "ticker": "QQQ",
+        "value": 52329850
+      },
+      {
+        "ticker": "WFC",
+        "value": 49617311
+      },
+      {
+        "ticker": "LYG",
+        "value": 46505174
+      },
+      {
+        "ticker": "C",
+        "value": 44285397
+      },
+      {
+        "ticker": "EEM",
+        "value": 42330500
+      },
+      {
+        "ticker": "TSLA",
+        "value": 39139446
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 37763468
       }
     ],
     "0001452861": [
       {
-        "ticker": "DIA",
-        "value": 628288901
+        "ticker": "SPY",
+        "value": 1180493280
       },
       {
-        "ticker": "MU",
-        "value": 569967625
+        "ticker": "IWM",
+        "value": 478190055
       },
       {
-        "ticker": "TSM",
-        "value": 548819623
-      },
-      {
-        "ticker": "AMZN",
-        "value": 387253640
+        "ticker": "CNEQ",
+        "value": 475371000
       },
       {
         "ticker": "EWY",
-        "value": 336589105
+        "value": 473092216
       },
       {
-        "ticker": "TSLA",
-        "value": 321055336
+        "ticker": "QQQ",
+        "value": 345044263
       },
       {
-        "ticker": "ASML",
-        "value": 251497047
+        "ticker": "MU",
+        "value": 301640217
       },
       {
-        "ticker": "AAPL",
-        "value": 243894889
+        "ticker": "TCAF",
+        "value": 295890042
       },
       {
-        "ticker": "META",
-        "value": 227615350
+        "ticker": "SOXX",
+        "value": 248322813
       },
       {
-        "ticker": "INTC",
-        "value": 147183983
+        "ticker": "PSLV",
+        "value": 218432991
       },
       {
-        "ticker": "MSFT",
-        "value": 113037743
+        "ticker": "TSM",
+        "value": 218306075
       },
       {
-        "ticker": "MRVL",
-        "value": 99047829
+        "ticker": "ALAI",
+        "value": 213919998
       },
       {
-        "ticker": "SMCI",
-        "value": 97388183
+        "ticker": "DIA",
+        "value": 182078191
       },
       {
-        "ticker": "JPM",
-        "value": 91521141
+        "ticker": "AGIX",
+        "value": 173685790
       },
       {
         "ticker": "BABA",
-        "value": 90256425
-      },
-      {
-        "ticker": "COST",
-        "value": 86826584
-      },
-      {
-        "ticker": "SNDK",
-        "value": 78634678
-      },
-      {
-        "ticker": "ASTS",
-        "value": 74286960
-      },
-      {
-        "ticker": "BE",
-        "value": 73771622
+        "value": 117363564
       },
       {
         "ticker": "ORCL",
-        "value": 67642058
+        "value": 113612043
+      },
+      {
+        "ticker": "ETHA",
+        "value": 107285373
+      },
+      {
+        "ticker": "PHYS",
+        "value": 105156976
+      },
+      {
+        "ticker": "GEV",
+        "value": 96715209
+      },
+      {
+        "ticker": "IREN",
+        "value": 95650043
+      },
+      {
+        "ticker": "IVV",
+        "value": 94962337
+      },
+      {
+        "ticker": "AVGO",
+        "value": 94723318
+      },
+      {
+        "ticker": "SNDK",
+        "value": 90486459
+      },
+      {
+        "ticker": "GOOG",
+        "value": 80374433
       },
       {
         "ticker": "BA",
-        "value": 65139719
+        "value": 79472188
       },
       {
-        "ticker": "WDC",
-        "value": 59863393
-      },
-      {
-        "ticker": "KLAC",
-        "value": 58681388
-      },
-      {
-        "ticker": "TTWO",
-        "value": 55201584
-      },
-      {
-        "ticker": "CVX",
-        "value": 54569352
+        "ticker": "GLD",
+        "value": 76855797
       }
     ],
     "0001273087": [
       {
         "ticker": "IVV",
-        "value": 10861849635
-      },
-      {
-        "ticker": "SPY",
-        "value": 3627143288
-      },
-      {
-        "ticker": "SPCX",
-        "value": 2981723351
+        "value": 8612684003
       },
       {
         "ticker": "NVDA",
-        "value": 2432616985
-      },
-      {
-        "ticker": "NSC",
-        "value": 1636411612
-      },
-      {
-        "ticker": "MSFT",
-        "value": 1581942010
-      },
-      {
-        "ticker": "WBD",
-        "value": 1537150949
+        "value": 2978481488
       },
       {
         "ticker": "VOO",
-        "value": 1253428937
+        "value": 1927371308
       },
       {
-        "ticker": "AMZN",
-        "value": 981185003
+        "ticker": "SPY",
+        "value": 1830099989
       },
       {
-        "ticker": "SNDK",
-        "value": 832478491
-      },
-      {
-        "ticker": "BE",
-        "value": 763548945
-      },
-      {
-        "ticker": "TSM",
-        "value": 760503959
-      },
-      {
-        "ticker": "META",
-        "value": 731851153
-      },
-      {
-        "ticker": "FCX",
-        "value": 720239549
-      },
-      {
-        "ticker": "KVUE",
-        "value": 705904787
+        "ticker": "WBD",
+        "value": 1501092146
       },
       {
         "ticker": "QQQ",
-        "value": 687543542
+        "value": 1332642392
       },
       {
-        "ticker": "UNH",
-        "value": 672345116
-      },
-      {
-        "ticker": "NRG",
-        "value": 621881415
+        "ticker": "MSFT",
+        "value": 1320595430
       },
       {
         "ticker": "MU",
-        "value": 596912216
+        "value": 1311623319
       },
       {
-        "ticker": "CRDO",
-        "value": 543303886
+        "ticker": "NSC",
+        "value": 1206735228
       },
       {
-        "ticker": "CVX",
-        "value": 506626875
+        "ticker": "TSLA",
+        "value": 1169919980
       },
       {
-        "ticker": "AMD",
-        "value": 501896945
+        "ticker": "IBIT",
+        "value": 985507835
+      },
+      {
+        "ticker": "MRNA",
+        "value": 749841968
+      },
+      {
+        "ticker": "SNDK",
+        "value": 731160934
+      },
+      {
+        "ticker": "SHOP",
+        "value": 710573593
+      },
+      {
+        "ticker": "D",
+        "value": 705309400
+      },
+      {
+        "ticker": "MDT",
+        "value": 670677462
+      },
+      {
+        "ticker": "AMZN",
+        "value": 657702682
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 646457504
+      },
+      {
+        "ticker": "ETHA",
+        "value": 617812587
+      },
+      {
+        "ticker": "NEE",
+        "value": 592976261
+      },
+      {
+        "ticker": "TSM",
+        "value": 584593343
       },
       {
         "ticker": "LNG",
-        "value": 494554712
+        "value": 557163282
       },
       {
-        "ticker": "BLK",
-        "value": 476224129
+        "ticker": "ALAB",
+        "value": 556032971
       },
       {
-        "ticker": "CBRE",
-        "value": 452690262
+        "ticker": "AAPL",
+        "value": 553506215
+      },
+      {
+        "ticker": "META",
+        "value": 522508144
       }
     ],
     "0001167557": [
       {
         "ticker": "NVDA",
-        "value": 7482980223
+        "value": 10165105627
       },
       {
         "ticker": "AAPL",
-        "value": 5010144622
-      },
-      {
-        "ticker": "MU",
-        "value": 4425233125
+        "value": 6956543948
       },
       {
         "ticker": "MSFT",
-        "value": 4262699279
+        "value": 6475052553
       },
       {
         "ticker": "AMZN",
-        "value": 2842052055
+        "value": 4133361042
       },
       {
-        "ticker": "AVGO",
-        "value": 2516811522
-      },
-      {
-        "ticker": "GOOG",
-        "value": 2242857213
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 2107414039
-      },
-      {
-        "ticker": "FIX",
-        "value": 2084632305
-      },
-      {
-        "ticker": "WDC",
-        "value": 1878442049
-      },
-      {
-        "ticker": "CNC",
-        "value": 1840885817
-      },
-      {
-        "ticker": "GEV",
-        "value": 1709176459
-      },
-      {
-        "ticker": "BMY",
-        "value": 1576338331
-      },
-      {
-        "ticker": "ABNB",
-        "value": 1520296603
-      },
-      {
-        "ticker": "LRCX",
-        "value": 1510312357
-      },
-      {
-        "ticker": "INTC",
-        "value": 1474202380
-      },
-      {
-        "ticker": "PCG",
-        "value": 1451299860
-      },
-      {
-        "ticker": "EIX",
-        "value": 1391776105
-      },
-      {
-        "ticker": "CB",
-        "value": 1364088609
-      },
-      {
-        "ticker": "FTNT",
-        "value": 1331939724
-      },
-      {
-        "ticker": "LLY",
-        "value": 1242135647
-      },
-      {
-        "ticker": "TSLA",
-        "value": 1239464005
+        "ticker": "MU",
+        "value": 4085601725
       },
       {
         "ticker": "META",
-        "value": 1205681266
+        "value": 2707719324
+      },
+      {
+        "ticker": "AVGO",
+        "value": 2525295527
+      },
+      {
+        "ticker": "GOOG",
+        "value": 2414823040
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 2247990270
+      },
+      {
+        "ticker": "FTNT",
+        "value": 2123223193
+      },
+      {
+        "ticker": "INTC",
+        "value": 1982706293
+      },
+      {
+        "ticker": "FIX",
+        "value": 1924630077
+      },
+      {
+        "ticker": "CNC",
+        "value": 1918406849
+      },
+      {
+        "ticker": "ABNB",
+        "value": 1771343902
+      },
+      {
+        "ticker": "COF",
+        "value": 1760026807
+      },
+      {
+        "ticker": "PSX",
+        "value": 1656535926
+      },
+      {
+        "ticker": "GE",
+        "value": 1594185750
+      },
+      {
+        "ticker": "BMY",
+        "value": 1552793191
+      },
+      {
+        "ticker": "GEV",
+        "value": 1532741268
+      },
+      {
+        "ticker": "TEAM",
+        "value": 1531577287
+      },
+      {
+        "ticker": "ORCL",
+        "value": 1461772199
       },
       {
         "ticker": "BRK-B",
-        "value": 1190777689
+        "value": 1415550603
       },
       {
-        "ticker": "COST",
-        "value": 1172842175
+        "ticker": "CB",
+        "value": 1413739239
+      },
+      {
+        "ticker": "OXY",
+        "value": 1391886545
+      },
+      {
+        "ticker": "VRSN",
+        "value": 1381160672
       }
     ],
     "0001164508": [
       {
         "ticker": "MSFT",
-        "value": 10317548607
+        "value": 13117839788
       },
       {
         "ticker": "AMZN",
-        "value": 9616275296
-      },
-      {
-        "ticker": "AAPL",
-        "value": 8648688427
+        "value": 10359066600
       },
       {
         "ticker": "NVDA",
-        "value": 6952365074
+        "value": 7515318490
       },
       {
-        "ticker": "GOOGL",
-        "value": 5350765298
-      },
-      {
-        "ticker": "LRCX",
-        "value": 5316611569
-      },
-      {
-        "ticker": "GOOG",
-        "value": 5063810168
+        "ticker": "AAPL",
+        "value": 5891186778
       },
       {
         "ticker": "SNDK",
-        "value": 4932682158
+        "value": 5139979558
       },
       {
-        "ticker": "AVGO",
-        "value": 3246274708
+        "ticker": "LRCX",
+        "value": 4189977181
       },
       {
-        "ticker": "ASML",
-        "value": 2912352596
+        "ticker": "GOOGL",
+        "value": 4094388546
+      },
+      {
+        "ticker": "GOOG",
+        "value": 4088336648
       },
       {
         "ticker": "PLTR",
-        "value": 2393756852
-      },
-      {
-        "ticker": "CSCO",
-        "value": 2271609565
+        "value": 3492103409
       },
       {
         "ticker": "MA",
-        "value": 2175841234
+        "value": 2695767345
+      },
+      {
+        "ticker": "MU",
+        "value": 2603928461
+      },
+      {
+        "ticker": "ASML",
+        "value": 2442891753
+      },
+      {
+        "ticker": "CSCO",
+        "value": 2313419024
+      },
+      {
+        "ticker": "STX",
+        "value": 2302822729
       },
       {
         "ticker": "CRM",
-        "value": 2080227356
+        "value": 2071185591
       },
       {
         "ticker": "FTNT",
-        "value": 1555762278
+        "value": 1942662681
       },
       {
-        "ticker": "ISRG",
-        "value": 1489111567
+        "ticker": "APH",
+        "value": 1843415835
       },
       {
         "ticker": "SU",
-        "value": 1436585087
+        "value": 1757497977
       },
       {
-        "ticker": "KLAC",
-        "value": 1421776997
+        "ticker": "ISRG",
+        "value": 1703162842
+      },
+      {
+        "ticker": "CRWD",
+        "value": 1700921322
       },
       {
         "ticker": "ADBE",
-        "value": 1391470231
-      },
-      {
-        "ticker": "TSM",
-        "value": 1345912608
+        "value": 1556841673
       },
       {
         "ticker": "ANET",
-        "value": 1293799964
+        "value": 1394399515
+      },
+      {
+        "ticker": "VLO",
+        "value": 1375874410
+      },
+      {
+        "ticker": "ABT",
+        "value": 1331701933
       },
       {
         "ticker": "CMCSA",
-        "value": 1284118978
-      },
-      {
-        "ticker": "UNH",
-        "value": 1251138985
-      },
-      {
-        "ticker": "LITE",
-        "value": 1176032152
-      },
-      {
-        "ticker": "MCK",
-        "value": 1172653420
+        "value": 1320156069
       }
     ],
     "0001009207": [
       {
         "ticker": "SPY",
-        "value": 10475861318
+        "value": 8886385922
       },
       {
         "ticker": "NVDA",
-        "value": 4010367454
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 2828842286
-      },
-      {
-        "ticker": "AMZN",
-        "value": 2608841754
-      },
-      {
-        "ticker": "GOOG",
-        "value": 2385407502
-      },
-      {
-        "ticker": "META",
-        "value": 1913547390
-      },
-      {
-        "ticker": "TSLA",
-        "value": 1829396335
-      },
-      {
-        "ticker": "AMD",
-        "value": 1790642295
-      },
-      {
-        "ticker": "CRWD",
-        "value": 1628007325
-      },
-      {
-        "ticker": "AAPL",
-        "value": 1621473900
-      },
-      {
-        "ticker": "HD",
-        "value": 1522106924
-      },
-      {
-        "ticker": "MSFT",
-        "value": 1329366065
-      },
-      {
-        "ticker": "SNDK",
-        "value": 1277633898
-      },
-      {
-        "ticker": "BE",
-        "value": 1258715897
-      },
-      {
-        "ticker": "WDC",
-        "value": 1214709393
+        "value": 4281442829
       },
       {
         "ticker": "INTC",
-        "value": 1171519158
+        "value": 2221620761
       },
       {
-        "ticker": "GM",
-        "value": 1156264516
+        "ticker": "GOOGL",
+        "value": 2193240930
       },
       {
-        "ticker": "BSX",
-        "value": 1086522216
+        "ticker": "MSFT",
+        "value": 2093493672
+      },
+      {
+        "ticker": "AMZN",
+        "value": 1676513657
+      },
+      {
+        "ticker": "AAPL",
+        "value": 1666634556
       },
       {
         "ticker": "WBD",
-        "value": 1086408064
+        "value": 1563909071
       },
       {
-        "ticker": "AVGO",
-        "value": 1028296318
+        "ticker": "GOOG",
+        "value": 1531608241
       },
       {
-        "ticker": "MA",
-        "value": 1020690120
+        "ticker": "HD",
+        "value": 1422445448
       },
       {
-        "ticker": "BRK-B",
-        "value": 961015007
-      },
-      {
-        "ticker": "SPCX",
-        "value": 912392400
+        "ticker": "PLTR",
+        "value": 1389434335
       },
       {
         "ticker": "MU",
-        "value": 887386987
+        "value": 1375979395
       },
       {
-        "ticker": "V",
-        "value": 886138685
+        "ticker": "NSC",
+        "value": 1194957693
+      },
+      {
+        "ticker": "WDC",
+        "value": 1171689227
+      },
+      {
+        "ticker": "META",
+        "value": 1158286502
+      },
+      {
+        "ticker": "AVGO",
+        "value": 1019063124
+      },
+      {
+        "ticker": "SCHW",
+        "value": 985407838
+      },
+      {
+        "ticker": "INTU",
+        "value": 974420072
+      },
+      {
+        "ticker": "BSX",
+        "value": 927376246
+      },
+      {
+        "ticker": "COST",
+        "value": 920944551
+      },
+      {
+        "ticker": "TSM",
+        "value": 879333597
+      },
+      {
+        "ticker": "NET",
+        "value": 865923927
+      },
+      {
+        "ticker": "DVN",
+        "value": 815966506
+      },
+      {
+        "ticker": "C",
+        "value": 783918274
+      },
+      {
+        "ticker": "AZN",
+        "value": 771176199
       }
     ],
     "0001488542": [
       {
         "ticker": "NVDA",
-        "value": 304275262
-      },
-      {
-        "ticker": "IWM",
-        "value": 161284564
+        "value": 243106855
       },
       {
         "ticker": "TLT",
-        "value": 160827360
+        "value": 232116520
       },
       {
-        "ticker": "GOOGL",
-        "value": 131598286
-      },
-      {
-        "ticker": "SOXX",
-        "value": 103503244
+        "ticker": "IWM",
+        "value": 136874719
       },
       {
         "ticker": "AMZN",
-        "value": 96574891
+        "value": 126771257
+      },
+      {
+        "ticker": "SOXX",
+        "value": 90878338
       },
       {
         "ticker": "ORCL",
-        "value": 83136642
+        "value": 80497617
+      },
+      {
+        "ticker": "HYG",
+        "value": 78564417
       },
       {
         "ticker": "AAPL",
-        "value": 75103098
+        "value": 64178948
       },
       {
         "ticker": "MSFT",
-        "value": 73681894
+        "value": 51865473
       },
       {
-        "ticker": "TSM",
-        "value": 70397160
-      },
-      {
-        "ticker": "TSLA",
-        "value": 63369699
-      },
-      {
-        "ticker": "MU",
-        "value": 60810305
-      },
-      {
-        "ticker": "GOOG",
-        "value": 52182247
-      },
-      {
-        "ticker": "SPY",
-        "value": 39949207
-      },
-      {
-        "ticker": "FCX",
-        "value": 39419766
-      },
-      {
-        "ticker": "KLAC",
-        "value": 37123605
-      },
-      {
-        "ticker": "META",
-        "value": 33962443
-      },
-      {
-        "ticker": "ASML",
-        "value": 32638752
-      },
-      {
-        "ticker": "AVGO",
-        "value": 31746110
-      },
-      {
-        "ticker": "NOW",
-        "value": 28970698
-      },
-      {
-        "ticker": "MRVL",
-        "value": 28200650
+        "ticker": "DRAM",
+        "value": 51116892
       },
       {
         "ticker": "GLD",
-        "value": 28172597
+        "value": 49292502
       },
       {
-        "ticker": "UNH",
-        "value": 27381288
+        "ticker": "ASML",
+        "value": 37733462
+      },
+      {
+        "ticker": "FCX",
+        "value": 32396000
+      },
+      {
+        "ticker": "SOXL",
+        "value": 29327735
+      },
+      {
+        "ticker": "CI",
+        "value": 25592522
+      },
+      {
+        "ticker": "XLI",
+        "value": 24082189
+      },
+      {
+        "ticker": "C",
+        "value": 20399056
+      },
+      {
+        "ticker": "XLK",
+        "value": 20311020
       },
       {
         "ticker": "GEV",
-        "value": 23910750
+        "value": 19844330
       },
       {
-        "ticker": "PLTR",
-        "value": 23531872
+        "ticker": "TSM",
+        "value": 19095657
+      },
+      {
+        "ticker": "EWZ",
+        "value": 19014933
+      },
+      {
+        "ticker": "ASTS",
+        "value": 17528802
+      },
+      {
+        "ticker": "USO",
+        "value": 17245998
+      },
+      {
+        "ticker": "MRVL",
+        "value": 16803227
+      },
+      {
+        "ticker": "NOK",
+        "value": 16673871
       }
     ],
     "0001179392": [
       {
-        "ticker": "AMZN",
-        "value": 1362419844
-      },
-      {
         "ticker": "NVDA",
-        "value": 1257480412
-      },
-      {
-        "ticker": "AAPL",
-        "value": 1208486866
-      },
-      {
-        "ticker": "TSLA",
-        "value": 1203587278
-      },
-      {
-        "ticker": "BRK-B",
-        "value": 1138084514
-      },
-      {
-        "ticker": "JPM",
-        "value": 968083712
-      },
-      {
-        "ticker": "MA",
-        "value": 945608990
-      },
-      {
-        "ticker": "COST",
-        "value": 941298914
-      },
-      {
-        "ticker": "ASML",
-        "value": 918136507
-      },
-      {
-        "ticker": "AMD",
-        "value": 880322051
-      },
-      {
-        "ticker": "C",
-        "value": 831086119
-      },
-      {
-        "ticker": "BSX",
-        "value": 826243102
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 802885668
-      },
-      {
-        "ticker": "LMT",
-        "value": 799768649
-      },
-      {
-        "ticker": "ISRG",
-        "value": 787059623
-      },
-      {
-        "ticker": "SCHW",
-        "value": 777444414
-      },
-      {
-        "ticker": "KMB",
-        "value": 774386955
-      },
-      {
-        "ticker": "GS",
-        "value": 762112807
-      },
-      {
-        "ticker": "TMUS",
-        "value": 745358909
-      },
-      {
-        "ticker": "ABT",
-        "value": 737381823
-      },
-      {
-        "ticker": "RBLX",
-        "value": 731337533
-      },
-      {
-        "ticker": "MS",
-        "value": 715658056
+        "value": 2393743502
       },
       {
         "ticker": "MSFT",
-        "value": 682359145
+        "value": 1776059862
+      },
+      {
+        "ticker": "AAPL",
+        "value": 1352107490
+      },
+      {
+        "ticker": "JPM",
+        "value": 1102402643
+      },
+      {
+        "ticker": "COST",
+        "value": 1074403295
+      },
+      {
+        "ticker": "AMD",
+        "value": 1015162497
+      },
+      {
+        "ticker": "ASML",
+        "value": 1010194439
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 939697620
+      },
+      {
+        "ticker": "TSLA",
+        "value": 882535589
+      },
+      {
+        "ticker": "BSX",
+        "value": 873296078
       },
       {
         "ticker": "NET",
-        "value": 634338966
+        "value": 872681996
       },
       {
-        "ticker": "CMG",
-        "value": 628540456
+        "ticker": "AMZN",
+        "value": 853750097
+      },
+      {
+        "ticker": "QQQ",
+        "value": 849896601
+      },
+      {
+        "ticker": "TMUS",
+        "value": 842075322
+      },
+      {
+        "ticker": "GS",
+        "value": 827926038
+      },
+      {
+        "ticker": "CAT",
+        "value": 808081961
+      },
+      {
+        "ticker": "ABNB",
+        "value": 805253145
+      },
+      {
+        "ticker": "SCHW",
+        "value": 786681502
+      },
+      {
+        "ticker": "BLK",
+        "value": 755595778
+      },
+      {
+        "ticker": "SMCI",
+        "value": 755182018
+      },
+      {
+        "ticker": "C",
+        "value": 739002309
+      },
+      {
+        "ticker": "CRWV",
+        "value": 738523645
+      },
+      {
+        "ticker": "KO",
+        "value": 735674542
+      },
+      {
+        "ticker": "WFC",
+        "value": 706361520
+      },
+      {
+        "ticker": "KMB",
+        "value": 669736938
       }
     ],
     "0001318757": [
       {
         "ticker": "IVV",
-        "value": 29827184088
+        "value": 11560162651
       },
       {
-        "ticker": "AAPL",
-        "value": 2628626416
+        "ticker": "SPY",
+        "value": 5303639410
       },
       {
-        "ticker": "AMZN",
-        "value": 2267614698
-      },
-      {
-        "ticker": "AMD",
-        "value": 2264384440
+        "ticker": "VOO",
+        "value": 3510535552
       },
       {
         "ticker": "NVDA",
-        "value": 1728060793
+        "value": 3444390531
       },
       {
-        "ticker": "MU",
-        "value": 1556805046
+        "ticker": "SPYM",
+        "value": 3137432533
+      },
+      {
+        "ticker": "AAPL",
+        "value": 2314119925
+      },
+      {
+        "ticker": "AVGO",
+        "value": 1572838416
       },
       {
         "ticker": "MSFT",
-        "value": 1245972969
+        "value": 1548650764
       },
       {
-        "ticker": "COST",
-        "value": 1098677711
+        "ticker": "GOOG",
+        "value": 1519156534
       },
       {
-        "ticker": "MS",
-        "value": 971794975
-      },
-      {
-        "ticker": "TSLA",
-        "value": 920446313
-      },
-      {
-        "ticker": "TSM",
-        "value": 864629026
+        "ticker": "AMZN",
+        "value": 1463719055
       },
       {
         "ticker": "GOOGL",
-        "value": 790119925
-      },
-      {
-        "ticker": "HLT",
-        "value": 766443148
-      },
-      {
-        "ticker": "UNH",
-        "value": 761869377
+        "value": 1271217059
       },
       {
         "ticker": "JNJ",
-        "value": 759252713
+        "value": 1207160127
+      },
+      {
+        "ticker": "INTC",
+        "value": 938409575
+      },
+      {
+        "ticker": "HLT",
+        "value": 890014823
+      },
+      {
+        "ticker": "AMAT",
+        "value": 866945850
       },
       {
         "ticker": "ABBV",
-        "value": 752532440
+        "value": 844447834
       },
       {
-        "ticker": "BAC",
-        "value": 711307948
+        "ticker": "TSLA",
+        "value": 720278309
       },
       {
-        "ticker": "KO",
-        "value": 669717623
+        "ticker": "MS",
+        "value": 578498157
       },
       {
-        "ticker": "JPM",
-        "value": 647481654
+        "ticker": "UPS",
+        "value": 555220196
       },
       {
-        "ticker": "ABT",
-        "value": 502920825
+        "ticker": "COST",
+        "value": 554038384
       },
       {
-        "ticker": "META",
-        "value": 502189669
+        "ticker": "PANW",
+        "value": 551586230
       },
       {
-        "ticker": "CME",
-        "value": 494947163
+        "ticker": "TSM",
+        "value": 551176514
       },
       {
-        "ticker": "BE",
-        "value": 490053203
+        "ticker": "ORCL",
+        "value": 531874894
       },
       {
-        "ticker": "AXP",
-        "value": 483414392
+        "ticker": "PG",
+        "value": 497037167
       },
       {
-        "ticker": "SNDK",
-        "value": 475702969
+        "ticker": "NOW",
+        "value": 470244677
       }
     ],
     "0001729829": [
       {
-        "ticker": "AMZN",
-        "value": 1111132896
-      },
-      {
-        "ticker": "AAPL",
-        "value": 1054728250
-      },
-      {
-        "ticker": "SPY",
-        "value": 987714594
-      },
-      {
-        "ticker": "CVX",
-        "value": 941481162
-      },
-      {
-        "ticker": "SNDK",
-        "value": 931433495
-      },
-      {
-        "ticker": "MU",
-        "value": 870992207
-      },
-      {
-        "ticker": "JPM",
-        "value": 840123214
-      },
-      {
-        "ticker": "GS",
-        "value": 728856938
+        "ticker": "WBD",
+        "value": 2129771945
       },
       {
         "ticker": "NVDA",
-        "value": 677909322
+        "value": 1866100106
       },
       {
-        "ticker": "INTC",
-        "value": 662121161
+        "ticker": "AAPL",
+        "value": 1468700148
       },
       {
-        "ticker": "QQQ",
-        "value": 654205241
+        "ticker": "AMZN",
+        "value": 1336804212
       },
       {
-        "ticker": "AMD",
-        "value": 631179269
+        "ticker": "META",
+        "value": 1111242626
       },
       {
-        "ticker": "C",
-        "value": 602023664
+        "ticker": "MU",
+        "value": 934721045
+      },
+      {
+        "ticker": "SHOP",
+        "value": 931724789
       },
       {
         "ticker": "MSFT",
-        "value": 586872635
+        "value": 896004480
+      },
+      {
+        "ticker": "JPM",
+        "value": 880691956
+      },
+      {
+        "ticker": "GS",
+        "value": 832140623
+      },
+      {
+        "ticker": "AMD",
+        "value": 807660428
       },
       {
         "ticker": "WDC",
-        "value": 585022171
+        "value": 782573137
+      },
+      {
+        "ticker": "BAC",
+        "value": 714366317
+      },
+      {
+        "ticker": "LNG",
+        "value": 697899332
       },
       {
         "ticker": "UNH",
-        "value": 584349595
+        "value": 671929295
       },
       {
-        "ticker": "WBD",
-        "value": 579154215
+        "ticker": "COST",
+        "value": 625842364
       },
       {
-        "ticker": "CRM",
-        "value": 543689157
+        "ticker": "CAT",
+        "value": 610659461
       },
       {
-        "ticker": "PEP",
-        "value": 477296915
+        "ticker": "STX",
+        "value": 609651060
       },
       {
-        "ticker": "PH",
-        "value": 472293067
+        "ticker": "MRK",
+        "value": 585051045
       },
       {
-        "ticker": "BE",
-        "value": 445616778
+        "ticker": "GOOG",
+        "value": 582437798
       },
       {
-        "ticker": "ATI",
-        "value": 422587919
+        "ticker": "MS",
+        "value": 574486410
       },
       {
-        "ticker": "LLY",
-        "value": 415600096
+        "ticker": "GOOGL",
+        "value": 564749038
       },
       {
-        "ticker": "MA",
-        "value": 401587435
+        "ticker": "MRNA",
+        "value": 562915252
       },
       {
-        "ticker": "CSCO",
-        "value": 397862979
+        "ticker": "AMAT",
+        "value": 529847466
+      },
+      {
+        "ticker": "INTU",
+        "value": 528370368
       }
     ],
     "0001642575": [
       {
         "ticker": "IVV",
-        "value": 5994063887
-      },
-      {
-        "ticker": "SPY",
-        "value": 935479526
-      },
-      {
-        "ticker": "AMZN",
-        "value": 918281119
+        "value": 4893736315
       },
       {
         "ticker": "NVDA",
-        "value": 852838605
-      },
-      {
-        "ticker": "AAPL",
-        "value": 840388248
+        "value": 1258380651
       },
       {
         "ticker": "MSFT",
-        "value": 722268927
+        "value": 970897132
       },
       {
-        "ticker": "AMD",
-        "value": 594300556
+        "ticker": "AAPL",
+        "value": 932827983
       },
       {
-        "ticker": "MU",
-        "value": 502316996
+        "ticker": "AMZN",
+        "value": 719780398
       },
       {
         "ticker": "TSLA",
-        "value": 501671912
+        "value": 498984205
       },
       {
-        "ticker": "SNDK",
-        "value": 481537361
-      },
-      {
-        "ticker": "WMT",
-        "value": 451668308
+        "ticker": "SPY",
+        "value": 483915427
       },
       {
         "ticker": "AVGO",
-        "value": 385962285
+        "value": 434199376
       },
       {
-        "ticker": "ADI",
-        "value": 375608832
-      },
-      {
-        "ticker": "CVX",
-        "value": 342421206
-      },
-      {
-        "ticker": "KLAC",
-        "value": 320456147
+        "ticker": "AMAT",
+        "value": 410881046
       },
       {
         "ticker": "JNJ",
-        "value": 316720654
+        "value": 403667610
       },
       {
-        "ticker": "META",
-        "value": 308510553
+        "ticker": "COST",
+        "value": 403235103
       },
       {
-        "ticker": "ISRG",
-        "value": 296346762
+        "ticker": "GOOG",
+        "value": 373212522
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 360478165
       },
       {
         "ticker": "BRK-B",
-        "value": 295904626
+        "value": 340431485
       },
       {
-        "ticker": "LLY",
-        "value": 294542826
+        "ticker": "WFC",
+        "value": 332588858
       },
       {
-        "ticker": "LITE",
-        "value": 284865623
+        "ticker": "PG",
+        "value": 316055914
       },
       {
-        "ticker": "PEP",
-        "value": 268117049
+        "ticker": "NSC",
+        "value": 315048057
       },
       {
-        "ticker": "EQIX",
-        "value": 267041555
+        "ticker": "LRCX",
+        "value": 287067149
       },
       {
-        "ticker": "GS",
-        "value": 264919269
+        "ticker": "LOW",
+        "value": 251684484
       },
       {
-        "ticker": "INTU",
-        "value": 242040177
+        "ticker": "EEM",
+        "value": 244665929
+      },
+      {
+        "ticker": "NFLX",
+        "value": 233940763
+      },
+      {
+        "ticker": "SNDK",
+        "value": 229035640
+      },
+      {
+        "ticker": "WMT",
+        "value": 213589790
+      },
+      {
+        "ticker": "ADI",
+        "value": 197632591
+      },
+      {
+        "ticker": "UNH",
+        "value": 194193396
       }
     ],
     "0001632341": [
       {
-        "ticker": "NVDA",
-        "value": 396626802
-      },
-      {
         "ticker": "MU",
-        "value": 150090020
-      },
-      {
-        "ticker": "SNDK",
-        "value": 123227071
-      },
-      {
-        "ticker": "INTC",
-        "value": 50610290
-      },
-      {
-        "ticker": "TSLA",
-        "value": 46023314
-      },
-      {
-        "ticker": "AMZN",
-        "value": 31970213
-      },
-      {
-        "ticker": "MSTR",
-        "value": 30152105
-      },
-      {
-        "ticker": "AAPL",
-        "value": 27266972
-      },
-      {
-        "ticker": "META",
-        "value": 24362856
-      },
-      {
-        "ticker": "AVGO",
-        "value": 23423900
+        "value": 97242413
       },
       {
         "ticker": "GLD",
-        "value": 20198275
+        "value": 79452364
+      },
+      {
+        "ticker": "AMZN",
+        "value": 67942956
+      },
+      {
+        "ticker": "SPY",
+        "value": 50271807
+      },
+      {
+        "ticker": "AAPL",
+        "value": 49146093
+      },
+      {
+        "ticker": "IWM",
+        "value": 46668013
+      },
+      {
+        "ticker": "AVGO",
+        "value": 46517925
+      },
+      {
+        "ticker": "META",
+        "value": 37005935
+      },
+      {
+        "ticker": "MSTR",
+        "value": 30070703
       },
       {
         "ticker": "AMD",
-        "value": 17029377
+        "value": 21061062
       },
       {
-        "ticker": "IYW",
-        "value": 13219627
+        "ticker": "SNDK",
+        "value": 17743398
+      },
+      {
+        "ticker": "IWB",
+        "value": 12077341
       },
       {
         "ticker": "IBIT",
-        "value": 11908699
+        "value": 10897053
+      },
+      {
+        "ticker": "IYW",
+        "value": 7742232
+      },
+      {
+        "ticker": "PLTR",
+        "value": 5192321
+      },
+      {
+        "ticker": "SLV",
+        "value": 4583146
+      },
+      {
+        "ticker": "BE",
+        "value": 3912896
+      },
+      {
+        "ticker": "DIA",
+        "value": 3091984
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 2317035
+      },
+      {
+        "ticker": "INTC",
+        "value": 2086351
       },
       {
         "ticker": "SMCI",
-        "value": 6512375
+        "value": 1958710
       },
       {
-        "ticker": "AGQ",
-        "value": 3522207
-      },
-      {
-        "ticker": "FXI",
-        "value": 3365599
-      },
-      {
-        "ticker": "IVV",
-        "value": 2992564
-      },
-      {
-        "ticker": "AGQ",
-        "value": 2880819
-      },
-      {
-        "ticker": "TLT",
-        "value": 2823082
-      },
-      {
-        "ticker": "ATMP",
-        "value": 1975244
-      },
-      {
-        "ticker": "ASML",
-        "value": 1651235
-      },
-      {
-        "ticker": "AGL",
-        "value": 1610165
+        "ticker": "SKHY",
+        "value": 1511872
       },
       {
         "ticker": "GDX",
-        "value": 1421101
+        "value": 1337984
       },
       {
-        "ticker": "IGV",
-        "value": 1360268
+        "ticker": "AGL",
+        "value": 1207301
+      },
+      {
+        "ticker": "VLUE",
+        "value": 1123452
       }
     ],
     "0001603466": [
       {
-        "ticker": "CRDO",
-        "value": 1673344247
-      },
-      {
-        "ticker": "ASML",
-        "value": 1103464780
-      },
-      {
         "ticker": "AMZN",
-        "value": 1060545311
+        "value": 1087444824
       },
       {
-        "ticker": "MKSI",
-        "value": 888195766
+        "ticker": "MSFT",
+        "value": 1054305956
+      },
+      {
+        "ticker": "CRDO",
+        "value": 895495406
+      },
+      {
+        "ticker": "INTC",
+        "value": 731919602
       },
       {
         "ticker": "ANET",
-        "value": 873138522
+        "value": 721547187
       },
       {
-        "ticker": "AMD",
-        "value": 771701757
-      },
-      {
-        "ticker": "TSM",
-        "value": 765973090
-      },
-      {
-        "ticker": "SNOW",
-        "value": 716103447
+        "ticker": "CLS",
+        "value": 681810569
       },
       {
         "ticker": "PG",
-        "value": 633924133
+        "value": 580516943
       },
       {
         "ticker": "RTX",
-        "value": 625749841
+        "value": 563592000
       },
       {
-        "ticker": "ORCL",
-        "value": 499820499
+        "ticker": "SNOW",
+        "value": 553764974
       },
       {
-        "ticker": "MDLZ",
-        "value": 475233510
+        "ticker": "SE",
+        "value": 528428605
       },
       {
-        "ticker": "KDP",
-        "value": 456535681
+        "ticker": "MA",
+        "value": 516485295
       },
       {
-        "ticker": "CPNG",
-        "value": 389219595
+        "ticker": "STX",
+        "value": 492643008
       },
       {
-        "ticker": "HD",
-        "value": 388587409
+        "ticker": "UNP",
+        "value": 464907708
       },
       {
-        "ticker": "SPOT",
-        "value": 387984133
+        "ticker": "ASML",
+        "value": 457287248
       },
       {
-        "ticker": "AVGO",
-        "value": 386627125
-      },
-      {
-        "ticker": "ONTO",
-        "value": 367914330
-      },
-      {
-        "ticker": "MU",
-        "value": 359772570
-      },
-      {
-        "ticker": "FIX",
-        "value": 356209928
-      },
-      {
-        "ticker": "UNH",
-        "value": 345328264
-      },
-      {
-        "ticker": "STZ",
-        "value": 342629716
-      },
-      {
-        "ticker": "XYZ",
-        "value": 339743256
-      },
-      {
-        "ticker": "AS",
-        "value": 329017386
+        "ticker": "T",
+        "value": 443046562
       },
       {
         "ticker": "EQIX",
-        "value": 328739577
+        "value": 418620128
+      },
+      {
+        "ticker": "META",
+        "value": 416381677
+      },
+      {
+        "ticker": "FWONK",
+        "value": 411305387
+      },
+      {
+        "ticker": "TXN",
+        "value": 404710444
+      },
+      {
+        "ticker": "NVDA",
+        "value": 400988234
+      },
+      {
+        "ticker": "XYZ",
+        "value": 348848526
+      },
+      {
+        "ticker": "BA",
+        "value": 342023529
+      },
+      {
+        "ticker": "HD",
+        "value": 329944959
+      },
+      {
+        "ticker": "BP",
+        "value": 327755325
+      },
+      {
+        "ticker": "CPNG",
+        "value": 322107213
       }
     ],
     "0001165408": [
       {
         "ticker": "NVDA",
-        "value": 4390096655
+        "value": 4840036786
       },
       {
         "ticker": "AAPL",
-        "value": 3759409681
+        "value": 4196003379
       },
       {
         "ticker": "MSFT",
-        "value": 2454450338
+        "value": 3300790005
       },
       {
         "ticker": "AMZN",
-        "value": 2086704834
+        "value": 2144562362
       },
       {
         "ticker": "GOOGL",
-        "value": 1861147223
+        "value": 1757354192
       },
       {
         "ticker": "AVGO",
-        "value": 1585286804
-      },
-      {
-        "ticker": "GOOG",
-        "value": 1489328350
-      },
-      {
-        "ticker": "MU",
-        "value": 1193654752
+        "value": 1450716723
       },
       {
         "ticker": "META",
-        "value": 1159552180
+        "value": 1440813005
       },
       {
-        "ticker": "TSLA",
-        "value": 1041957007
+        "ticker": "GOOG",
+        "value": 1402867469
+      },
+      {
+        "ticker": "MU",
+        "value": 1047035083
       },
       {
         "ticker": "LLY",
-        "value": 871024867
+        "value": 957149304
       },
       {
         "ticker": "AMD",
-        "value": 838946737
+        "value": 884540113
+      },
+      {
+        "ticker": "TSLA",
+        "value": 866765349
       },
       {
         "ticker": "BRK-B",
-        "value": 808164377
+        "value": 799692264
       },
       {
         "ticker": "JPM",
-        "value": 782242105
-      },
-      {
-        "ticker": "COP",
-        "value": 711343909
+        "value": 795670962
       },
       {
         "ticker": "JNJ",
-        "value": 651838132
+        "value": 649220578
       },
       {
-        "ticker": "INTC",
-        "value": 567370448
-      },
-      {
-        "ticker": "LRCX",
-        "value": 513808048
+        "ticker": "COP",
+        "value": 600954907
       },
       {
         "ticker": "V",
-        "value": 502976802
+        "value": 532936696
       },
       {
-        "ticker": "UNH",
-        "value": 461418710
+        "ticker": "INTC",
+        "value": 500732101
       },
       {
-        "ticker": "WMT",
-        "value": 413266033
+        "ticker": "XOM",
+        "value": 402647081
       },
       {
-        "ticker": "CSCO",
-        "value": 406719463
+        "ticker": "ROIV",
+        "value": 402279398
       },
       {
         "ticker": "ABBV",
-        "value": 402263652
+        "value": 391700681
       },
       {
-        "ticker": "CAT",
-        "value": 391567990
+        "ticker": "MA",
+        "value": 388074954
       },
       {
-        "ticker": "COST",
-        "value": 370143963
+        "ticker": "LRCX",
+        "value": 379954666
+      },
+      {
+        "ticker": "MRK",
+        "value": 372036466
+      },
+      {
+        "ticker": "PLTR",
+        "value": 370695690
       }
     ],
     "0001037389": [
       {
-        "ticker": "NVDA",
-        "value": 1418869170
-      },
-      {
-        "ticker": "META",
-        "value": 1139611745
-      },
-      {
-        "ticker": "INTC",
-        "value": 1022356867
-      },
-      {
-        "ticker": "UTHR",
-        "value": 925846052
-      },
-      {
-        "ticker": "PLTR",
-        "value": 883001728
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 828174623
-      },
-      {
-        "ticker": "EXEL",
-        "value": 730617099
-      },
-      {
-        "ticker": "KGC",
-        "value": 584529171
-      },
-      {
-        "ticker": "CRWD",
-        "value": 571561334
-      },
-      {
-        "ticker": "STRL",
-        "value": 564212756
-      },
-      {
-        "ticker": "GOOG",
-        "value": 556782741
-      },
-      {
-        "ticker": "AMZN",
-        "value": 545974975
-      },
-      {
-        "ticker": "AGX",
-        "value": 517763050
-      },
-      {
-        "ticker": "NFLX",
-        "value": 484655614
-      },
-      {
-        "ticker": "CVX",
-        "value": 475816787
-      },
-      {
-        "ticker": "TSLA",
-        "value": 467270040
+        "ticker": "MU",
+        "value": 1619650963
       },
       {
         "ticker": "AMD",
-        "value": 463818193
+        "value": 1205536416
       },
       {
-        "ticker": "AAPL",
-        "value": 459058610
+        "ticker": "UTHR",
+        "value": 908152909
+      },
+      {
+        "ticker": "INTC",
+        "value": 834545560
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 827731731
+      },
+      {
+        "ticker": "UNH",
+        "value": 817384838
+      },
+      {
+        "ticker": "EXEL",
+        "value": 747221198
       },
       {
         "ticker": "CORT",
-        "value": 457498555
+        "value": 558875064
       },
       {
-        "ticker": "ETSY",
-        "value": 451259996
+        "ticker": "GOOG",
+        "value": 547536817
+      },
+      {
+        "ticker": "KGC",
+        "value": 515295457
+      },
+      {
+        "ticker": "SNDK",
+        "value": 481009989
       },
       {
         "ticker": "W",
-        "value": 417223251
+        "value": 439667131
       },
       {
-        "ticker": "TSM",
-        "value": 405495136
+        "ticker": "ETSY",
+        "value": 431173491
+      },
+      {
+        "ticker": "ABNB",
+        "value": 430021826
+      },
+      {
+        "ticker": "P",
+        "value": 427511189
+      },
+      {
+        "ticker": "CVX",
+        "value": 421945455
+      },
+      {
+        "ticker": "PLTR",
+        "value": 415619954
       },
       {
         "ticker": "INCY",
-        "value": 398135284
+        "value": 403749774
+      },
+      {
+        "ticker": "NKE",
+        "value": 397906985
+      },
+      {
+        "ticker": "DELL",
+        "value": 363283879
+      },
+      {
+        "ticker": "BAC",
+        "value": 351255752
+      },
+      {
+        "ticker": "AZO",
+        "value": 348177361
       },
       {
         "ticker": "NBIX",
-        "value": 393680402
+        "value": 326330862
       },
       {
-        "ticker": "RBLX",
-        "value": 370548714
+        "ticker": "MELI",
+        "value": 319079290
+      },
+      {
+        "ticker": "CVNA",
+        "value": 313727532
       }
     ],
     "0001637460": [
       {
         "ticker": "NVDA",
-        "value": 2183995756
+        "value": 2461716470
       },
       {
         "ticker": "AAPL",
-        "value": 1911687223
-      },
-      {
-        "ticker": "AMZN",
-        "value": 1039812354
+        "value": 1840969194
       },
       {
         "ticker": "MSFT",
-        "value": 1029452017
+        "value": 1342411631
+      },
+      {
+        "ticker": "AMZN",
+        "value": 1028358154
       },
       {
         "ticker": "GOOGL",
-        "value": 878978318
-      },
-      {
-        "ticker": "SPY",
-        "value": 856202423
+        "value": 824217490
       },
       {
         "ticker": "AVGO",
-        "value": 788523283
-      },
-      {
-        "ticker": "MU",
-        "value": 533196563
-      },
-      {
-        "ticker": "TSM",
-        "value": 526892951
-      },
-      {
-        "ticker": "GOOG",
-        "value": 488455405
+        "value": 754457614
       },
       {
         "ticker": "META",
-        "value": 482865706
+        "value": 551520420
       },
       {
-        "ticker": "LLY",
-        "value": 478405849
+        "ticker": "TSM",
+        "value": 550056566
+      },
+      {
+        "ticker": "MU",
+        "value": 546598476
       },
       {
         "ticker": "MA",
-        "value": 470775519
+        "value": 502223729
       },
       {
-        "ticker": "AMD",
-        "value": 453975937
+        "ticker": "GILD",
+        "value": 462804871
       },
       {
-        "ticker": "ABBV",
-        "value": 428798586
-      },
-      {
-        "ticker": "COST",
-        "value": 409538475
-      },
-      {
-        "ticker": "TEL",
-        "value": 388598839
-      },
-      {
-        "ticker": "C",
-        "value": 370473280
-      },
-      {
-        "ticker": "V",
-        "value": 370374575
+        "ticker": "LLY",
+        "value": 451949663
       },
       {
         "ticker": "JPM",
-        "value": 364541529
+        "value": 443240741
       },
       {
-        "ticker": "AME",
-        "value": 356498831
+        "ticker": "GOOG",
+        "value": 435753645
       },
       {
-        "ticker": "TT",
-        "value": 345608663
+        "ticker": "AMD",
+        "value": 426735023
+      },
+      {
+        "ticker": "C",
+        "value": 412915475
+      },
+      {
+        "ticker": "TJX",
+        "value": 407820701
+      },
+      {
+        "ticker": "ABBV",
+        "value": 395344106
+      },
+      {
+        "ticker": "CMI",
+        "value": 395045875
       },
       {
         "ticker": "BAC",
-        "value": 338452254
+        "value": 381961927
+      },
+      {
+        "ticker": "COST",
+        "value": 381467053
+      },
+      {
+        "ticker": "V",
+        "value": 380916031
+      },
+      {
+        "ticker": "ADBE",
+        "value": 378379381
       },
       {
         "ticker": "KEYS",
-        "value": 338116860
+        "value": 375704569
       },
       {
-        "ticker": "LRCX",
-        "value": 336813976
+        "ticker": "CRM",
+        "value": 353311444
       }
     ],
     "0000923093": [
       {
-        "ticker": "IVV",
-        "value": 1209947124
+        "ticker": "SPY",
+        "value": 1150786554
       },
       {
         "ticker": "TSM",
-        "value": 653938511
-      },
-      {
-        "ticker": "MSFT",
-        "value": 623853942
+        "value": 706241881
       },
       {
         "ticker": "NVDA",
-        "value": 467726182
-      },
-      {
-        "ticker": "MU",
-        "value": 382521317
+        "value": 337759860
       },
       {
         "ticker": "IWM",
-        "value": 343933828
-      },
-      {
-        "ticker": "TSLA",
-        "value": 319328773
-      },
-      {
-        "ticker": "SPY",
-        "value": 312837635
-      },
-      {
-        "ticker": "AMZN",
-        "value": 290850354
+        "value": 337385693
       },
       {
         "ticker": "META",
-        "value": 249948108
+        "value": 282879665
       },
       {
-        "ticker": "KVUE",
-        "value": 210626560
+        "ticker": "IVV",
+        "value": 247213317
+      },
+      {
+        "ticker": "XLU",
+        "value": 239422058
+      },
+      {
+        "ticker": "TSLA",
+        "value": 231738475
+      },
+      {
+        "ticker": "AMZN",
+        "value": 230096752
       },
       {
         "ticker": "NSC",
-        "value": 203585346
+        "value": 213846540
+      },
+      {
+        "ticker": "IRDM",
+        "value": 189292178
+      },
+      {
+        "ticker": "SKHY",
+        "value": 184094755
       },
       {
         "ticker": "SPCX",
-        "value": 199367137
+        "value": 183007663
+      },
+      {
+        "ticker": "GOOG",
+        "value": 183000550
+      },
+      {
+        "ticker": "AMD",
+        "value": 168126330
       },
       {
         "ticker": "WBD",
-        "value": 194247026
+        "value": 164298292
       },
       {
         "ticker": "NFLX",
-        "value": 190979935
-      },
-      {
-        "ticker": "ORCL",
-        "value": 184946686
-      },
-      {
-        "ticker": "SNDK",
-        "value": 183706015
-      },
-      {
-        "ticker": "ALAB",
-        "value": 174370220
-      },
-      {
-        "ticker": "TECK",
-        "value": 169212279
-      },
-      {
-        "ticker": "INTC",
-        "value": 154317959
-      },
-      {
-        "ticker": "PLTR",
-        "value": 143813509
+        "value": 145229115
       },
       {
         "ticker": "PEN",
-        "value": 126504922
+        "value": 143253000
       },
       {
-        "ticker": "UNH",
-        "value": 125597152
+        "ticker": "PCG",
+        "value": 141018631
       },
       {
         "ticker": "GOOGL",
-        "value": 122507508
+        "value": 138769873
       },
       {
-        "ticker": "PANW",
-        "value": 116662000
+        "ticker": "MU",
+        "value": 133942908
+      },
+      {
+        "ticker": "CRM",
+        "value": 128374396
+      },
+      {
+        "ticker": "INTC",
+        "value": 112025865
+      },
+      {
+        "ticker": "NOW",
+        "value": 111475950
+      },
+      {
+        "ticker": "ORLY",
+        "value": 102962780
       }
     ],
     "0000932540": [
       {
-        "ticker": "TSM",
-        "value": 92280374
-      },
-      {
         "ticker": "MU",
-        "value": 84177753
+        "value": 118443427
       },
       {
-        "ticker": "MRVL",
-        "value": 55692025
+        "ticker": "URA",
+        "value": 71631929
       },
       {
         "ticker": "UNH",
-        "value": 52932143
+        "value": 56310072
       },
       {
-        "ticker": "KKR",
-        "value": 44329098
+        "ticker": "INTC",
+        "value": 38835733
       },
       {
-        "ticker": "BKNG",
-        "value": 34174133
+        "ticker": "KWEB",
+        "value": 38463690
       },
       {
-        "ticker": "OSCR",
-        "value": 32744154
+        "ticker": "XBI",
+        "value": 34617067
+      },
+      {
+        "ticker": "GLD",
+        "value": 34491536
       },
       {
         "ticker": "CI",
-        "value": 25188606
+        "value": 33941781
       },
       {
-        "ticker": "FCEL",
-        "value": 25075672
+        "ticker": "KKR",
+        "value": 32943962
       },
       {
-        "ticker": "MAR",
-        "value": 23676995
+        "ticker": "XLK",
+        "value": 30619019
       },
       {
-        "ticker": "CHTR",
-        "value": 23336234
+        "ticker": "SKHY",
+        "value": 29774293
       },
       {
-        "ticker": "PDD",
-        "value": 23104144
+        "ticker": "OSCR",
+        "value": 29522978
       },
       {
-        "ticker": "DASH",
-        "value": 22869356
+        "ticker": "ET",
+        "value": 29158121
       },
       {
-        "ticker": "AG",
-        "value": 22268446
+        "ticker": "USO",
+        "value": 28975416
       },
       {
-        "ticker": "NVDA",
-        "value": 21865435
+        "ticker": "NBIS",
+        "value": 28921483
       },
       {
-        "ticker": "VSH",
-        "value": 21821665
+        "ticker": "DELL",
+        "value": 28233768
       },
       {
-        "ticker": "COHR",
-        "value": 21141620
+        "ticker": "HPE",
+        "value": 26080154
       },
       {
-        "ticker": "PFE",
-        "value": 20911120
-      },
-      {
-        "ticker": "MSTR",
-        "value": 19205358
-      },
-      {
-        "ticker": "LITE",
-        "value": 19185364
-      },
-      {
-        "ticker": "PLTR",
-        "value": 18527196
-      },
-      {
-        "ticker": "NN",
-        "value": 18364401
-      },
-      {
-        "ticker": "ALK",
-        "value": 18341723
-      },
-      {
-        "ticker": "SLB",
-        "value": 17989491
+        "ticker": "URNM",
+        "value": 24931592
       },
       {
         "ticker": "VFC",
-        "value": 17350202
+        "value": 23039391
+      },
+      {
+        "ticker": "MRVL",
+        "value": 22623245
+      },
+      {
+        "ticker": "SIL",
+        "value": 21439369
+      },
+      {
+        "ticker": "CCJ",
+        "value": 20914598
+      },
+      {
+        "ticker": "BX",
+        "value": 19775366
+      },
+      {
+        "ticker": "OKTA",
+        "value": 19189397
+      },
+      {
+        "ticker": "TLT",
+        "value": 19078345
       }
     ],
     "0001517857": [
       {
         "ticker": "AMZN",
-        "value": 1695003293
-      },
-      {
-        "ticker": "MA",
-        "value": 1290428218
+        "value": 1531422151
       },
       {
         "ticker": "TDG",
-        "value": 1196434332
+        "value": 1473483556
       },
       {
         "ticker": "MSFT",
-        "value": 1173983838
-      },
-      {
-        "ticker": "V",
-        "value": 1128622002
-      },
-      {
-        "ticker": "TSM",
-        "value": 1038600133
-      },
-      {
-        "ticker": "META",
-        "value": 826314322
-      },
-      {
-        "ticker": "DPZ",
-        "value": 786934120
-      },
-      {
-        "ticker": "GOOG",
-        "value": 753122188
-      },
-      {
-        "ticker": "SPGI",
-        "value": 705228928
-      },
-      {
-        "ticker": "EFX",
-        "value": 700095350
-      },
-      {
-        "ticker": "FERG",
-        "value": 576420221
-      },
-      {
-        "ticker": "PNW",
-        "value": 414622539
-      },
-      {
-        "ticker": "DTE",
-        "value": 292988159
+        "value": 1320071759
       },
       {
         "ticker": "NXPI",
-        "value": 242603644
+        "value": 1109721633
+      },
+      {
+        "ticker": "V",
+        "value": 1082211768
+      },
+      {
+        "ticker": "TSM",
+        "value": 992103764
+      },
+      {
+        "ticker": "GOOG",
+        "value": 726286629
+      },
+      {
+        "ticker": "SPGI",
+        "value": 683081214
+      },
+      {
+        "ticker": "DPZ",
+        "value": 681068658
+      },
+      {
+        "ticker": "FERG",
+        "value": 607165551
+      },
+      {
+        "ticker": "EFX",
+        "value": 529417436
+      },
+      {
+        "ticker": "PNW",
+        "value": 360527860
+      },
+      {
+        "ticker": "SKHY",
+        "value": 331602404
+      },
+      {
+        "ticker": "DTE",
+        "value": 234205931
+      },
+      {
+        "ticker": "ETR",
+        "value": 230689868
       },
       {
         "ticker": "GOOGL",
-        "value": 214375542
+        "value": 206403270
       },
       {
         "ticker": "NI",
-        "value": 213658935
+        "value": 166153767
       },
       {
         "ticker": "SO",
-        "value": 161585949
+        "value": 157738592
+      },
+      {
+        "ticker": "AEP",
+        "value": 128039254
       },
       {
         "ticker": "AEE",
-        "value": 141098902
+        "value": 111216158
       },
       {
         "ticker": "WEC",
-        "value": 122741735
+        "value": 105933990
       },
       {
         "ticker": "CMS",
-        "value": 80996747
+        "value": 66787905
       }
     ],
     "0001389958": [
       {
         "ticker": "CRWV",
-        "value": 802034193
-      },
-      {
-        "ticker": "BULL",
-        "value": 193286495
-      },
-      {
-        "ticker": "TSM",
-        "value": 142676512
-      },
-      {
-        "ticker": "MSFT",
-        "value": 127149835
-      },
-      {
-        "ticker": "META",
-        "value": 108253613
-      },
-      {
-        "ticker": "AAPL",
-        "value": 103777159
+        "value": 666937141
       },
       {
         "ticker": "TLT",
-        "value": 82775755
-      },
-      {
-        "ticker": "MU",
-        "value": 82712456
-      },
-      {
-        "ticker": "INTC",
-        "value": 80698321
-      },
-      {
-        "ticker": "SLV",
-        "value": 66930270
-      },
-      {
-        "ticker": "ETOR",
-        "value": 66111303
+        "value": 357676075
       },
       {
         "ticker": "GLD",
-        "value": 65137136
+        "value": 219042792
       },
       {
-        "ticker": "LRCX",
-        "value": 49596097
+        "ticker": "BULL",
+        "value": 201467181
       },
       {
-        "ticker": "PLTR",
-        "value": 46690517
+        "ticker": "INTC",
+        "value": 114840931
+      },
+      {
+        "ticker": "ETOR",
+        "value": 105248310
       },
       {
         "ticker": "PANW",
-        "value": 42788972
+        "value": 65958625
       },
       {
-        "ticker": "SPCX",
-        "value": 37089776
+        "ticker": "IWM",
+        "value": 63787426
       },
       {
-        "ticker": "CRM",
-        "value": 35469077
+        "ticker": "MU",
+        "value": 55668821
       },
       {
-        "ticker": "MSTR",
-        "value": 33759005
+        "ticker": "AVGO",
+        "value": 54414783
       },
       {
-        "ticker": "NVDA",
-        "value": 32061821
+        "ticker": "SLV",
+        "value": 46902693
       },
       {
-        "ticker": "AMD",
-        "value": 30651719
+        "ticker": "DELL",
+        "value": 41246926
+      },
+      {
+        "ticker": "BKNG",
+        "value": 32494192
+      },
+      {
+        "ticker": "KRE",
+        "value": 23204418
+      },
+      {
+        "ticker": "VRT",
+        "value": 21947627
       },
       {
         "ticker": "ORCL",
-        "value": 30145775
+        "value": 21564063
       },
       {
-        "ticker": "BSX",
-        "value": 29184925
+        "ticker": "GS",
+        "value": 20814559
       },
       {
-        "ticker": "AMZN",
-        "value": 28053095
+        "ticker": "MDB",
+        "value": 19694722
       },
       {
-        "ticker": "IBIT",
-        "value": 24331794
+        "ticker": "WDC",
+        "value": 19499970
+      },
+      {
+        "ticker": "FLEX",
+        "value": 18946987
+      },
+      {
+        "ticker": "CAT",
+        "value": 18902758
+      },
+      {
+        "ticker": "CRM",
+        "value": 18255406
       },
       {
         "ticker": "BABA",
-        "value": 23074840
+        "value": 17966923
+      },
+      {
+        "ticker": "TGT",
+        "value": 16764106
+      },
+      {
+        "ticker": "CEG",
+        "value": 16284205
       }
     ],
     "0001700574": [
       {
         "ticker": "AMZN",
-        "value": 3339835063
-      },
-      {
-        "ticker": "MSFT",
-        "value": 1595406540
-      },
-      {
-        "ticker": "TSLA",
-        "value": 1495233000
+        "value": 3805300838
       },
       {
         "ticker": "NVDA",
-        "value": 1217267724
+        "value": 1369049945
       },
       {
-        "ticker": "AMD",
-        "value": 693302143
+        "ticker": "TSLA",
+        "value": 1261349550
       },
       {
-        "ticker": "V",
-        "value": 668593207
-      },
-      {
-        "ticker": "SHW",
-        "value": 613955959
-      },
-      {
-        "ticker": "PH",
-        "value": 516167618
-      },
-      {
-        "ticker": "SOXX",
-        "value": 486977600
-      },
-      {
-        "ticker": "AZN",
-        "value": 460653157
-      },
-      {
-        "ticker": "CSX",
-        "value": 458257073
-      },
-      {
-        "ticker": "MMM",
-        "value": 443021056
-      },
-      {
-        "ticker": "GILD",
-        "value": 406422135
-      },
-      {
-        "ticker": "HLT",
-        "value": 405713012
-      },
-      {
-        "ticker": "STLD",
-        "value": 378322863
-      },
-      {
-        "ticker": "CVX",
-        "value": 352294204
-      },
-      {
-        "ticker": "NBIS",
-        "value": 332275040
-      },
-      {
-        "ticker": "URI",
-        "value": 330117349
-      },
-      {
-        "ticker": "PLTR",
-        "value": 318975780
-      },
-      {
-        "ticker": "ISRG",
-        "value": 310773001
-      },
-      {
-        "ticker": "KLAC",
-        "value": 310761300
-      },
-      {
-        "ticker": "CVS",
-        "value": 310524210
-      },
-      {
-        "ticker": "FERG",
-        "value": 308174192
+        "ticker": "MSFT",
+        "value": 1148049202
       },
       {
         "ticker": "GOOGL",
-        "value": 305959824
+        "value": 859372144
       },
       {
-        "ticker": "CBDY",
-        "value": 305346850
+        "ticker": "V",
+        "value": 714457276
+      },
+      {
+        "ticker": "SHW",
+        "value": 700141075
+      },
+      {
+        "ticker": "DHR",
+        "value": 626183160
+      },
+      {
+        "ticker": "PG",
+        "value": 580561834
+      },
+      {
+        "ticker": "GE",
+        "value": 579189585
+      },
+      {
+        "ticker": "AAPL",
+        "value": 551148100
+      },
+      {
+        "ticker": "HLT",
+        "value": 550348554
+      },
+      {
+        "ticker": "PH",
+        "value": 442670927
+      },
+      {
+        "ticker": "TMO",
+        "value": 396203046
+      },
+      {
+        "ticker": "AZN",
+        "value": 379692668
+      },
+      {
+        "ticker": "TSM",
+        "value": 374212657
+      },
+      {
+        "ticker": "STLD",
+        "value": 347943213
+      },
+      {
+        "ticker": "GILD",
+        "value": 334377429
+      },
+      {
+        "ticker": "FERG",
+        "value": 308109865
+      },
+      {
+        "ticker": "BRK-B",
+        "value": 302106265
+      },
+      {
+        "ticker": "MMM",
+        "value": 299332285
+      },
+      {
+        "ticker": "GEV",
+        "value": 298609740
+      },
+      {
+        "ticker": "APD",
+        "value": 296873358
+      },
+      {
+        "ticker": "KO",
+        "value": 285632550
+      },
+      {
+        "ticker": "STX",
+        "value": 282185311
       }
     ],
     "0001103804": [
       {
-        "ticker": "V",
-        "value": 2193581596
-      },
-      {
         "ticker": "TSM",
-        "value": 1512988084
+        "value": 1780873153
       },
       {
-        "ticker": "SHW",
-        "value": 1334542657
+        "ticker": "V",
+        "value": 1547918540
       },
       {
-        "ticker": "FTV",
-        "value": 1217814611
-      },
-      {
-        "ticker": "META",
-        "value": 1052011107
-      },
-      {
-        "ticker": "SCHW",
-        "value": 981648443
-      },
-      {
-        "ticker": "TMO",
-        "value": 971342384
+        "ticker": "APD",
+        "value": 1366698313
       },
       {
         "ticker": "JPM",
-        "value": 949056019
+        "value": 1136170131
       },
       {
-        "ticker": "LII",
-        "value": 911539959
+        "ticker": "FTV",
+        "value": 1086494190
       },
       {
-        "ticker": "AMZN",
-        "value": 882063449
-      },
-      {
-        "ticker": "RACE",
-        "value": 816922007
-      },
-      {
-        "ticker": "CVNA",
-        "value": 811054510
-      },
-      {
-        "ticker": "MCD",
-        "value": 764749699
-      },
-      {
-        "ticker": "BBIO",
-        "value": 741017831
-      },
-      {
-        "ticker": "BA",
-        "value": 708901368
-      },
-      {
-        "ticker": "FDX",
-        "value": 673850437
-      },
-      {
-        "ticker": "MSCI",
-        "value": 650031147
+        "ticker": "SHW",
+        "value": 907606710
       },
       {
         "ticker": "ADPT",
-        "value": 643365037
+        "value": 866818161
       },
       {
-        "ticker": "JCI",
-        "value": 614055620
+        "ticker": "MSCI",
+        "value": 837474094
       },
       {
-        "ticker": "MSFT",
-        "value": 544093686
+        "ticker": "TSLA",
+        "value": 830666980
+      },
+      {
+        "ticker": "MA",
+        "value": 818078172
+      },
+      {
+        "ticker": "LII",
+        "value": 809177205
+      },
+      {
+        "ticker": "CVNA",
+        "value": 790673395
+      },
+      {
+        "ticker": "MCD",
+        "value": 767437407
+      },
+      {
+        "ticker": "AMZN",
+        "value": 728201169
+      },
+      {
+        "ticker": "FDX",
+        "value": 723397059
+      },
+      {
+        "ticker": "MAA",
+        "value": 692950175
+      },
+      {
+        "ticker": "DLR",
+        "value": 671321331
+      },
+      {
+        "ticker": "HONA",
+        "value": 670940600
+      },
+      {
+        "ticker": "META",
+        "value": 669006107
+      },
+      {
+        "ticker": "BBIO",
+        "value": 644328010
+      },
+      {
+        "ticker": "TMO",
+        "value": 620793531
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 594939782
       },
       {
         "ticker": "SE",
-        "value": 543344313
+        "value": 590240035
       },
       {
-        "ticker": "RRX",
-        "value": 500617976
+        "ticker": "DIS",
+        "value": 590226773
       },
       {
-        "ticker": "BMRN",
-        "value": 435819735
-      },
-      {
-        "ticker": "CCL",
-        "value": 408549657
-      },
-      {
-        "ticker": "GM",
-        "value": 385849608
+        "ticker": "BA",
+        "value": 587526179
       }
     ],
     "0001453072": [
       {
         "ticker": "IVV",
-        "value": 3402895571
-      },
-      {
-        "ticker": "CRWV",
-        "value": 1084116717
-      },
-      {
-        "ticker": "META",
-        "value": 837906831
-      },
-      {
-        "ticker": "CRM",
-        "value": 730349703
-      },
-      {
-        "ticker": "ANET",
-        "value": 537735944
-      },
-      {
-        "ticker": "MSFT",
-        "value": 499108220
-      },
-      {
-        "ticker": "ISRG",
-        "value": 423874784
+        "value": 2206391584
       },
       {
         "ticker": "AMZN",
-        "value": 422296294
+        "value": 1766285641
       },
       {
-        "ticker": "GPGI",
-        "value": 370966651
+        "ticker": "HOOD",
+        "value": 890273138
       },
       {
-        "ticker": "SPOT",
-        "value": 356023635
-      },
-      {
-        "ticker": "ADI",
-        "value": 355550953
-      },
-      {
-        "ticker": "BURL",
-        "value": 332569670
-      },
-      {
-        "ticker": "ZBRA",
-        "value": 328674318
-      },
-      {
-        "ticker": "MRK",
-        "value": 318755815
-      },
-      {
-        "ticker": "JNJ",
-        "value": 298029224
-      },
-      {
-        "ticker": "MNST",
-        "value": 292392042
-      },
-      {
-        "ticker": "HLT",
-        "value": 282981820
-      },
-      {
-        "ticker": "RH",
-        "value": 281523076
-      },
-      {
-        "ticker": "MDLN",
-        "value": 268551772
-      },
-      {
-        "ticker": "CDW",
-        "value": 260880449
-      },
-      {
-        "ticker": "TTWO",
-        "value": 246041565
-      },
-      {
-        "ticker": "USAR",
-        "value": 243645128
-      },
-      {
-        "ticker": "ULTA",
-        "value": 243060632
+        "ticker": "MSFT",
+        "value": 603490450
       },
       {
         "ticker": "NVDA",
-        "value": 239688011
+        "value": 513466297
       },
       {
-        "ticker": "RSG",
-        "value": 235294442
+        "ticker": "INTC",
+        "value": 467800382
+      },
+      {
+        "ticker": "ORCL",
+        "value": 435344936
+      },
+      {
+        "ticker": "BURL",
+        "value": 421568909
+      },
+      {
+        "ticker": "HLT",
+        "value": 367619154
+      },
+      {
+        "ticker": "VZ",
+        "value": 330670546
+      },
+      {
+        "ticker": "MRK",
+        "value": 322184819
+      },
+      {
+        "ticker": "BP",
+        "value": 314297904
+      },
+      {
+        "ticker": "FSLR",
+        "value": 299589460
+      },
+      {
+        "ticker": "SPOT",
+        "value": 288919839
+      },
+      {
+        "ticker": "ULTA",
+        "value": 287872007
+      },
+      {
+        "ticker": "TMO",
+        "value": 270608644
+      },
+      {
+        "ticker": "MNST",
+        "value": 270148345
+      },
+      {
+        "ticker": "WMB",
+        "value": 266993705
+      },
+      {
+        "ticker": "MAIR",
+        "value": 252261088
+      },
+      {
+        "ticker": "WCC",
+        "value": 247159871
+      },
+      {
+        "ticker": "CMG",
+        "value": 246091680
+      },
+      {
+        "ticker": "IEX",
+        "value": 244585607
+      },
+      {
+        "ticker": "JNJ",
+        "value": 235637132
+      },
+      {
+        "ticker": "NFLX",
+        "value": 229579419
+      },
+      {
+        "ticker": "RCL",
+        "value": 225034804
       }
     ],
     "0001135730": [
       {
         "ticker": "TSM",
-        "value": 4257534162
-      },
-      {
-        "ticker": "LRCX",
-        "value": 4091329827
+        "value": 4305233363
       },
       {
         "ticker": "MU",
-        "value": 3627089685
-      },
-      {
-        "ticker": "SPCX",
-        "value": 3171465731
-      },
-      {
-        "ticker": "GEV",
-        "value": 3005484557
-      },
-      {
-        "ticker": "AMZN",
-        "value": 2820705995
-      },
-      {
-        "ticker": "AVGO",
-        "value": 2208640410
-      },
-      {
-        "ticker": "ETN",
-        "value": 2117140999
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 1735478421
-      },
-      {
-        "ticker": "INTC",
-        "value": 1687292689
-      },
-      {
-        "ticker": "CBRS",
-        "value": 1549437188
-      },
-      {
-        "ticker": "META",
-        "value": 1422897577
-      },
-      {
-        "ticker": "EQIX",
-        "value": 1327501387
-      },
-      {
-        "ticker": "NVDA",
-        "value": 1211584367
-      },
-      {
-        "ticker": "CEG",
-        "value": 1150567816
-      },
-      {
-        "ticker": "FPS",
-        "value": 1145207477
-      },
-      {
-        "ticker": "HUT",
-        "value": 1121603127
+        "value": 3488055247
       },
       {
         "ticker": "MSFT",
-        "value": 1095339285
+        "value": 3312369235
+      },
+      {
+        "ticker": "META",
+        "value": 3273811333
+      },
+      {
+        "ticker": "LRCX",
+        "value": 3260800115
+      },
+      {
+        "ticker": "SPCX",
+        "value": 2935184357
+      },
+      {
+        "ticker": "AMZN",
+        "value": 2894632923
+      },
+      {
+        "ticker": "AVGO",
+        "value": 2341190574
+      },
+      {
+        "ticker": "GEV",
+        "value": 2339796521
+      },
+      {
+        "ticker": "AMAT",
+        "value": 2309414581
+      },
+      {
+        "ticker": "INTC",
+        "value": 1881864606
+      },
+      {
+        "ticker": "CRM",
+        "value": 1844015745
+      },
+      {
+        "ticker": "SKHY",
+        "value": 1749208071
+      },
+      {
+        "ticker": "ETN",
+        "value": 1610284082
+      },
+      {
+        "ticker": "EQIX",
+        "value": 1509197446
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 1475303903
+      },
+      {
+        "ticker": "NVDA",
+        "value": 1427854597
+      },
+      {
+        "ticker": "CEG",
+        "value": 1176741299
+      },
+      {
+        "ticker": "SHOP",
+        "value": 1156201967
       },
       {
         "ticker": "NTRA",
-        "value": 680006681
+        "value": 1004058944
       },
       {
-        "ticker": "APP",
-        "value": 603431708
+        "ticker": "ICE",
+        "value": 996825896
+      },
+      {
+        "ticker": "V",
+        "value": 926232723
+      },
+      {
+        "ticker": "MA",
+        "value": 883377734
+      },
+      {
+        "ticker": "HUT",
+        "value": 836502484
       },
       {
         "ticker": "SPOT",
-        "value": 601750470
-      },
-      {
-        "ticker": "ASML",
-        "value": 587692513
-      },
-      {
-        "ticker": "RDDT",
-        "value": 484269280
-      },
-      {
-        "ticker": "NU",
-        "value": 391896575
-      },
-      {
-        "ticker": "NFLX",
-        "value": 336323988
+        "value": 638974188
       }
     ],
     "0001393825": [
       {
-        "ticker": "AMZN",
-        "value": 981847589
-      },
-      {
-        "ticker": "TSM",
-        "value": 923188179
+        "ticker": "NVDA",
+        "value": 874153226
       },
       {
         "ticker": "TSLA",
-        "value": 863513671
-      },
-      {
-        "ticker": "NVDA",
-        "value": 785773439
-      },
-      {
-        "ticker": "SNDK",
-        "value": 696029680
-      },
-      {
-        "ticker": "PLTR",
-        "value": 658269641
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 558981000
+        "value": 812165057
       },
       {
         "ticker": "BRK-B",
-        "value": 409458629
+        "value": 681761769
       },
       {
-        "ticker": "AMD",
-        "value": 398389240
+        "ticker": "AMZN",
+        "value": 616382400
       },
       {
-        "ticker": "MSFT",
-        "value": 388506671
-      },
-      {
-        "ticker": "META",
-        "value": 287858652
+        "ticker": "TSM",
+        "value": 420917389
       },
       {
         "ticker": "INTC",
-        "value": 276937394
+        "value": 406923725
       },
       {
-        "ticker": "SPCX",
-        "value": 267284499
+        "ticker": "SPY",
+        "value": 221162700
       },
       {
-        "ticker": "GOOG",
-        "value": 207875346
-      },
-      {
-        "ticker": "NFLX",
-        "value": 204578136
-      },
-      {
-        "ticker": "SNPS",
-        "value": 195780123
-      },
-      {
-        "ticker": "VRTX",
-        "value": 193943261
-      },
-      {
-        "ticker": "AAPL",
-        "value": 182612781
-      },
-      {
-        "ticker": "NSC",
-        "value": 152973791
-      },
-      {
-        "ticker": "DLTR",
-        "value": 152570684
+        "ticker": "GOOGL",
+        "value": 214489494
       },
       {
         "ticker": "WBD",
-        "value": 149024201
+        "value": 202373817
       },
       {
-        "ticker": "FLG",
-        "value": 145429785
+        "ticker": "GOOG",
+        "value": 198365539
       },
       {
-        "ticker": "ABT",
-        "value": 145184000
+        "ticker": "RY",
+        "value": 190692300
+      },
+      {
+        "ticker": "HD",
+        "value": 175245840
+      },
+      {
+        "ticker": "MSTR",
+        "value": 159876786
+      },
+      {
+        "ticker": "QCOM",
+        "value": 158289307
+      },
+      {
+        "ticker": "BAC",
+        "value": 144804906
+      },
+      {
+        "ticker": "BMNR",
+        "value": 143514900
+      },
+      {
+        "ticker": "VRTX",
+        "value": 143375414
       },
       {
         "ticker": "ADBE",
-        "value": 136457212
+        "value": 142730708
       },
       {
-        "ticker": "V",
-        "value": 134209946
+        "ticker": "LITE",
+        "value": 139178644
+      },
+      {
+        "ticker": "SKHY",
+        "value": 127043428
+      },
+      {
+        "ticker": "ANET",
+        "value": 126938365
+      },
+      {
+        "ticker": "ITGR",
+        "value": 126350000
+      },
+      {
+        "ticker": "NFLX",
+        "value": 123471798
+      },
+      {
+        "ticker": "AMAT",
+        "value": 121879752
+      },
+      {
+        "ticker": "NSC",
+        "value": 118158510
       }
     ],
     "0001784547": [
       {
         "ticker": "NVDA",
-        "value": 1080585845
+        "value": 1263593197
       },
       {
         "ticker": "AAPL",
-        "value": 927499497
+        "value": 1121389569
       },
       {
         "ticker": "MSFT",
-        "value": 606768134
+        "value": 871393507
       },
       {
         "ticker": "AMZN",
-        "value": 588439771
+        "value": 712804447
       },
       {
         "ticker": "META",
-        "value": 463311658
-      },
-      {
-        "ticker": "AVGO",
-        "value": 444484071
+        "value": 557164496
       },
       {
         "ticker": "GOOGL",
-        "value": 396395876
+        "value": 423093499
       },
       {
-        "ticker": "RVMD",
-        "value": 375096183
+        "ticker": "AVGO",
+        "value": 378883439
       },
       {
         "ticker": "GOOG",
-        "value": 362395034
+        "value": 371175578
+      },
+      {
+        "ticker": "IWM",
+        "value": 333468000
+      },
+      {
+        "ticker": "RVMD",
+        "value": 322729066
       },
       {
         "ticker": "MU",
-        "value": 317075383
+        "value": 297003793
       },
       {
         "ticker": "LLY",
-        "value": 293693629
-      },
-      {
-        "ticker": "TSLA",
-        "value": 270193019
+        "value": 296764407
       },
       {
         "ticker": "JNJ",
-        "value": 266802088
+        "value": 284915571
       },
       {
         "ticker": "VZ",
-        "value": 255973710
+        "value": 254203559
       },
       {
-        "ticker": "MCHP",
-        "value": 241665043
-      },
-      {
-        "ticker": "ABBV",
-        "value": 228328825
-      },
-      {
-        "ticker": "PM",
-        "value": 215314378
-      },
-      {
-        "ticker": "JPM",
-        "value": 191485431
-      },
-      {
-        "ticker": "LITE",
-        "value": 189300907
+        "ticker": "TSLA",
+        "value": 227067046
       },
       {
         "ticker": "AMD",
-        "value": 188876496
+        "value": 225862404
       },
       {
-        "ticker": "BRK-B",
-        "value": 187588205
+        "ticker": "SOXX",
+        "value": 210965440
+      },
+      {
+        "ticker": "JPM",
+        "value": 202525855
       },
       {
         "ticker": "PTGX",
-        "value": 173349326
+        "value": 198589950
       },
       {
-        "ticker": "LRCX",
-        "value": 167670110
+        "ticker": "BRK-B",
+        "value": 198287674
       },
       {
-        "ticker": "CCI",
-        "value": 163431474
+        "ticker": "ASML",
+        "value": 191049660
       },
       {
-        "ticker": "HD",
-        "value": 162123822
+        "ticker": "TMO",
+        "value": 185964799
+      },
+      {
+        "ticker": "MRK",
+        "value": 181462547
+      },
+      {
+        "ticker": "SNOW",
+        "value": 180242523
+      },
+      {
+        "ticker": "EW",
+        "value": 171661304
       }
     ],
     "0001020066": [
       {
         "ticker": "NVDA",
-        "value": 2813156151
-      },
-      {
-        "ticker": "TSM",
-        "value": 1874672381
+        "value": 2863266290
       },
       {
         "ticker": "GOOGL",
-        "value": 1748753286
+        "value": 1672270434
+      },
+      {
+        "ticker": "TSM",
+        "value": 1634323484
       },
       {
         "ticker": "AMZN",
-        "value": 1158623890
-      },
-      {
-        "ticker": "ASML",
-        "value": 1061750202
-      },
-      {
-        "ticker": "BE",
-        "value": 885869107
-      },
-      {
-        "ticker": "AXON",
-        "value": 830160818
+        "value": 1146976725
       },
       {
         "ticker": "SHOP",
-        "value": 826900580
+        "value": 921749752
+      },
+      {
+        "ticker": "ASML",
+        "value": 890095211
       },
       {
         "ticker": "V",
-        "value": 815558896
+        "value": 882278760
       },
       {
-        "ticker": "SPOT",
-        "value": 808622511
+        "ticker": "BE",
+        "value": 816721786
       },
       {
         "ticker": "NET",
-        "value": 794585541
+        "value": 777359887
       },
       {
-        "ticker": "MELI",
-        "value": 641966477
-      },
-      {
-        "ticker": "MU",
-        "value": 608091515
-      },
-      {
-        "ticker": "CVNA",
-        "value": 557031040
-      },
-      {
-        "ticker": "META",
-        "value": 546323142
-      },
-      {
-        "ticker": "PWR",
-        "value": 540374899
-      },
-      {
-        "ticker": "ISRG",
-        "value": 498063976
-      },
-      {
-        "ticker": "LRCX",
-        "value": 491381053
+        "ticker": "SPOT",
+        "value": 731679225
       },
       {
         "ticker": "MSFT",
-        "value": 488368975
+        "value": 727937428
       },
       {
-        "ticker": "CRS",
-        "value": 484928766
+        "ticker": "META",
+        "value": 709599508
       },
       {
-        "ticker": "DASH",
-        "value": 429178951
+        "ticker": "MELI",
+        "value": 599001329
       },
       {
-        "ticker": "APP",
-        "value": 428515245
+        "ticker": "ICE",
+        "value": 566229958
       },
       {
-        "ticker": "XYZ",
-        "value": 428070380
+        "ticker": "PLTR",
+        "value": 550449805
       },
       {
-        "ticker": "AVGO",
-        "value": 425691008
+        "ticker": "PWR",
+        "value": 522076641
+      },
+      {
+        "ticker": "CVNA",
+        "value": 478841513
+      },
+      {
+        "ticker": "AXON",
+        "value": 465903086
+      },
+      {
+        "ticker": "ISRG",
+        "value": 460662181
+      },
+      {
+        "ticker": "LRCX",
+        "value": 427346176
       },
       {
         "ticker": "AMD",
-        "value": 390693925
+        "value": 405172930
+      },
+      {
+        "ticker": "STX",
+        "value": 399718175
+      },
+      {
+        "ticker": "DASH",
+        "value": 385180960
+      },
+      {
+        "ticker": "XYZ",
+        "value": 373620415
+      },
+      {
+        "ticker": "AVGO",
+        "value": 354879602
       }
     ],
     "0001758720": [
       {
         "ticker": "IVV",
-        "value": 4762176532
+        "value": 2451851160
+      },
+      {
+        "ticker": "INTC",
+        "value": 795196892
       },
       {
         "ticker": "AMZN",
-        "value": 446726859
+        "value": 697889331
+      },
+      {
+        "ticker": "NVDA",
+        "value": 498211884
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 446944780
       },
       {
         "ticker": "MSFT",
-        "value": 218104048
-      },
-      {
-        "ticker": "JPM",
-        "value": 217226663
-      },
-      {
-        "ticker": "IBIT",
-        "value": 214006463
+        "value": 444361173
       },
       {
         "ticker": "AAPL",
-        "value": 146141847
-      },
-      {
-        "ticker": "KLAC",
-        "value": 141369841
-      },
-      {
-        "ticker": "SPY",
-        "value": 140801990
+        "value": 379164250
       },
       {
         "ticker": "TSLA",
-        "value": 140022367
+        "value": 377810913
       },
       {
-        "ticker": "MU",
-        "value": 123115417
+        "ticker": "TSM",
+        "value": 375540626
       },
       {
-        "ticker": "CSCO",
-        "value": 111505835
+        "ticker": "AVGO",
+        "value": 318733020
       },
       {
-        "ticker": "Q",
-        "value": 108175891
-      },
-      {
-        "ticker": "CCL",
-        "value": 107530080
-      },
-      {
-        "ticker": "SNDK",
-        "value": 106883500
-      },
-      {
-        "ticker": "AMD",
-        "value": 106385534
-      },
-      {
-        "ticker": "HNGE",
-        "value": 105214950
-      },
-      {
-        "ticker": "COR",
-        "value": 98419595
+        "ticker": "ADBE",
+        "value": 255842743
       },
       {
         "ticker": "QQQ",
-        "value": 92460175
-      },
-      {
-        "ticker": "CAT",
-        "value": 91430184
-      },
-      {
-        "ticker": "TTWO",
-        "value": 88975881
-      },
-      {
-        "ticker": "MCD",
-        "value": 87902109
+        "value": 246547587
       },
       {
         "ticker": "META",
-        "value": 87296994
+        "value": 244334897
       },
       {
-        "ticker": "AMGN",
-        "value": 87023954
+        "ticker": "UNH",
+        "value": 226014460
       },
       {
-        "ticker": "NOVT",
-        "value": 84450991
+        "ticker": "AMD",
+        "value": 187693474
       },
       {
-        "ticker": "CVS",
-        "value": 84201679
+        "ticker": "C",
+        "value": 179731447
+      },
+      {
+        "ticker": "GOOG",
+        "value": 166759178
+      },
+      {
+        "ticker": "WMT",
+        "value": 161242480
+      },
+      {
+        "ticker": "GS",
+        "value": 157517982
+      },
+      {
+        "ticker": "BRK-B",
+        "value": 147130780
+      },
+      {
+        "ticker": "NFLX",
+        "value": 142261250
+      },
+      {
+        "ticker": "CI",
+        "value": 138105134
+      },
+      {
+        "ticker": "TTWO",
+        "value": 118689793
+      },
+      {
+        "ticker": "SPY",
+        "value": 109824058
+      },
+      {
+        "ticker": "AME",
+        "value": 107351318
       }
     ],
     "0001167483": [
       {
-        "ticker": "TSM",
-        "value": 2331022991
+        "ticker": "NVDA",
+        "value": 2740560000
       },
       {
         "ticker": "AMZN",
-        "value": 2307979214
+        "value": 2311877799
       },
       {
-        "ticker": "NVDA",
-        "value": 2240762490
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 2074778363
-      },
-      {
-        "ticker": "META",
-        "value": 1590269062
-      },
-      {
-        "ticker": "LRCX",
-        "value": 1370837288
-      },
-      {
-        "ticker": "SE",
-        "value": 1203543536
-      },
-      {
-        "ticker": "GEV",
-        "value": 936963773
+        "ticker": "TSM",
+        "value": 1429664790
       },
       {
         "ticker": "MSFT",
-        "value": 845603887
+        "value": 1162699678
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 1152398929
       },
       {
         "ticker": "CPAY",
-        "value": 716489508
+        "value": 835442202
       },
       {
-        "ticker": "CBRS",
-        "value": 662779000
+        "ticker": "LRCX",
+        "value": 720533795
       },
       {
-        "ticker": "AVGO",
-        "value": 662596921
-      },
-      {
-        "ticker": "CPNG",
-        "value": 633448674
+        "ticker": "SE",
+        "value": 691997494
       },
       {
         "ticker": "INTC",
-        "value": 593803105
+        "value": 666599365
       },
       {
-        "ticker": "SPOT",
-        "value": 537837279
+        "ticker": "AVGO",
+        "value": 616009034
       },
       {
-        "ticker": "TTWO",
-        "value": 452300813
+        "ticker": "AMAT",
+        "value": 614353522
       },
       {
-        "ticker": "RDDT",
-        "value": 438952402
+        "ticker": "GEV",
+        "value": 550613154
       },
       {
-        "ticker": "AMD",
-        "value": 391955662
-      },
-      {
-        "ticker": "XYZ",
-        "value": 347776532
-      },
-      {
-        "ticker": "V",
-        "value": 274024954
+        "ticker": "CPNG",
+        "value": 487414810
       },
       {
         "ticker": "MELI",
-        "value": 259914541
+        "value": 422843380
       },
       {
-        "ticker": "FWONA",
-        "value": 216781723
+        "ticker": "V",
+        "value": 286995793
       },
       {
-        "ticker": "NU",
-        "value": 147394937
+        "ticker": "TTWO",
+        "value": 282493198
+      },
+      {
+        "ticker": "DHR",
+        "value": 281102640
+      },
+      {
+        "ticker": "XYZ",
+        "value": 268938475
+      },
+      {
+        "ticker": "APO",
+        "value": 169364617
       },
       {
         "ticker": "WLTH",
-        "value": 135502480
+        "value": 157328383
+      },
+      {
+        "ticker": "FWONK",
+        "value": 126059102
+      },
+      {
+        "ticker": "NOW",
+        "value": 117055725
       },
       {
         "ticker": "UNH",
-        "value": 123629974
+        "value": 109188679
+      },
+      {
+        "ticker": "STX",
+        "value": 99612720
+      },
+      {
+        "ticker": "SHW",
+        "value": 83107221
       }
     ],
     "0001350694": [
       {
         "ticker": "SPY",
-        "value": 3973046405
+        "value": 2595471644
       },
       {
         "ticker": "IVV",
-        "value": 2248381963
+        "value": 1154942390
       },
       {
         "ticker": "NVDA",
-        "value": 773586958
+        "value": 613935912
       },
       {
         "ticker": "AVGO",
-        "value": 497845413
-      },
-      {
-        "ticker": "AMZN",
-        "value": 482753142
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 472506037
+        "value": 461725648
       },
       {
         "ticker": "LRCX",
-        "value": 406560606
-      },
-      {
-        "ticker": "VOO",
-        "value": 314820655
+        "value": 348182821
       },
       {
         "ticker": "AMD",
-        "value": 312896715
+        "value": 300580323
       },
       {
-        "ticker": "EWY",
-        "value": 279585467
-      },
-      {
-        "ticker": "MSFT",
-        "value": 265551446
-      },
-      {
-        "ticker": "ORCL",
-        "value": 210001314
-      },
-      {
-        "ticker": "JNJ",
-        "value": 169940216
-      },
-      {
-        "ticker": "GEV",
-        "value": 144235212
+        "ticker": "AMAT",
+        "value": 288100753
       },
       {
         "ticker": "MU",
-        "value": 134666397
+        "value": 252557818
       },
       {
-        "ticker": "MBB",
-        "value": 131080336
+        "ticker": "NEM",
+        "value": 242638682
       },
       {
-        "ticker": "MO",
-        "value": 124273191
+        "ticker": "AMZN",
+        "value": 241863857
       },
       {
-        "ticker": "ASML",
-        "value": 122698712
+        "ticker": "EWY",
+        "value": 229577895
       },
       {
-        "ticker": "CLS",
-        "value": 120635278
-      },
-      {
-        "ticker": "VST",
-        "value": 119241378
+        "ticker": "APP",
+        "value": 198375307
       },
       {
         "ticker": "SHEL",
-        "value": 118338679
+        "value": 195929321
       },
       {
-        "ticker": "SE",
-        "value": 115433272
+        "ticker": "VWO",
+        "value": 188419448
       },
       {
-        "ticker": "LQD",
-        "value": 114578035
+        "ticker": "STX",
+        "value": 182523707
       },
       {
-        "ticker": "NUE",
-        "value": 114364973
+        "ticker": "ORCL",
+        "value": 162205259
       },
       {
-        "ticker": "PCAR",
-        "value": 113646373
+        "ticker": "QCOM",
+        "value": 161608285
+      },
+      {
+        "ticker": "META",
+        "value": 159542501
+      },
+      {
+        "ticker": "PBR",
+        "value": 158731418
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 158356971
+      },
+      {
+        "ticker": "JNJ",
+        "value": 144953357
+      },
+      {
+        "ticker": "MO",
+        "value": 141460936
+      },
+      {
+        "ticker": "IEMG",
+        "value": 133886324
+      },
+      {
+        "ticker": "EOG",
+        "value": 130643181
+      },
+      {
+        "ticker": "V",
+        "value": 128554260
       }
     ],
     "0001791786": [
       {
-        "ticker": "TFPM",
-        "value": 3993248804
+        "ticker": "PSX",
+        "value": 4914972810
       },
       {
-        "ticker": "PSX",
-        "value": 3254381550
+        "ticker": "TFPM",
+        "value": 4105171693
       },
       {
         "ticker": "SU",
-        "value": 1581090720
+        "value": 1999042980
+      },
+      {
+        "ticker": "HPE",
+        "value": 1725030000
+      },
+      {
+        "ticker": "LUV",
+        "value": 1012185120
       },
       {
         "ticker": "UNIT",
-        "value": 676870152
-      },
-      {
-        "ticker": "PINS",
-        "value": 588840000
+        "value": 494522395
       },
       {
         "ticker": "ETSY",
-        "value": 376650000
+        "value": 357450000
       },
       {
         "ticker": "NCLH",
-        "value": 310021460
+        "value": 259276760
       },
       {
         "ticker": "PEP",
-        "value": 172635000
-      },
-      {
-        "ticker": "SDRL",
-        "value": 167908735
+        "value": 161568000
       },
       {
         "ticker": "EQIX",
-        "value": 156358500
+        "value": 151737000
       },
       {
-        "ticker": "SNPS",
-        "value": 101480925
+        "ticker": "SDRL",
+        "value": 150357076
       },
       {
         "ticker": "OR",
-        "value": 98400930
+        "value": 106831740
       },
       {
         "ticker": "RIG",
-        "value": 76415218
+        "value": 81884610
       },
       {
         "ticker": "HDB",
-        "value": 20588706
+        "value": 20798808
       },
       {
         "ticker": "QNT",
-        "value": 12261000
+        "value": 7209000
+      },
+      {
+        "ticker": "PAG",
+        "value": 910746
       }
     ],
     "0001592643": [
       {
-        "ticker": "VIK",
-        "value": 900307805
-      },
-      {
-        "ticker": "SGI",
-        "value": 697186974
+        "ticker": "LYV",
+        "value": 647344453
       },
       {
         "ticker": "ITT",
-        "value": 685509529
+        "value": 616747994
       },
       {
-        "ticker": "MKL",
-        "value": 647772404
-      },
-      {
-        "ticker": "LH",
-        "value": 554945440
-      },
-      {
-        "ticker": "TSM",
-        "value": 489121941
-      },
-      {
-        "ticker": "TDG",
-        "value": 470516489
-      },
-      {
-        "ticker": "ENTG",
-        "value": 448555192
-      },
-      {
-        "ticker": "NDAQ",
-        "value": 445042942
+        "ticker": "SGI",
+        "value": 536640772
       },
       {
         "ticker": "HUBB",
-        "value": 437008032
+        "value": 470040732
       },
       {
-        "ticker": "STE",
-        "value": 398955608
+        "ticker": "LH",
+        "value": 469138146
       },
       {
-        "ticker": "ALC",
-        "value": 390260022
+        "ticker": "WAB",
+        "value": 455912609
       },
       {
-        "ticker": "CP",
-        "value": 376770450
+        "ticker": "MLM",
+        "value": 449749424
       },
       {
-        "ticker": "V",
-        "value": 355838881
+        "ticker": "MKL",
+        "value": 442425157
       },
       {
-        "ticker": "EME",
-        "value": 348388603
+        "ticker": "NDAQ",
+        "value": 438215843
       },
       {
-        "ticker": "BWXT",
-        "value": 331685157
+        "ticker": "TSM",
+        "value": 431070354
       },
       {
-        "ticker": "BRO",
-        "value": 313853875
+        "ticker": "VIK",
+        "value": 412868422
       },
       {
-        "ticker": "CNM",
-        "value": 281792497
+        "ticker": "ENTG",
+        "value": 352256033
       },
       {
         "ticker": "NVDA",
-        "value": 279513124
+        "value": 336962358
       },
       {
-        "ticker": "TRMB",
-        "value": 260012518
+        "ticker": "MSFT",
+        "value": 328684271
       },
       {
-        "ticker": "SCI",
-        "value": 252694841
+        "ticker": "ALC",
+        "value": 327618057
       },
       {
-        "ticker": "SPOT",
-        "value": 246475217
+        "ticker": "V",
+        "value": 306207731
       },
       {
-        "ticker": "CPAY",
-        "value": 239163217
-      },
-      {
-        "ticker": "PAYX",
-        "value": 228146741
+        "ticker": "CHRW",
+        "value": 304310812
       },
       {
         "ticker": "AMZN",
-        "value": 222204620
+        "value": 300406384
+      },
+      {
+        "ticker": "TDG",
+        "value": 292715553
+      },
+      {
+        "ticker": "CRH",
+        "value": 282793216
+      },
+      {
+        "ticker": "TRMB",
+        "value": 266009756
+      },
+      {
+        "ticker": "EME",
+        "value": 260436367
+      },
+      {
+        "ticker": "STE",
+        "value": 252094114
+      },
+      {
+        "ticker": "BRO",
+        "value": 249916609
+      },
+      {
+        "ticker": "CRM",
+        "value": 245834346
       }
     ],
     "0000909661": [
       {
         "ticker": "RVMD",
-        "value": 2537793075
+        "value": 2754342067
       },
       {
-        "ticker": "BBIO",
-        "value": 800143332
-      },
-      {
-        "ticker": "PTGX",
-        "value": 778248897
-      },
-      {
-        "ticker": "EXEL",
-        "value": 732794424
-      },
-      {
-        "ticker": "LQDA",
-        "value": 666944480
-      },
-      {
-        "ticker": "AMZN",
-        "value": 627547790
-      },
-      {
-        "ticker": "LNTH",
-        "value": 619431160
+        "ticker": "WBD",
+        "value": 1528074047
       },
       {
         "ticker": "NTRA",
-        "value": 602175451
+        "value": 1074460515
       },
       {
-        "ticker": "UNH",
-        "value": 528071215
+        "ticker": "BBIO",
+        "value": 937452600
       },
       {
-        "ticker": "TMO",
-        "value": 526019392
+        "ticker": "PTGX",
+        "value": 907036576
+      },
+      {
+        "ticker": "EXEL",
+        "value": 858329693
       },
       {
         "ticker": "ROIV",
-        "value": 506395510
+        "value": 795234142
       },
       {
-        "ticker": "AON",
-        "value": 458581990
-      },
-      {
-        "ticker": "BSX",
-        "value": 449044133
-      },
-      {
-        "ticker": "AVGO",
-        "value": 435092450
-      },
-      {
-        "ticker": "MSFT",
-        "value": 415120156
-      },
-      {
-        "ticker": "TNGX",
-        "value": 383779020
-      },
-      {
-        "ticker": "KKR",
-        "value": 377977574
-      },
-      {
-        "ticker": "SNPS",
-        "value": 370059672
-      },
-      {
-        "ticker": "BEAM",
-        "value": 351313111
+        "ticker": "AMZN",
+        "value": 590102806
       },
       {
         "ticker": "GRAL",
-        "value": 284111340
+        "value": 570180928
       },
       {
-        "ticker": "IMVT",
-        "value": 223666650
+        "ticker": "BSX",
+        "value": 492684709
+      },
+      {
+        "ticker": "AVGO",
+        "value": 490194514
+      },
+      {
+        "ticker": "CRH",
+        "value": 442243080
       },
       {
         "ticker": "TWST",
-        "value": 219792832
+        "value": 412837936
       },
       {
-        "ticker": "AGIO",
-        "value": 219594714
+        "ticker": "UNH",
+        "value": 384928164
+      },
+      {
+        "ticker": "MSFT",
+        "value": 376244463
+      },
+      {
+        "ticker": "SNPS",
+        "value": 373130677
+      },
+      {
+        "ticker": "KKR",
+        "value": 354245826
+      },
+      {
+        "ticker": "AON",
+        "value": 343104019
+      },
+      {
+        "ticker": "LNTH",
+        "value": 309663111
+      },
+      {
+        "ticker": "TMO",
+        "value": 300859659
+      },
+      {
+        "ticker": "LQDA",
+        "value": 269496710
+      },
+      {
+        "ticker": "WAB",
+        "value": 252116184
+      },
+      {
+        "ticker": "BEAM",
+        "value": 251257882
       },
       {
         "ticker": "ARMK",
-        "value": 206304094
+        "value": 246674380
       },
       {
-        "ticker": "BIDU",
-        "value": 137580588
+        "ticker": "IMVT",
+        "value": 218590380
       }
     ],
     "0001454027": [
       {
         "ticker": "IVV",
-        "value": 1405043749
-      },
-      {
-        "ticker": "SPY",
-        "value": 688992405
+        "value": 1439428860
       },
       {
         "ticker": "WBD",
-        "value": 240724204
+        "value": 499736806
       },
       {
-        "ticker": "NSC",
-        "value": 238688242
+        "ticker": "SPY",
+        "value": 430847819
       },
       {
         "ticker": "QQQ",
-        "value": 221334593
+        "value": 250921847
       },
       {
-        "ticker": "MU",
-        "value": 157875706
+        "ticker": "NSC",
+        "value": 201910797
+      },
+      {
+        "ticker": "MDT",
+        "value": 167192398
       },
       {
         "ticker": "AON",
-        "value": 127709937
-      },
-      {
-        "ticker": "ALL",
-        "value": 104913219
+        "value": 152520474
       },
       {
         "ticker": "BEN",
-        "value": 99156012
-      },
-      {
-        "ticker": "TRV",
-        "value": 98174057
-      },
-      {
-        "ticker": "LQD",
-        "value": 96020320
-      },
-      {
-        "ticker": "KVUE",
-        "value": 86792365
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 78793652
-      },
-      {
-        "ticker": "BBT",
-        "value": 73175887
-      },
-      {
-        "ticker": "CME",
-        "value": 70495340
-      },
-      {
-        "ticker": "AMZN",
-        "value": 69382442
-      },
-      {
-        "ticker": "AMD",
-        "value": 68696674
+        "value": 132469914
       },
       {
         "ticker": "TXNM",
-        "value": 68312529
+        "value": 109611274
       },
       {
-        "ticker": "TSM",
-        "value": 67217978
-      },
-      {
-        "ticker": "AES",
-        "value": 66283211
+        "ticker": "TRV",
+        "value": 106127323
       },
       {
         "ticker": "DPC",
-        "value": 66262840
+        "value": 98790272
       },
       {
-        "ticker": "STM",
-        "value": 61279716
+        "ticker": "MU",
+        "value": 81933587
       },
       {
-        "ticker": "WDC",
-        "value": 59531898
+        "ticker": "TSM",
+        "value": 74862604
       },
       {
-        "ticker": "KRE",
-        "value": 55039750
+        "ticker": "INTC",
+        "value": 70607953
       },
       {
-        "ticker": "PH",
-        "value": 53716394
+        "ticker": "NVDA",
+        "value": 67810590
+      },
+      {
+        "ticker": "AES",
+        "value": 65443348
+      },
+      {
+        "ticker": "BBT",
+        "value": 64920594
+      },
+      {
+        "ticker": "AMZN",
+        "value": 64300383
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 57850514
+      },
+      {
+        "ticker": "BPOP",
+        "value": 53857518
+      },
+      {
+        "ticker": "SIGI",
+        "value": 53775449
+      },
+      {
+        "ticker": "CME",
+        "value": 53419032
+      },
+      {
+        "ticker": "XEL",
+        "value": 52875647
+      },
+      {
+        "ticker": "RYAAY",
+        "value": 51282412
+      },
+      {
+        "ticker": "MRVL",
+        "value": 49326422
       }
     ],
     "0001665241": [
       {
         "ticker": "IVV",
-        "value": 2869685068
-      },
-      {
-        "ticker": "MU",
-        "value": 655686352
-      },
-      {
-        "ticker": "NVDA",
-        "value": 491725376
+        "value": 2080596947
       },
       {
         "ticker": "MSFT",
-        "value": 341367385
-      },
-      {
-        "ticker": "EWZ",
-        "value": 323140351
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 286536047
-      },
-      {
-        "ticker": "AMZN",
-        "value": 231073250
-      },
-      {
-        "ticker": "SPCX",
-        "value": 188750578
-      },
-      {
-        "ticker": "AVGO",
-        "value": 151100000
-      },
-      {
-        "ticker": "VALE",
-        "value": 144825123
-      },
-      {
-        "ticker": "AMD",
-        "value": 141230836
-      },
-      {
-        "ticker": "QXO",
-        "value": 119674503
-      },
-      {
-        "ticker": "RTX",
-        "value": 104287750
-      },
-      {
-        "ticker": "FBTC",
-        "value": 100811855
-      },
-      {
-        "ticker": "SNDK",
-        "value": 100339703
-      },
-      {
-        "ticker": "IBIT",
-        "value": 98940675
-      },
-      {
-        "ticker": "INTC",
-        "value": 97537138
-      },
-      {
-        "ticker": "BKNG",
-        "value": 87378237
-      },
-      {
-        "ticker": "ADBE",
-        "value": 84794836
-      },
-      {
-        "ticker": "BE",
-        "value": 82475758
-      },
-      {
-        "ticker": "CSX",
-        "value": 81738954
+        "value": 275273940
       },
       {
         "ticker": "ARKB",
-        "value": 76580508
+        "value": 242367052
       },
       {
-        "ticker": "CART",
-        "value": 76277912
+        "ticker": "NVDA",
+        "value": 218959094
       },
       {
-        "ticker": "QQQ",
-        "value": 75610606
+        "ticker": "INTC",
+        "value": 172486885
       },
       {
-        "ticker": "TEX",
-        "value": 72903461
+        "ticker": "FBTC",
+        "value": 163740292
+      },
+      {
+        "ticker": "VALE",
+        "value": 160260951
+      },
+      {
+        "ticker": "AMZN",
+        "value": 157208664
+      },
+      {
+        "ticker": "TSLA",
+        "value": 140182946
+      },
+      {
+        "ticker": "AMAT",
+        "value": 135574507
+      },
+      {
+        "ticker": "META",
+        "value": 132037871
+      },
+      {
+        "ticker": "IBIT",
+        "value": 130872375
+      },
+      {
+        "ticker": "TTMI",
+        "value": 130539485
+      },
+      {
+        "ticker": "ETHB",
+        "value": 123381696
+      },
+      {
+        "ticker": "TMUS",
+        "value": 115918077
+      },
+      {
+        "ticker": "VOO",
+        "value": 114941040
+      },
+      {
+        "ticker": "ABNB",
+        "value": 103201396
+      },
+      {
+        "ticker": "MA",
+        "value": 102967717
+      },
+      {
+        "ticker": "CRDO",
+        "value": 101003483
+      },
+      {
+        "ticker": "AFRM",
+        "value": 99866073
+      },
+      {
+        "ticker": "MU",
+        "value": 97133768
+      },
+      {
+        "ticker": "AAPL",
+        "value": 95615702
+      },
+      {
+        "ticker": "STX",
+        "value": 93179395
+      },
+      {
+        "ticker": "NDAQ",
+        "value": 89016451
+      },
+      {
+        "ticker": "TSM",
+        "value": 87401439
       }
     ],
     "0002007591": [
       {
-        "ticker": "IVV",
-        "value": 1058181570
-      },
-      {
         "ticker": "VOO",
-        "value": 1031469115
+        "value": 988094856
       },
       {
-        "ticker": "RTX",
-        "value": 157576836
-      },
-      {
-        "ticker": "CR",
-        "value": 150586750
-      },
-      {
-        "ticker": "AIG",
-        "value": 143543289
-      },
-      {
-        "ticker": "SNOW",
-        "value": 139192413
-      },
-      {
-        "ticker": "JNJ",
-        "value": 131360903
-      },
-      {
-        "ticker": "ABT",
-        "value": 124572046
-      },
-      {
-        "ticker": "KDP",
-        "value": 122636986
-      },
-      {
-        "ticker": "MSFT",
-        "value": 119407059
-      },
-      {
-        "ticker": "TEX",
-        "value": 116558035
-      },
-      {
-        "ticker": "SPCX",
-        "value": 116291075
-      },
-      {
-        "ticker": "NOW",
-        "value": 115893614
-      },
-      {
-        "ticker": "ATI",
-        "value": 115716030
-      },
-      {
-        "ticker": "CDW",
-        "value": 115084587
-      },
-      {
-        "ticker": "TMO",
-        "value": 113426684
+        "ticker": "IVV",
+        "value": 254262200
       },
       {
         "ticker": "PG",
-        "value": 112027094
+        "value": 176780336
       },
       {
-        "ticker": "SHW",
-        "value": 109756820
+        "ticker": "SYY",
+        "value": 172083369
       },
       {
-        "ticker": "MTZ",
-        "value": 102597484
+        "ticker": "MDLZ",
+        "value": 124329883
       },
       {
-        "ticker": "MET",
-        "value": 100164279
+        "ticker": "CR",
+        "value": 123692838
       },
       {
-        "ticker": "CSX",
-        "value": 99348204
+        "ticker": "AME",
+        "value": 122254755
       },
       {
-        "ticker": "SNX",
-        "value": 98649797
+        "ticker": "PH",
+        "value": 119422723
       },
       {
-        "ticker": "LECO",
-        "value": 95729365
+        "ticker": "WAT",
+        "value": 119330415
       },
       {
-        "ticker": "BAH",
-        "value": 95255783
+        "ticker": "BURL",
+        "value": 113821070
       },
       {
-        "ticker": "IOT",
-        "value": 93124626
+        "ticker": "HLT",
+        "value": 111860217
+      },
+      {
+        "ticker": "BX",
+        "value": 99939444
+      },
+      {
+        "ticker": "BLK",
+        "value": 96296982
+      },
+      {
+        "ticker": "FHN",
+        "value": 94132716
+      },
+      {
+        "ticker": "UNM",
+        "value": 89752352
+      },
+      {
+        "ticker": "UL",
+        "value": 89691530
+      },
+      {
+        "ticker": "ZBH",
+        "value": 89186031
+      },
+      {
+        "ticker": "ULTA",
+        "value": 86361493
+      },
+      {
+        "ticker": "KDP",
+        "value": 85591901
+      },
+      {
+        "ticker": "RCL",
+        "value": 85056058
+      },
+      {
+        "ticker": "SNPS",
+        "value": 82285429
+      },
+      {
+        "ticker": "AVTR",
+        "value": 80580936
+      },
+      {
+        "ticker": "IEX",
+        "value": 79036562
+      },
+      {
+        "ticker": "APO",
+        "value": 78570647
+      },
+      {
+        "ticker": "BRKR",
+        "value": 76310530
       }
     ],
     "0001557017": [
       {
         "ticker": "IVV",
-        "value": 15016397791
+        "value": 15002290791
       },
       {
         "ticker": "SPY",
-        "value": 3431713581
+        "value": 4158390313
       },
       {
-        "ticker": "BABA",
-        "value": 320909994
+        "ticker": "SPYM",
+        "value": 650760000
       },
       {
-        "ticker": "BA",
-        "value": 206075111
+        "ticker": "VOO",
+        "value": 192736500
       },
       {
-        "ticker": "WDC",
-        "value": 179042797
+        "ticker": "NOW",
+        "value": 187735011
       },
       {
-        "ticker": "UBER",
-        "value": 159140798
-      },
-      {
-        "ticker": "HYG",
-        "value": 153017717
-      },
-      {
-        "ticker": "INTC",
-        "value": 146955409
-      },
-      {
-        "ticker": "PDD",
-        "value": 146072310
-      },
-      {
-        "ticker": "WMT",
-        "value": 141991798
-      },
-      {
-        "ticker": "AVGO",
-        "value": 117682724
-      },
-      {
-        "ticker": "TSLA",
-        "value": 113660841
-      },
-      {
-        "ticker": "AMGN",
-        "value": 108659176
+        "ticker": "SNDK",
+        "value": 171939409
       },
       {
         "ticker": "LIN",
-        "value": 103881409
+        "value": 166459280
       },
       {
-        "ticker": "LQD",
-        "value": 101616483
+        "ticker": "PANW",
+        "value": 166275427
       },
       {
-        "ticker": "CRDO",
-        "value": 96524030
+        "ticker": "QQQ",
+        "value": 146052052
       },
       {
-        "ticker": "MSTR",
-        "value": 87145761
+        "ticker": "CRWD",
+        "value": 132890734
+      },
+      {
+        "ticker": "VRT",
+        "value": 131855163
       },
       {
         "ticker": "WBD",
-        "value": 83637752
+        "value": 126281633
+      },
+      {
+        "ticker": "AMD",
+        "value": 124243562
+      },
+      {
+        "ticker": "COHR",
+        "value": 120150889
+      },
+      {
+        "ticker": "AVGO",
+        "value": 108235003
       },
       {
         "ticker": "KLAC",
-        "value": 67984013
+        "value": 107722802
       },
       {
-        "ticker": "NKE",
-        "value": 65690960
+        "ticker": "UBER",
+        "value": 91882872
       },
       {
-        "ticker": "ADI",
-        "value": 59731588
+        "ticker": "AES",
+        "value": 86575735
+      },
+      {
+        "ticker": "BA",
+        "value": 85246435
+      },
+      {
+        "ticker": "TTWO",
+        "value": 83048763
       },
       {
         "ticker": "ULTA",
-        "value": 58627400
+        "value": 80833160
       },
       {
-        "ticker": "KVUE",
-        "value": 58620823
+        "ticker": "BMNR",
+        "value": 74004000
       },
       {
-        "ticker": "AAOI",
-        "value": 56411772
+        "ticker": "PDD",
+        "value": 71004352
       },
       {
-        "ticker": "SOFI",
-        "value": 53790000
+        "ticker": "ADBE",
+        "value": 48182831
+      },
+      {
+        "ticker": "VRTX",
+        "value": 47107795
       }
     ],
     "0001336528": [],
     "0002045724": [
       {
-        "ticker": "SNDK",
-        "value": 5673738513
-      },
-      {
-        "ticker": "MU",
-        "value": 5573819392
-      },
-      {
-        "ticker": "BE",
-        "value": 1898778982
-      },
-      {
-        "ticker": "TSM",
-        "value": 1265099645
-      },
-      {
-        "ticker": "NBIS",
-        "value": 1232894684
-      },
-      {
-        "ticker": "CRWV",
-        "value": 744515203
-      },
-      {
-        "ticker": "CORZ",
-        "value": 665556824
-      },
-      {
-        "ticker": "STM",
-        "value": 584344203
-      },
-      {
-        "ticker": "APLD",
-        "value": 469022807
-      },
-      {
-        "ticker": "RIOT",
-        "value": 468198000
-      },
-      {
         "ticker": "SHAZ",
-        "value": 456836112
-      },
-      {
-        "ticker": "IREN",
-        "value": 433250547
+        "value": 440673870
       },
       {
         "ticker": "CLSK",
-        "value": 178617822
+        "value": 38885094
       },
       {
-        "ticker": "KEEL",
-        "value": 151830996
-      },
-      {
-        "ticker": "SEI",
-        "value": 90889306
-      },
-      {
-        "ticker": "WYFI",
-        "value": 68282760
+        "ticker": "IREN",
+        "value": 21579080
       },
       {
         "ticker": "BTDR",
-        "value": 54584072
+        "value": 20294143
       },
       {
-        "ticker": "TE",
-        "value": 46452000
-      },
-      {
-        "ticker": "BW",
-        "value": 28587059
-      },
-      {
-        "ticker": "PUMP",
-        "value": 28111878
-      },
-      {
-        "ticker": "VSH",
-        "value": 20167500
-      },
-      {
-        "ticker": "CBRS",
-        "value": 2210000
+        "ticker": "FRMI",
+        "value": 11248691
       }
     ],
     "0001666335": [
       {
         "ticker": "QQQ",
-        "value": 4209545272
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 199230674
+        "value": 2144025121
       },
       {
         "ticker": "NVDA",
-        "value": 189712504
-      },
-      {
-        "ticker": "SNDK",
-        "value": 165194536
-      },
-      {
-        "ticker": "C",
-        "value": 151874783
-      },
-      {
-        "ticker": "AAPL",
-        "value": 135572894
-      },
-      {
-        "ticker": "META",
-        "value": 113333345
-      },
-      {
-        "ticker": "MSFT",
-        "value": 104129696
-      },
-      {
-        "ticker": "LRCX",
-        "value": 102788490
-      },
-      {
-        "ticker": "NSC",
-        "value": 98971896
-      },
-      {
-        "ticker": "AVGO",
-        "value": 98147892
-      },
-      {
-        "ticker": "AMZN",
-        "value": 94797315
-      },
-      {
-        "ticker": "GLNG",
-        "value": 89590341
-      },
-      {
-        "ticker": "PCG",
-        "value": 76201729
-      },
-      {
-        "ticker": "ANET",
-        "value": 73781962
-      },
-      {
-        "ticker": "EQT",
-        "value": 71243546
-      },
-      {
-        "ticker": "EXE",
-        "value": 62785244
-      },
-      {
-        "ticker": "CIEN",
-        "value": 62330183
+        "value": 529792547
       },
       {
         "ticker": "MU",
-        "value": 61789305
+        "value": 325385466
       },
       {
-        "ticker": "HONA",
-        "value": 61623949
+        "ticker": "MSFT",
+        "value": 215051621
+      },
+      {
+        "ticker": "AMD",
+        "value": 183214796
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 170124420
       },
       {
         "ticker": "LITE",
-        "value": 61401614
+        "value": 142156473
       },
       {
-        "ticker": "DAR",
-        "value": 57548302
+        "ticker": "AMZN",
+        "value": 141225164
       },
       {
-        "ticker": "GXO",
-        "value": 56343276
+        "ticker": "C",
+        "value": 136734715
       },
       {
-        "ticker": "HON",
-        "value": 53175374
+        "ticker": "STX",
+        "value": 122972469
       },
       {
-        "ticker": "TSLA",
-        "value": 46869527
+        "ticker": "AVGO",
+        "value": 114310742
+      },
+      {
+        "ticker": "META",
+        "value": 113590063
+      },
+      {
+        "ticker": "XBI",
+        "value": 109283448
+      },
+      {
+        "ticker": "INTC",
+        "value": 100298065
+      },
+      {
+        "ticker": "SNDK",
+        "value": 98426568
+      },
+      {
+        "ticker": "AMAT",
+        "value": 91444947
+      },
+      {
+        "ticker": "EWZ",
+        "value": 87696992
+      },
+      {
+        "ticker": "LRCX",
+        "value": 66407579
+      },
+      {
+        "ticker": "HWM",
+        "value": 63223272
+      },
+      {
+        "ticker": "NSC",
+        "value": 62324259
+      },
+      {
+        "ticker": "COHR",
+        "value": 57568360
+      },
+      {
+        "ticker": "HUT",
+        "value": 56735898
+      },
+      {
+        "ticker": "PCG",
+        "value": 53380600
+      },
+      {
+        "ticker": "GEV",
+        "value": 51834369
+      },
+      {
+        "ticker": "FLEX",
+        "value": 50075173
       }
     ],
     "0001061165": [
       {
-        "ticker": "NBIS",
-        "value": 1175934069
+        "ticker": "AMZN",
+        "value": 1394866773
       },
       {
-        "ticker": "ASML",
-        "value": 1132337523
-      },
-      {
-        "ticker": "HD",
-        "value": 918092697
-      },
-      {
-        "ticker": "MDLN",
-        "value": 826992394
-      },
-      {
-        "ticker": "LIN",
-        "value": 808550554
-      },
-      {
-        "ticker": "TER",
-        "value": 722411827
-      },
-      {
-        "ticker": "GLW",
-        "value": 696827855
-      },
-      {
-        "ticker": "CVNA",
-        "value": 692470236
-      },
-      {
-        "ticker": "HUT",
-        "value": 666469180
-      },
-      {
-        "ticker": "PFGC",
-        "value": 654277805
-      },
-      {
-        "ticker": "NU",
-        "value": 630855419
-      },
-      {
-        "ticker": "WULF",
-        "value": 596372238
-      },
-      {
-        "ticker": "CRS",
-        "value": 593917609
-      },
-      {
-        "ticker": "MTZ",
-        "value": 559666021
-      },
-      {
-        "ticker": "APP",
-        "value": 537007742
-      },
-      {
-        "ticker": "TTMI",
-        "value": 512074787
-      },
-      {
-        "ticker": "STRL",
-        "value": 511709948
-      },
-      {
-        "ticker": "USFD",
-        "value": 502506807
-      },
-      {
-        "ticker": "ONON",
-        "value": 470378663
-      },
-      {
-        "ticker": "AGX",
-        "value": 294403824
-      },
-      {
-        "ticker": "BTDR",
-        "value": 111407813
-      },
-      {
-        "ticker": "SHAZ",
-        "value": 102425731
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 77039680
-      },
-      {
-        "ticker": "KGS",
-        "value": 63490109
+        "ticker": "DHR",
+        "value": 1095168397
       },
       {
         "ticker": "V",
-        "value": 56939216
+        "value": 801202054
+      },
+      {
+        "ticker": "TSM",
+        "value": 782875414
+      },
+      {
+        "ticker": "ASML",
+        "value": 773421851
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 742724206
+      },
+      {
+        "ticker": "INTC",
+        "value": 720689158
+      },
+      {
+        "ticker": "TMO",
+        "value": 672812884
+      },
+      {
+        "ticker": "MCK",
+        "value": 648572006
+      },
+      {
+        "ticker": "LPLA",
+        "value": 590738630
+      },
+      {
+        "ticker": "MDLN",
+        "value": 497839339
+      },
+      {
+        "ticker": "KKR",
+        "value": 472597194
+      },
+      {
+        "ticker": "USFD",
+        "value": 407763316
+      },
+      {
+        "ticker": "TER",
+        "value": 394767658
+      },
+      {
+        "ticker": "IBKR",
+        "value": 371799690
+      },
+      {
+        "ticker": "CLH",
+        "value": 338619768
+      },
+      {
+        "ticker": "PFGC",
+        "value": 337734310
+      },
+      {
+        "ticker": "CVNA",
+        "value": 321040960
+      },
+      {
+        "ticker": "MELI",
+        "value": 296251028
+      },
+      {
+        "ticker": "SE",
+        "value": 283925224
+      },
+      {
+        "ticker": "HUT",
+        "value": 162695593
+      },
+      {
+        "ticker": "WULF",
+        "value": 156022296
+      },
+      {
+        "ticker": "AMAT",
+        "value": 48300352
+      },
+      {
+        "ticker": "KGS",
+        "value": 44763358
+      },
+      {
+        "ticker": "SHAZ",
+        "value": 41706647
       }
     ],
     "0001736225": [
       {
-        "ticker": "AMZN",
-        "value": 654780280
-      },
-      {
-        "ticker": "AAPL",
-        "value": 493437795
-      },
-      {
         "ticker": "PEN",
-        "value": 344303272
+        "value": 453537725
       },
       {
-        "ticker": "SPCX",
-        "value": 331286434
+        "ticker": "SNDK",
+        "value": 448719371
       },
       {
         "ticker": "NVDA",
-        "value": 275430888
-      },
-      {
-        "ticker": "SHOP",
-        "value": 111504877
-      },
-      {
-        "ticker": "AEE",
-        "value": 86434566
-      },
-      {
-        "ticker": "MSFT",
-        "value": 86253788
-      },
-      {
-        "ticker": "NSC",
-        "value": 76916940
-      },
-      {
-        "ticker": "XEL",
-        "value": 76275846
-      },
-      {
-        "ticker": "OTIS",
-        "value": 75599719
-      },
-      {
-        "ticker": "EVRG",
-        "value": 70174332
-      },
-      {
-        "ticker": "XLF",
-        "value": 69698897
+        "value": 388706186
       },
       {
         "ticker": "INTC",
-        "value": 68588769
+        "value": 296473594
       },
       {
-        "ticker": "CBRS",
-        "value": 64592333
+        "ticker": "META",
+        "value": 287384483
       },
       {
-        "ticker": "CRM",
-        "value": 64167466
+        "ticker": "GOOG",
+        "value": 208350243
       },
       {
-        "ticker": "WBD",
-        "value": 61462577
+        "ticker": "MDT",
+        "value": 171855337
       },
       {
-        "ticker": "LNT",
-        "value": 54866547
+        "ticker": "MSFT",
+        "value": 128447599
       },
       {
-        "ticker": "BE",
-        "value": 53960513
+        "ticker": "BRK-B",
+        "value": 112390303
       },
       {
-        "ticker": "ZM",
-        "value": 53547673
+        "ticker": "XLF",
+        "value": 109470000
       },
       {
-        "ticker": "MAIR",
-        "value": 51830532
+        "ticker": "AEE",
+        "value": 105993242
       },
       {
-        "ticker": "OGE",
-        "value": 50318089
+        "ticker": "OTIS",
+        "value": 105773661
       },
       {
-        "ticker": "QXO",
-        "value": 48587766
+        "ticker": "LOW",
+        "value": 102662062
       },
       {
-        "ticker": "OGS",
-        "value": 48344855
+        "ticker": "WEC",
+        "value": 92160994
       },
       {
-        "ticker": "MDB",
-        "value": 43993495
+        "ticker": "ETR",
+        "value": 91889746
+      },
+      {
+        "ticker": "BDX",
+        "value": 84290921
+      },
+      {
+        "ticker": "AMZN",
+        "value": 81926001
+      },
+      {
+        "ticker": "XEL",
+        "value": 77417064
+      },
+      {
+        "ticker": "NSC",
+        "value": 77373909
+      },
+      {
+        "ticker": "BBIO",
+        "value": 70850489
+      },
+      {
+        "ticker": "ELAN",
+        "value": 69676964
+      },
+      {
+        "ticker": "SHOP",
+        "value": 69020155
+      },
+      {
+        "ticker": "RSP",
+        "value": 68762675
+      },
+      {
+        "ticker": "DXCM",
+        "value": 67132412
+      },
+      {
+        "ticker": "ORLY",
+        "value": 66668398
       }
     ],
     "0001512857": [
       {
-        "ticker": "IVV",
-        "value": 898212557
-      },
-      {
         "ticker": "IBIT",
-        "value": 239854583
+        "value": 1060676086
       },
       {
-        "ticker": "AAPL",
-        "value": 168733629
-      },
-      {
-        "ticker": "MSFT",
-        "value": 156143188
-      },
-      {
-        "ticker": "KRE",
-        "value": 148057342
+        "ticker": "IVV",
+        "value": 918139489
       },
       {
         "ticker": "NVDA",
-        "value": 131568780
-      },
-      {
-        "ticker": "AMD",
-        "value": 126433319
-      },
-      {
-        "ticker": "LLY",
-        "value": 92468856
-      },
-      {
-        "ticker": "AMZN",
-        "value": 83038609
-      },
-      {
-        "ticker": "CVX",
-        "value": 67058705
-      },
-      {
-        "ticker": "SNDK",
-        "value": 57770931
-      },
-      {
-        "ticker": "BE",
-        "value": 57098782
-      },
-      {
-        "ticker": "MU",
-        "value": 46819157
+        "value": 155904005
       },
       {
         "ticker": "TSLA",
-        "value": 45869794
+        "value": 107876193
       },
       {
-        "ticker": "GS",
-        "value": 36821962
+        "ticker": "MRNA",
+        "value": 93188859
       },
       {
-        "ticker": "TMUS",
-        "value": 32309327
+        "ticker": "SHOP",
+        "value": 72898793
       },
       {
-        "ticker": "WMT",
-        "value": 30474075
+        "ticker": "SPY",
+        "value": 72427855
       },
       {
-        "ticker": "ABBV",
-        "value": 29005033
+        "ticker": "ALAB",
+        "value": 60739161
       },
       {
-        "ticker": "TLT",
-        "value": 27985389
+        "ticker": "GOOGL",
+        "value": 53595640
       },
       {
-        "ticker": "C",
-        "value": 27659643
+        "ticker": "ADBE",
+        "value": 49365495
       },
       {
-        "ticker": "BRK-B",
-        "value": 26798887
+        "ticker": "LNG",
+        "value": 47292784
       },
       {
-        "ticker": "STRL",
-        "value": 26419696
+        "ticker": "HYG",
+        "value": 45939950
+      },
+      {
+        "ticker": "HOOD",
+        "value": 42480916
+      },
+      {
+        "ticker": "AMZN",
+        "value": 33415574
       },
       {
         "ticker": "BAC",
-        "value": 26418663
+        "value": 33322800
       },
       {
-        "ticker": "MKSI",
-        "value": 25926502
+        "ticker": "MSFT",
+        "value": 31306390
       },
       {
-        "ticker": "CRS",
-        "value": 25620449
+        "ticker": "CME",
+        "value": 28195336
+      },
+      {
+        "ticker": "NB",
+        "value": 27661320
+      },
+      {
+        "ticker": "MU",
+        "value": 26697206
+      },
+      {
+        "ticker": "AVGO",
+        "value": 24142505
+      },
+      {
+        "ticker": "SKHY",
+        "value": 22598888
+      },
+      {
+        "ticker": "AMAT",
+        "value": 21376206
+      },
+      {
+        "ticker": "CIFR",
+        "value": 20768929
+      },
+      {
+        "ticker": "SPCX",
+        "value": 20238774
+      },
+      {
+        "ticker": "MRVL",
+        "value": 20231352
       }
     ],
     "0001279891": [
       {
         "ticker": "GOOGL",
-        "value": 157070054
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 151761652
+        "value": 172291276
       },
       {
         "ticker": "SMCI",
-        "value": 98783805
+        "value": 162445576
       },
       {
-        "ticker": "ALB",
-        "value": 82912181
+        "ticker": "GOOGL",
+        "value": 142874630
       },
       {
         "ticker": "BA",
-        "value": 63603702
+        "value": 105485361
       },
       {
-        "ticker": "IREN",
-        "value": 49351633
+        "ticker": "ALB",
+        "value": 83841251
       },
       {
-        "ticker": "ORCL",
-        "value": 39535834
-      },
-      {
-        "ticker": "BRKR",
-        "value": 36822076
-      },
-      {
-        "ticker": "NEE",
-        "value": 30859080
+        "ticker": "ETH",
+        "value": 49951198
       },
       {
         "ticker": "NOVT",
-        "value": 29266099
+        "value": 43874568
       },
       {
-        "ticker": "MARA",
-        "value": 23532535
+        "ticker": "BRKR",
+        "value": 36025960
       },
       {
-        "ticker": "QXO",
-        "value": 22338195
+        "ticker": "NEE",
+        "value": 34126363
       },
       {
         "ticker": "MCHP",
-        "value": 20348034
-      },
-      {
-        "ticker": "META",
-        "value": 17965008
-      },
-      {
-        "ticker": "TSLA",
-        "value": 17626084
-      },
-      {
-        "ticker": "SNOW",
-        "value": 17248992
-      },
-      {
-        "ticker": "POLE",
-        "value": 14450053
+        "value": 28793398
       },
       {
         "ticker": "PCG",
-        "value": 13450398
+        "value": 22309838
       },
       {
-        "ticker": "BTSG",
-        "value": 12497187
+        "ticker": "MFA",
+        "value": 19569618
       },
       {
-        "ticker": "SOUL",
-        "value": 12492067
+        "ticker": "WHR",
+        "value": 19223670
       },
       {
         "ticker": "DBCA",
-        "value": 12145623
+        "value": 15851776
       },
       {
-        "ticker": "SSAC",
-        "value": 11609035
+        "ticker": "CIM",
+        "value": 14748695
+      },
+      {
+        "ticker": "IBIT",
+        "value": 14345061
+      },
+      {
+        "ticker": "IACO",
+        "value": 13243813
+      },
+      {
+        "ticker": "GSRV",
+        "value": 13077702
+      },
+      {
+        "ticker": "KKR",
+        "value": 12286424
+      },
+      {
+        "ticker": "GIX",
+        "value": 12020088
       },
       {
         "ticker": "GTERA",
-        "value": 11578233
+        "value": 11646823
       },
       {
-        "ticker": "CIFR",
-        "value": 11529602
+        "ticker": "DUK",
+        "value": 11603155
       },
       {
-        "ticker": "ON",
-        "value": 11449078
+        "ticker": "KEYY",
+        "value": 11324801
+      },
+      {
+        "ticker": "APMC",
+        "value": 11164224
+      },
+      {
+        "ticker": "QXO",
+        "value": 10406637
       }
     ],
     "0001647251": [
       {
+        "ticker": "GE",
+        "value": 14792625484
+      },
+      {
         "ticker": "V",
-        "value": 10462232091
+        "value": 10917930511
+      },
+      {
+        "ticker": "MCO",
+        "value": 6484531807
       },
       {
         "ticker": "SPGI",
-        "value": 5735017808
+        "value": 5554909578
       },
       {
         "ticker": "CP",
-        "value": 3925911608
+        "value": 3787134760
       },
       {
         "ticker": "GOOG",
-        "value": 3511682917
+        "value": 3430344750
+      },
+      {
+        "ticker": "FER",
+        "value": 1127199439
+      },
+      {
+        "ticker": "CNI",
+        "value": 1122649584
+      },
+      {
+        "ticker": "MLM",
+        "value": 864084551
       },
       {
         "ticker": "GOOGL",
-        "value": 878058090
+        "value": 812471975
+      },
+      {
+        "ticker": "VMC",
+        "value": 679306442
+      },
+      {
+        "ticker": "MBGL",
+        "value": 10695615
       }
     ],
     "0001387322": [
       {
-        "ticker": "SNDK",
-        "value": 1356382263
+        "ticker": "META",
+        "value": 868864990
       },
       {
         "ticker": "AMD",
-        "value": 876970782
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 856384314
-      },
-      {
-        "ticker": "TTMI",
-        "value": 791202137
-      },
-      {
-        "ticker": "ALAB",
-        "value": 757318364
-      },
-      {
-        "ticker": "AMZN",
-        "value": 583392445
-      },
-      {
-        "ticker": "GLW",
-        "value": 570630365
-      },
-      {
-        "ticker": "MKSI",
-        "value": 565506710
+        "value": 793136440
       },
       {
         "ticker": "CLS",
-        "value": 538601664
+        "value": 638225744
       },
       {
-        "ticker": "BE",
-        "value": 486833924
+        "ticker": "TTMI",
+        "value": 614838277
       },
       {
-        "ticker": "COHR",
-        "value": 482056146
-      },
-      {
-        "ticker": "FN",
-        "value": 418617511
+        "ticker": "AMZN",
+        "value": 513596813
       },
       {
         "ticker": "SITM",
-        "value": 418036238
+        "value": 487241806
+      },
+      {
+        "ticker": "BE",
+        "value": 478246963
       },
       {
         "ticker": "FROG",
-        "value": 405181482
+        "value": 459267613
       },
       {
-        "ticker": "VIAV",
-        "value": 328326231
+        "ticker": "MSFT",
+        "value": 441937720
       },
       {
-        "ticker": "LRCX",
-        "value": 321807325
-      },
-      {
-        "ticker": "TSM",
-        "value": 281723796
-      },
-      {
-        "ticker": "CVNA",
-        "value": 280859206
-      },
-      {
-        "ticker": "META",
-        "value": 256850101
-      },
-      {
-        "ticker": "WDC",
-        "value": 255926801
-      },
-      {
-        "ticker": "APP",
-        "value": 237835836
-      },
-      {
-        "ticker": "SNOW",
-        "value": 225153860
+        "ticker": "GOOGL",
+        "value": 417672174
       },
       {
         "ticker": "TWLO",
-        "value": 169555391
+        "value": 373425211
       },
       {
-        "ticker": "KVYO",
-        "value": 83475307
+        "ticker": "HPE",
+        "value": 369023465
+      },
+      {
+        "ticker": "GLW",
+        "value": 368775063
+      },
+      {
+        "ticker": "SNDK",
+        "value": 364717482
+      },
+      {
+        "ticker": "VIAV",
+        "value": 363604271
+      },
+      {
+        "ticker": "MKSI",
+        "value": 362195702
       },
       {
         "ticker": "NVDA",
-        "value": 75474748
+        "value": 354176957
+      },
+      {
+        "ticker": "FN",
+        "value": 339231867
+      },
+      {
+        "ticker": "COHR",
+        "value": 335518537
+      },
+      {
+        "ticker": "OKTA",
+        "value": 334801421
+      },
+      {
+        "ticker": "TSM",
+        "value": 280622085
+      },
+      {
+        "ticker": "SNOW",
+        "value": 272986206
+      },
+      {
+        "ticker": "MTSI",
+        "value": 269970909
+      },
+      {
+        "ticker": "VICR",
+        "value": 235193115
+      },
+      {
+        "ticker": "MPWR",
+        "value": 192047558
       }
     ],
     "0000934639": [
       {
         "ticker": "NVDA",
-        "value": 611631911
-      },
-      {
-        "ticker": "AMD",
-        "value": 567157537
-      },
-      {
-        "ticker": "ALAB",
-        "value": 515486189
-      },
-      {
-        "ticker": "INTC",
-        "value": 512282224
-      },
-      {
-        "ticker": "GOOG",
-        "value": 509543553
-      },
-      {
-        "ticker": "AMZN",
-        "value": 481659876
-      },
-      {
-        "ticker": "NU",
-        "value": 474976069
-      },
-      {
-        "ticker": "META",
-        "value": 430376655
-      },
-      {
-        "ticker": "GFL",
-        "value": 375279348
-      },
-      {
-        "ticker": "NTRA",
-        "value": 368266171
-      },
-      {
-        "ticker": "TSM",
-        "value": 339913790
+        "value": 844342784
       },
       {
         "ticker": "MSFT",
-        "value": 310493269
+        "value": 797655925
       },
       {
-        "ticker": "RTX",
-        "value": 294182626
+        "ticker": "GOOG",
+        "value": 665675116
       },
       {
-        "ticker": "RGEN",
-        "value": 270772548
+        "ticker": "INTC",
+        "value": 621804672
+      },
+      {
+        "ticker": "AMZN",
+        "value": 608136283
+      },
+      {
+        "ticker": "DHR",
+        "value": 490296132
+      },
+      {
+        "ticker": "TSM",
+        "value": 458631073
+      },
+      {
+        "ticker": "GFL",
+        "value": 378194514
       },
       {
         "ticker": "PM",
-        "value": 263596544
+        "value": 354426206
       },
       {
-        "ticker": "V",
-        "value": 258090139
+        "ticker": "MLM",
+        "value": 327559570
       },
       {
-        "ticker": "BSX",
-        "value": 253414762
-      },
-      {
-        "ticker": "MNST",
-        "value": 252820591
-      },
-      {
-        "ticker": "DPC",
-        "value": 251524144
-      },
-      {
-        "ticker": "SNOW",
-        "value": 248827195
+        "ticker": "NTRA",
+        "value": 299378619
       },
       {
         "ticker": "INSM",
-        "value": 229314244
+        "value": 287833002
+      },
+      {
+        "ticker": "RGEN",
+        "value": 272483910
+      },
+      {
+        "ticker": "MNST",
+        "value": 269199201
+      },
+      {
+        "ticker": "SNOW",
+        "value": 258720272
+      },
+      {
+        "ticker": "MDLN",
+        "value": 244315899
       },
       {
         "ticker": "SHW",
-        "value": 197988476
+        "value": 240871063
+      },
+      {
+        "ticker": "ELS",
+        "value": 235663291
+      },
+      {
+        "ticker": "CPT",
+        "value": 230047639
+      },
+      {
+        "ticker": "DPC",
+        "value": 216661442
+      },
+      {
+        "ticker": "RTX",
+        "value": 211954192
       },
       {
         "ticker": "CVNA",
-        "value": 173677457
+        "value": 201095994
       },
       {
-        "ticker": "SWX",
-        "value": 167566003
+        "ticker": "TMO",
+        "value": 200873278
       },
       {
-        "ticker": "KO",
-        "value": 163106777
+        "ticker": "VOYA",
+        "value": 166842988
+      },
+      {
+        "ticker": "LITE",
+        "value": 144477839
       }
     ],
     "0000921669": [
       {
         "ticker": "IEP",
-        "value": 4458616003
+        "value": 4447740626
       },
       {
         "ticker": "CVI",
-        "value": 1960899637
+        "value": 3630583606
+      },
+      {
+        "ticker": "UAN",
+        "value": 515453836
       },
       {
         "ticker": "CTRI",
-        "value": 433521971
+        "value": 287294322
       },
       {
         "ticker": "IFF",
-        "value": 338665500
+        "value": 249916413
       },
       {
-        "ticker": "ECHO",
-        "value": 142561013
-      },
-      {
-        "ticker": "JBLU",
-        "value": 118371366
+        "ticker": "CZR",
+        "value": 72349232
       },
       {
         "ticker": "MNRO",
-        "value": 86894384
+        "value": 71049236
       },
       {
         "ticker": "SD",
-        "value": 69252220
+        "value": 68561946
+      },
+      {
+        "ticker": "ECHO",
+        "value": 44705000
+      },
+      {
+        "ticker": "BLCO",
+        "value": 40427700
       }
     ],
     "0001029160": [
       {
+        "ticker": "INTC",
+        "value": 340250900
+      },
+      {
         "ticker": "AMZN",
-        "value": 281843962
+        "value": 262939456
       },
       {
         "ticker": "TSM",
-        "value": 249366996
+        "value": 250409534
       },
       {
         "ticker": "GOOGL",
-        "value": 213094728
+        "value": 206778317
       },
       {
         "ticker": "NVDA",
-        "value": 213022817
+        "value": 196137768
       },
       {
         "ticker": "AAPL",
-        "value": 153227116
+        "value": 131103314
       },
       {
-        "ticker": "LIN",
-        "value": 138738090
+        "ticker": "META",
+        "value": 109868396
+      },
+      {
+        "ticker": "ETR",
+        "value": 105786941
+      },
+      {
+        "ticker": "SPY",
+        "value": 103761150
+      },
+      {
+        "ticker": "AEP",
+        "value": 91442017
       },
       {
         "ticker": "TKO",
-        "value": 116388786
+        "value": 87970604
       },
       {
-        "ticker": "SMCI",
-        "value": 111471398
+        "ticker": "MKTX",
+        "value": 80124752
       },
       {
-        "ticker": "ITRI",
-        "value": 98458420
+        "ticker": "DDOG",
+        "value": 70857866
       },
       {
-        "ticker": "NBIS",
-        "value": 85612700
+        "ticker": "NATL",
+        "value": 70308935
+      },
+      {
+        "ticker": "SUNB",
+        "value": 70189136
       },
       {
         "ticker": "IDA",
-        "value": 82622661
+        "value": 66704852
       },
       {
         "ticker": "NEE",
-        "value": 77944001
+        "value": 66691752
       },
       {
-        "ticker": "HTO",
-        "value": 76227943
-      },
-      {
-        "ticker": "APGE",
-        "value": 74926085
-      },
-      {
-        "ticker": "CMS",
-        "value": 74232693
+        "ticker": "WBD",
+        "value": 65100230
       },
       {
         "ticker": "MSFT",
-        "value": 70862982
+        "value": 62658941
       },
       {
-        "ticker": "SW",
-        "value": 69982035
+        "ticker": "SKHY",
+        "value": 59848750
       },
       {
-        "ticker": "BRK-B",
-        "value": 66690478
-      },
-      {
-        "ticker": "DBRG",
-        "value": 64994554
-      },
-      {
-        "ticker": "MDLN",
-        "value": 64612343
+        "ticker": "EXPE",
+        "value": 59478012
       },
       {
         "ticker": "AVGO",
-        "value": 62421677
+        "value": 57364428
       },
       {
-        "ticker": "WEC",
-        "value": 61697648
+        "ticker": "AES",
+        "value": 54056991
       },
       {
-        "ticker": "GOOGL",
-        "value": 60171083
+        "ticker": "AAMI",
+        "value": 53552037
       },
       {
-        "ticker": "KVUE",
-        "value": 52488214
-      },
-      {
-        "ticker": "KDK",
-        "value": 49616548
+        "ticker": "CRWV",
+        "value": 53291304
       }
     ],
     "0001656456": [
       {
-        "ticker": "AMZN",
-        "value": 1191700000
+        "ticker": "MU",
+        "value": 1331387500
       },
       {
-        "ticker": "MU",
-        "value": 1125432750
+        "ticker": "AMZN",
+        "value": 1114946250
       },
       {
         "ticker": "TSM",
-        "value": 787990500
-      },
-      {
-        "ticker": "GOOG",
-        "value": 653660500
-      },
-      {
-        "ticker": "UBER",
-        "value": 555204163
-      },
-      {
-        "ticker": "EWY",
-        "value": 489607500
-      },
-      {
-        "ticker": "META",
-        "value": 380220750
-      },
-      {
-        "ticker": "VST",
-        "value": 351408597
-      },
-      {
-        "ticker": "NVDA",
-        "value": 305137250
-      },
-      {
-        "ticker": "NRG",
-        "value": 257065600
-      },
-      {
-        "ticker": "BABA",
-        "value": 191960000
-      },
-      {
-        "ticker": "BA",
-        "value": 173176000
-      },
-      {
-        "ticker": "LRCX",
-        "value": 165748725
-      },
-      {
-        "ticker": "BIDU",
-        "value": 148005550
-      },
-      {
-        "ticker": "AAL",
-        "value": 135525000
-      },
-      {
-        "ticker": "AMD",
-        "value": 114729725
-      },
-      {
-        "ticker": "CRWV",
-        "value": 107328806
-      },
-      {
-        "ticker": "ASML",
-        "value": 99472000
-      },
-      {
-        "ticker": "AVGO",
-        "value": 56662500
+        "value": 718499250
       },
       {
         "ticker": "SPCX",
-        "value": 38443500
+        "value": 556547062
+      },
+      {
+        "ticker": "UBER",
+        "value": 501150650
+      },
+      {
+        "ticker": "NVDA",
+        "value": 456760000
+      },
+      {
+        "ticker": "EWY",
+        "value": 384961914
+      },
+      {
+        "ticker": "META",
+        "value": 380719500
+      },
+      {
+        "ticker": "GOOG",
+        "value": 340740000
+      },
+      {
+        "ticker": "VST",
+        "value": 292647881
+      },
+      {
+        "ticker": "LRCX",
+        "value": 205318750
+      },
+      {
+        "ticker": "BABA",
+        "value": 198949000
+      },
+      {
+        "ticker": "ORCL",
+        "value": 172164864
+      },
+      {
+        "ticker": "BA",
+        "value": 141398000
+      },
+      {
+        "ticker": "NRG",
+        "value": 136301250
+      },
+      {
+        "ticker": "ASML",
+        "value": 117758550
+      },
+      {
+        "ticker": "AMAT",
+        "value": 115060500
+      },
+      {
+        "ticker": "CRWV",
+        "value": 105850800
+      },
+      {
+        "ticker": "BIDU",
+        "value": 95557000
+      },
+      {
+        "ticker": "AAL",
+        "value": 52523176
+      },
+      {
+        "ticker": "PCG",
+        "value": 30931250
+      },
+      {
+        "ticker": "ET",
+        "value": 29601957
       },
       {
         "ticker": "MPLX",
-        "value": 28303572
+        "value": 26883564
       }
     ],
     "0001040273": [
       {
-        "ticker": "WBD",
-        "value": 533200000
+        "ticker": "UNM",
+        "value": 438650000
       },
       {
-        "ticker": "AMZN",
-        "value": 417095000
+        "ticker": "NVDA",
+        "value": 342570000
       },
       {
-        "ticker": "GOOGL",
-        "value": 366304250
-      },
-      {
-        "ticker": "TDS",
-        "value": 232237750
-      },
-      {
-        "ticker": "TSM",
-        "value": 219682200
-      },
-      {
-        "ticker": "KEYS",
-        "value": 204790950
-      },
-      {
-        "ticker": "SGI",
-        "value": 201548290
+        "ticker": "CRH",
+        "value": 235152000
       },
       {
         "ticker": "XYZ",
-        "value": 194479668
+        "value": 233825400
       },
       {
-        "ticker": "NSC",
-        "value": 188754000
+        "ticker": "MSFT",
+        "value": 230805000
       },
       {
         "ticker": "FLEX",
-        "value": 166932100
+        "value": 219980000
       },
       {
-        "ticker": "HUT",
-        "value": 151810175
+        "ticker": "COF",
+        "value": 214307700
       },
       {
-        "ticker": "CRS",
-        "value": 132620600
+        "ticker": "KEYS",
+        "value": 207502800
+      },
+      {
+        "ticker": "LYV",
+        "value": 202313500
       },
       {
         "ticker": "APG",
-        "value": 121332750
+        "value": 190491000
       },
       {
-        "ticker": "MTZ",
-        "value": 120657400
+        "ticker": "TSM",
+        "value": 182476000
       },
       {
-        "ticker": "TDG",
-        "value": 105231160
+        "ticker": "TDSPRV",
+        "value": 145856000
       },
       {
-        "ticker": "TTMI",
-        "value": 94445100
-      },
-      {
-        "ticker": "PFGC",
-        "value": 75458250
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 66157000
-      },
-      {
-        "ticker": "ASML",
-        "value": 59606160
-      },
-      {
-        "ticker": "SYY",
-        "value": 48157226
+        "ticker": "FWONK",
+        "value": 134904000
       },
       {
         "ticker": "ARES",
-        "value": 41741250
+        "value": 134757200
       },
       {
-        "ticker": "SPCX",
-        "value": 30825707
+        "ticker": "CASY",
+        "value": 112565100
       },
       {
-        "ticker": "SRTA",
-        "value": 26350000
+        "ticker": "SGI",
+        "value": 111798000
+      },
+      {
+        "ticker": "BAC",
+        "value": 108860000
+      },
+      {
+        "ticker": "MTZ",
+        "value": 107878100
+      },
+      {
+        "ticker": "HUT",
+        "value": 105429450
       },
       {
         "ticker": "GOOGL",
-        "value": 10060000
+        "value": 60214000
+      },
+      {
+        "ticker": "PFGC",
+        "value": 43307291
+      },
+      {
+        "ticker": "SRTA",
+        "value": 25550000
+      },
+      {
+        "ticker": "AUR",
+        "value": 5719845
       },
       {
         "ticker": "SPRY",
-        "value": 8010000
+        "value": 4310000
+      },
+      {
+        "ticker": "HTZ",
+        "value": 2896765
       }
     ],
     "0001535472": [
       {
-        "ticker": "ILMN",
-        "value": 497695958
-      },
-      {
         "ticker": "WGS",
-        "value": 328460731
-      },
-      {
-        "ticker": "VSTS",
-        "value": 287698743
-      },
-      {
-        "ticker": "SWX",
-        "value": 284533150
-      },
-      {
-        "ticker": "MGM",
-        "value": 255686828
-      },
-      {
-        "ticker": "AMZN",
-        "value": 215872165
+        "value": 345924411
       },
       {
         "ticker": "VST",
-        "value": 161838768
+        "value": 280381494
+      },
+      {
+        "ticker": "VSTS",
+        "value": 264714546
+      },
+      {
+        "ticker": "SWX",
+        "value": 261591573
+      },
+      {
+        "ticker": "AMZN",
+        "value": 242854478
+      },
+      {
+        "ticker": "ILMN",
+        "value": 210829388
       },
       {
         "ticker": "META",
-        "value": 157721200
+        "value": 204863350
+      },
+      {
+        "ticker": "MCHP",
+        "value": 199054726
+      },
+      {
+        "ticker": "DIS",
+        "value": 191833253
+      },
+      {
+        "ticker": "MGM",
+        "value": 166054717
       },
       {
         "ticker": "PPLI",
-        "value": 128957884
+        "value": 117224281
+      },
+      {
+        "ticker": "CX",
+        "value": 111565937
       },
       {
         "ticker": "LLYVA",
-        "value": 101810247
+        "value": 95154274
+      },
+      {
+        "ticker": "UNP",
+        "value": 83769778
+      },
+      {
+        "ticker": "MLM",
+        "value": 57577200
       },
       {
         "ticker": "QSR",
-        "value": 91738057
+        "value": 54887550
+      },
+      {
+        "ticker": "FLR",
+        "value": 51672766
       },
       {
         "ticker": "FTRE",
-        "value": 52000787
+        "value": 40830887
       },
       {
-        "ticker": "MSFT",
-        "value": 49112186
+        "ticker": "FWONK",
+        "value": 40785360
       },
       {
         "ticker": "FWONA",
-        "value": 38141626
+        "value": 30115586
       },
       {
         "ticker": "ONT",
-        "value": 35771700
+        "value": 23415000
       },
       {
-        "ticker": "FWONA",
-        "value": 27868359
+        "ticker": "GLD",
+        "value": 11425200
       },
       {
-        "ticker": "LLYVA",
-        "value": 3414496
+        "ticker": "IWM",
+        "value": 6252525
       },
       {
         "ticker": "NVDA",
-        "value": 3251463
+        "value": 3711175
       },
       {
-        "ticker": "TSLA",
-        "value": 1198710
-      },
-      {
-        "ticker": "FLYX",
-        "value": 42174
+        "ticker": "LLYVK",
+        "value": 3143315
       }
     ],
     "0002012383": [
       {
         "ticker": "NVDA",
-        "value": 388558449933
+        "value": 443259525419
       },
       {
         "ticker": "AAPL",
-        "value": 336524794350
+        "value": 385329896040
       },
       {
         "ticker": "MSFT",
-        "value": 226560080545
+        "value": 311391427892
       },
       {
         "ticker": "AMZN",
-        "value": 178374499401
+        "value": 186334498272
       },
       {
         "ticker": "GOOGL",
-        "value": 164737850334
+        "value": 157941946213
       },
       {
         "ticker": "AVGO",
-        "value": 150425272865
-      },
-      {
-        "ticker": "GOOG",
-        "value": 130704717750
-      },
-      {
-        "ticker": "MU",
-        "value": 121001011030
+        "value": 138917430867
       },
       {
         "ticker": "META",
-        "value": 97672782359
+        "value": 125916171056
       },
       {
-        "ticker": "TSLA",
-        "value": 90060187901
+        "ticker": "GOOG",
+        "value": 124757490119
+      },
+      {
+        "ticker": "MU",
+        "value": 111672046491
       },
       {
         "ticker": "AMD",
-        "value": 87311650335
+        "value": 93288378164
       },
       {
         "ticker": "LLY",
-        "value": 81009980560
+        "value": 78607563355
       },
       {
-        "ticker": "JPM",
-        "value": 67525081319
+        "ticker": "TSLA",
+        "value": 76005791574
       },
       {
         "ticker": "IVV",
-        "value": 65843039198
+        "value": 67895368794
+      },
+      {
+        "ticker": "JPM",
+        "value": 67298747483
       },
       {
         "ticker": "BRK-B",
-        "value": 60638817437
-      },
-      {
-        "ticker": "INTC",
-        "value": 59549257550
-      },
-      {
-        "ticker": "LRCX",
-        "value": 57514926951
+        "value": 61239579771
       },
       {
         "ticker": "JNJ",
-        "value": 53866596264
+        "value": 55520743704
+      },
+      {
+        "ticker": "INTC",
+        "value": 55365066501
+      },
+      {
+        "ticker": "XOM",
+        "value": 53906885089
       },
       {
         "ticker": "V",
-        "value": 47232878134
+        "value": 51086478522
       },
       {
-        "ticker": "CSCO",
-        "value": 42129647059
+        "ticker": "LRCX",
+        "value": 43468892464
       },
       {
-        "ticker": "CAT",
-        "value": 40457153173
-      },
-      {
-        "ticker": "WMT",
-        "value": 40116262545
-      },
-      {
-        "ticker": "KLAC",
-        "value": 38075395547
+        "ticker": "AMAT",
+        "value": 41668813939
       },
       {
         "ticker": "ABBV",
-        "value": 37617263993
+        "value": 38970354223
+      },
+      {
+        "ticker": "CSCO",
+        "value": 38918544252
+      },
+      {
+        "ticker": "WMT",
+        "value": 36821452674
       },
       {
         "ticker": "MA",
-        "value": 34099734715
+        "value": 36338280053
       }
     ],
     "0002100119": [
       {
         "ticker": "NVDA",
-        "value": 308301945072
+        "value": 351842397458
       },
       {
         "ticker": "AAPL",
-        "value": 277527465127
+        "value": 318109956628
       },
       {
         "ticker": "MSFT",
-        "value": 180986322452
+        "value": 249312896997
       },
       {
         "ticker": "AMZN",
-        "value": 151528022744
+        "value": 159182155249
       },
       {
         "ticker": "GOOGL",
-        "value": 136855436163
+        "value": 132411980900
       },
       {
         "ticker": "AVGO",
-        "value": 116788431850
+        "value": 109339994343
       },
       {
         "ticker": "GOOG",
-        "value": 108450000744
-      },
-      {
-        "ticker": "MU",
-        "value": 85024475045
+        "value": 105151268521
       },
       {
         "ticker": "META",
-        "value": 80798879200
+        "value": 104676780067
+      },
+      {
+        "ticker": "MU",
+        "value": 78741438234
       },
       {
         "ticker": "TSLA",
-        "value": 77400305550
-      },
-      {
-        "ticker": "LLY",
-        "value": 64204130146
+        "value": 65519827712
       },
       {
         "ticker": "AMD",
-        "value": 61867017821
+        "value": 65371154600
+      },
+      {
+        "ticker": "LLY",
+        "value": 62391152510
       },
       {
         "ticker": "BRK-B",
-        "value": 59226250470
+        "value": 59264142683
       },
       {
         "ticker": "JPM",
-        "value": 52891952909
+        "value": 57571569567
+      },
+      {
+        "ticker": "XOM",
+        "value": 43980417495
       },
       {
         "ticker": "JNJ",
-        "value": 39930782204
-      },
-      {
-        "ticker": "INTC",
-        "value": 39826690452
+        "value": 41764652512
       },
       {
         "ticker": "V",
-        "value": 36419175045
+        "value": 39749922198
       },
       {
-        "ticker": "LRCX",
-        "value": 35395971288
-      },
-      {
-        "ticker": "WMT",
-        "value": 32432040188
-      },
-      {
-        "ticker": "CAT",
-        "value": 32029810884
+        "ticker": "INTC",
+        "value": 37186018697
       },
       {
         "ticker": "ABBV",
-        "value": 29038274101
+        "value": 30259875278
       },
       {
-        "ticker": "CSCO",
-        "value": 28752719781
-      },
-      {
-        "ticker": "COST",
-        "value": 27106744680
+        "ticker": "WMT",
+        "value": 30041070247
       },
       {
         "ticker": "MA",
-        "value": 26769866904
+        "value": 28718621389
       },
       {
-        "ticker": "KLAC",
-        "value": 25743034647
+        "ticker": "PLTR",
+        "value": 27451486806
+      },
+      {
+        "ticker": "LRCX",
+        "value": 26907254116
+      },
+      {
+        "ticker": "AMAT",
+        "value": 26571160079
+      },
+      {
+        "ticker": "COST",
+        "value": 26428787874
       }
     ],
     "0000093751": [
       {
         "ticker": "NVDA",
-        "value": 202047567909
+        "value": 234355573846
       },
       {
         "ticker": "AAPL",
-        "value": 177993996255
+        "value": 207307440324
       },
       {
         "ticker": "MSFT",
-        "value": 117744958902
+        "value": 164495234861
       },
       {
         "ticker": "AMZN",
-        "value": 94665539570
+        "value": 99782491359
       },
       {
         "ticker": "GOOGL",
-        "value": 85403303049
+        "value": 83356483602
       },
       {
         "ticker": "AVGO",
-        "value": 74379179363
-      },
-      {
-        "ticker": "GOOG",
-        "value": 67458979762
-      },
-      {
-        "ticker": "MU",
-        "value": 57802075982
+        "value": 70600499372
       },
       {
         "ticker": "META",
-        "value": 51841811018
+        "value": 67560256167
       },
       {
-        "ticker": "TSLA",
-        "value": 49402311574
+        "ticker": "GOOG",
+        "value": 65952646254
       },
       {
-        "ticker": "LLY",
-        "value": 43438261820
+        "ticker": "MU",
+        "value": 54451860310
       },
       {
         "ticker": "AMD",
-        "value": 43197447595
+        "value": 46149605847
+      },
+      {
+        "ticker": "LLY",
+        "value": 42636737590
+      },
+      {
+        "ticker": "TSLA",
+        "value": 42142156460
       },
       {
         "ticker": "JPM",
-        "value": 40984757878
+        "value": 41151872572
       },
       {
         "ticker": "BRK-B",
-        "value": 37903435637
-      },
-      {
-        "ticker": "CAT",
-        "value": 36624377308
+        "value": 38481362877
       },
       {
         "ticker": "JNJ",
-        "value": 33975097069
+        "value": 35467572287
       },
       {
-        "ticker": "INTC",
-        "value": 30278720120
-      },
-      {
-        "ticker": "V",
-        "value": 28432626186
-      },
-      {
-        "ticker": "LRCX",
-        "value": 26320467878
+        "ticker": "XOM",
+        "value": 34620065587
       },
       {
         "ticker": "CVX",
-        "value": 24606679812
+        "value": 31537617957
       },
       {
-        "ticker": "CSCO",
-        "value": 23157598663
+        "ticker": "V",
+        "value": 30493081211
       },
       {
-        "ticker": "WMT",
-        "value": 21297030526
+        "ticker": "CAT",
+        "value": 27681337062
       },
       {
-        "ticker": "MS",
-        "value": 20812192768
+        "ticker": "INTC",
+        "value": 26850559883
       },
       {
         "ticker": "ABBV",
-        "value": 20784645667
+        "value": 21663677085
       },
       {
-        "ticker": "GS",
-        "value": 19044566376
+        "ticker": "CSCO",
+        "value": 21082456770
+      },
+      {
+        "ticker": "MA",
+        "value": 20424471780
+      },
+      {
+        "ticker": "LRCX",
+        "value": 19827295236
+      },
+      {
+        "ticker": "WMT",
+        "value": 19771041982
       }
     ],
     "0000315066": [
       {
         "ticker": "NVDA",
-        "value": 205302654261
+        "value": 213034649836
       },
       {
         "ticker": "AAPL",
-        "value": 94142915411
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 89597664038
-      },
-      {
-        "ticker": "AMZN",
-        "value": 87151491452
+        "value": 123213667912
       },
       {
         "ticker": "MSFT",
-        "value": 69366824194
+        "value": 104520177799
       },
       {
-        "ticker": "AVGO",
-        "value": 54531677402
+        "ticker": "GOOGL",
+        "value": 85217918055
+      },
+      {
+        "ticker": "AMZN",
+        "value": 80386924697
       },
       {
         "ticker": "META",
-        "value": 54017112988
+        "value": 73550553979
       },
       {
-        "ticker": "SPCX",
-        "value": 51655459728
+        "ticker": "AVGO",
+        "value": 44752634691
       },
       {
         "ticker": "GOOG",
-        "value": 43091771129
-      },
-      {
-        "ticker": "LLY",
-        "value": 34138746040
+        "value": 39825518868
       },
       {
         "ticker": "MU",
-        "value": 30841323297
+        "value": 37805134918
       },
       {
-        "ticker": "TSM",
-        "value": 28146806368
+        "ticker": "SPCX",
+        "value": 36327436092
       },
       {
-        "ticker": "GEV",
-        "value": 18974575946
-      },
-      {
-        "ticker": "SNDK",
-        "value": 17875301780
-      },
-      {
-        "ticker": "MRVL",
-        "value": 16959790273
-      },
-      {
-        "ticker": "TSLA",
-        "value": 16725673841
-      },
-      {
-        "ticker": "WDC",
-        "value": 16596273651
+        "ticker": "LLY",
+        "value": 34665130320
       },
       {
         "ticker": "AMD",
-        "value": 14847218643
+        "value": 32600802547
+      },
+      {
+        "ticker": "TSM",
+        "value": 29821246558
+      },
+      {
+        "ticker": "XOM",
+        "value": 23750717533
       },
       {
         "ticker": "V",
-        "value": 14728852012
+        "value": 17228881811
       },
       {
-        "ticker": "LRCX",
-        "value": 14593625918
+        "ticker": "GE",
+        "value": 15223618050
       },
       {
-        "ticker": "INTC",
-        "value": 13185505751
+        "ticker": "TMO",
+        "value": 14968417646
       },
       {
-        "ticker": "KLAC",
-        "value": 12975916925
+        "ticker": "WDC",
+        "value": 14347218193
       },
       {
-        "ticker": "BA",
-        "value": 12761182289
+        "ticker": "GEV",
+        "value": 14034600418
+      },
+      {
+        "ticker": "TSLA",
+        "value": 13773938962
+      },
+      {
+        "ticker": "SNDK",
+        "value": 13568154427
       },
       {
         "ticker": "MA",
-        "value": 12246012814
+        "value": 13161758004
       },
       {
-        "ticker": "ALAB",
-        "value": 12000807697
+        "ticker": "PANW",
+        "value": 12660916675
+      },
+      {
+        "ticker": "INTC",
+        "value": 12151361887
+      },
+      {
+        "ticker": "BAC",
+        "value": 11837291151
       }
     ],
     "0002100121": [
       {
         "ticker": "NVDA",
-        "value": 103609993325
+        "value": 116984343262
       },
       {
         "ticker": "AAPL",
-        "value": 96680718979
+        "value": 109907757502
       },
       {
         "ticker": "MSFT",
-        "value": 62819418245
+        "value": 85763466662
       },
       {
         "ticker": "AVGO",
-        "value": 47974821538
+        "value": 48362641102
       },
       {
         "ticker": "GOOGL",
-        "value": 35342567515
+        "value": 33372477477
       },
       {
         "ticker": "AMZN",
-        "value": 28988555109
-      },
-      {
-        "ticker": "MU",
-        "value": 28467192322
+        "value": 29468507756
       },
       {
         "ticker": "GOOG",
-        "value": 27795252111
+        "value": 26394227762
       },
       {
         "ticker": "LLY",
-        "value": 25019170646
-      },
-      {
-        "ticker": "AMD",
-        "value": 22033869828
-      },
-      {
-        "ticker": "META",
-        "value": 21622910147
+        "value": 24298383788
       },
       {
         "ticker": "JPM",
-        "value": 21544697917
+        "value": 23360589795
+      },
+      {
+        "ticker": "XOM",
+        "value": 19134409597
       },
       {
         "ticker": "TSLA",
-        "value": 20840955021
+        "value": 17637696286
       },
       {
         "ticker": "JNJ",
-        "value": 16348256139
-      },
-      {
-        "ticker": "LRCX",
-        "value": 15875275948
-      },
-      {
-        "ticker": "CSCO",
-        "value": 14014134981
-      },
-      {
-        "ticker": "CAT",
-        "value": 12806747236
+        "value": 17380549518
       },
       {
         "ticker": "V",
-        "value": 12641020333
+        "value": 14020657025
       },
       {
-        "ticker": "INTC",
-        "value": 12482359988
+        "ticker": "CSCO",
+        "value": 12928000698
       },
       {
         "ticker": "ABBV",
-        "value": 12199002913
+        "value": 12818258176
       },
       {
         "ticker": "BRK-B",
-        "value": 12198999804
+        "value": 12147829852
       },
       {
-        "ticker": "KLAC",
-        "value": 11883956832
+        "ticker": "LRCX",
+        "value": 12142781489
       },
       {
-        "ticker": "WMT",
-        "value": 10733150951
-      },
-      {
-        "ticker": "UNH",
-        "value": 10175966547
+        "ticker": "INTC",
+        "value": 11946069272
       },
       {
         "ticker": "WELL",
-        "value": 9861748449
+        "value": 10081212200
+      },
+      {
+        "ticker": "WMT",
+        "value": 9985159435
+      },
+      {
+        "ticker": "MRK",
+        "value": 9897049424
+      },
+      {
+        "ticker": "CAT",
+        "value": 9795360741
+      },
+      {
+        "ticker": "AMAT",
+        "value": 9683711573
+      },
+      {
+        "ticker": "COST",
+        "value": 9560424363
+      },
+      {
+        "ticker": "BAC",
+        "value": 9554626198
       }
     ],
     "0000895421": [
       {
         "ticker": "NVDA",
-        "value": 71316096193
+        "value": 82674988489
       },
       {
         "ticker": "AAPL",
-        "value": 70202856513
+        "value": 81239821201
       },
       {
         "ticker": "MSFT",
-        "value": 47625203346
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 43067125043
+        "value": 65087486923
       },
       {
         "ticker": "AMZN",
-        "value": 42752605304
+        "value": 46542122234
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 42700648127
       },
       {
         "ticker": "AVGO",
-        "value": 29856600837
-      },
-      {
-        "ticker": "GOOG",
-        "value": 25589978801
+        "value": 27959500446
       },
       {
         "ticker": "SPY",
-        "value": 24109956453
+        "value": 27317030587
       },
       {
-        "ticker": "META",
-        "value": 22213803206
+        "ticker": "GOOG",
+        "value": 25389005782
       },
       {
         "ticker": "JPM",
-        "value": 21961364484
-      },
-      {
-        "ticker": "MU",
-        "value": 21320259525
-      },
-      {
-        "ticker": "LLY",
-        "value": 19462430096
+        "value": 22485136781
       },
       {
         "ticker": "IVV",
-        "value": 18475712415
+        "value": 19859405917
+      },
+      {
+        "ticker": "LLY",
+        "value": 18950253444
       },
       {
         "ticker": "VOO",
-        "value": 17089433344
-      },
-      {
-        "ticker": "TSLA",
-        "value": 16349601265
+        "value": 18281190951
       },
       {
         "ticker": "V",
-        "value": 15768539153
+        "value": 16412152989
       },
       {
         "ticker": "QQQ",
-        "value": 15575438380
+        "value": 16147819559
+      },
+      {
+        "ticker": "TSLA",
+        "value": 14822951856
       },
       {
         "ticker": "IWF",
-        "value": 14762805180
-      },
-      {
-        "ticker": "AMD",
-        "value": 14108197467
+        "value": 14417294693
       },
       {
         "ticker": "BRK-B",
-        "value": 13343915591
+        "value": 13689876628
+      },
+      {
+        "ticker": "XOM",
+        "value": 11896150103
       },
       {
         "ticker": "JNJ",
-        "value": 11379952937
-      },
-      {
-        "ticker": "IEMG",
-        "value": 10626916958
-      },
-      {
-        "ticker": "IEFA",
-        "value": 10299538109
+        "value": 11829194059
       },
       {
         "ticker": "PANW",
-        "value": 10043078128
+        "value": 11017942604
       },
       {
-        "ticker": "WMT",
-        "value": 10003001315
+        "ticker": "IEFA",
+        "value": 10620825643
+      },
+      {
+        "ticker": "IWD",
+        "value": 10124100060
+      },
+      {
+        "ticker": "WES",
+        "value": 10111334610
+      },
+      {
+        "ticker": "ABBV",
+        "value": 10044725187
+      },
+      {
+        "ticker": "BND",
+        "value": 10042297313
       }
     ],
     "0001214717": [
       {
         "ticker": "NVDA",
-        "value": 120957505504
+        "value": 139797352249
       },
       {
         "ticker": "AAPL",
-        "value": 107174641700
+        "value": 124655205189
       },
       {
         "ticker": "MSFT",
-        "value": 70566596581
+        "value": 98484744463
       },
       {
         "ticker": "AMZN",
-        "value": 55402982683
+        "value": 58656332223
       },
       {
         "ticker": "GOOGL",
-        "value": 53474675238
+        "value": 52098746537
       },
       {
         "ticker": "AVGO",
-        "value": 43862120689
+        "value": 41327755830
       },
       {
         "ticker": "GOOG",
-        "value": 40378891105
-      },
-      {
-        "ticker": "MU",
-        "value": 31876615547
+        "value": 39565527037
       },
       {
         "ticker": "META",
-        "value": 30842564301
+        "value": 38973102031
+      },
+      {
+        "ticker": "MU",
+        "value": 30008493419
       },
       {
         "ticker": "TSLA",
-        "value": 28864073379
-      },
-      {
-        "ticker": "LLY",
-        "value": 24275623749
+        "value": 24696848820
       },
       {
         "ticker": "AMD",
-        "value": 22927942443
+        "value": 24656194628
+      },
+      {
+        "ticker": "LLY",
+        "value": 23722722425
       },
       {
         "ticker": "BRK-B",
-        "value": 20742623735
+        "value": 21199946939
       },
       {
         "ticker": "JPM",
-        "value": 20134976592
-      },
-      {
-        "ticker": "V",
-        "value": 15534763915
-      },
-      {
-        "ticker": "INTC",
-        "value": 15358479991
+        "value": 20472066273
       },
       {
         "ticker": "JNJ",
-        "value": 14969800484
+        "value": 17301766484
       },
       {
-        "ticker": "LRCX",
-        "value": 14923007951
+        "ticker": "V",
+        "value": 16760690947
       },
       {
-        "ticker": "WMT",
-        "value": 12003630209
+        "ticker": "XOM",
+        "value": 16258065082
       },
       {
-        "ticker": "CAT",
-        "value": 11916757022
-      },
-      {
-        "ticker": "CSCO",
-        "value": 11843547854
+        "ticker": "INTC",
+        "value": 14273093007
       },
       {
         "ticker": "ABBV",
-        "value": 11805227357
+        "value": 12404019552
       },
       {
         "ticker": "MA",
-        "value": 11037579331
+        "value": 11894108638
       },
       {
-        "ticker": "KLAC",
-        "value": 10989856859
+        "ticker": "LRCX",
+        "value": 11810818137
       },
       {
-        "ticker": "COST",
-        "value": 9897547914
+        "ticker": "AMAT",
+        "value": 11514892833
+      },
+      {
+        "ticker": "WMT",
+        "value": 11284688035
+      },
+      {
+        "ticker": "CSCO",
+        "value": 10972735755
+      },
+      {
+        "ticker": "PLTR",
+        "value": 10467531889
       }
     ],
     "0000019617": [
       {
         "ticker": "NVDA",
-        "value": 87620410963
-      },
-      {
-        "ticker": "AAPL",
-        "value": 64451408654
+        "value": 105008191161
       },
       {
         "ticker": "MSFT",
-        "value": 49820903974
+        "value": 80402431158
+      },
+      {
+        "ticker": "AAPL",
+        "value": 74016494144
       },
       {
         "ticker": "GOOG",
-        "value": 48418066184
+        "value": 46574541215
       },
       {
         "ticker": "AMZN",
-        "value": 40338513277
-      },
-      {
-        "ticker": "AVGO",
-        "value": 35388764805
+        "value": 44258134195
       },
       {
         "ticker": "SPY",
-        "value": 35308820984
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 32507323431
-      },
-      {
-        "ticker": "MU",
-        "value": 29589469394
+        "value": 37327500863
       },
       {
         "ticker": "META",
-        "value": 25848313583
+        "value": 36647866926
+      },
+      {
+        "ticker": "AVGO",
+        "value": 33769523105
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 32086777588
+      },
+      {
+        "ticker": "MU",
+        "value": 23893156143
       },
       {
         "ticker": "AMD",
-        "value": 21746429376
-      },
-      {
-        "ticker": "LRCX",
-        "value": 18621406094
-      },
-      {
-        "ticker": "TSLA",
-        "value": 17285867586
-      },
-      {
-        "ticker": "VOO",
-        "value": 16335984127
-      },
-      {
-        "ticker": "LLY",
-        "value": 15495304587
-      },
-      {
-        "ticker": "IVV",
-        "value": 15282569730
-      },
-      {
-        "ticker": "JNJ",
-        "value": 15071549423
+        "value": 23108054955
       },
       {
         "ticker": "MA",
-        "value": 14386132206
+        "value": 16583066016
+      },
+      {
+        "ticker": "JNJ",
+        "value": 16523170777
+      },
+      {
+        "ticker": "LLY",
+        "value": 16331259062
+      },
+      {
+        "ticker": "BNDX",
+        "value": 14993525053
+      },
+      {
+        "ticker": "LRCX",
+        "value": 14878553812
       },
       {
         "ticker": "ABBV",
-        "value": 12171988269
+        "value": 11935841059
       },
       {
-        "ticker": "WDC",
-        "value": 11087038554
+        "ticker": "TSLA",
+        "value": 11683088785
       },
       {
-        "ticker": "WMT",
-        "value": 11037117262
+        "ticker": "BND",
+        "value": 11171871714
       },
       {
-        "ticker": "TSM",
-        "value": 10844709209
+        "ticker": "BBJP",
+        "value": 11022188617
       },
       {
-        "ticker": "NEE",
-        "value": 10288884279
+        "ticker": "VOO",
+        "value": 10867813203
       },
       {
-        "ticker": "MS",
-        "value": 9392635737
+        "ticker": "PM",
+        "value": 10856772728
       },
       {
-        "ticker": "GLW",
-        "value": 9209032080
+        "ticker": "CRWD",
+        "value": 9893508584
+      },
+      {
+        "ticker": "PANW",
+        "value": 9877092970
+      },
+      {
+        "ticker": "XOM",
+        "value": 9775582901
       }
     ],
     "0000070858": [
       {
         "ticker": "NVDA",
-        "value": 39090955802
+        "value": 45577671973
       },
       {
         "ticker": "AAPL",
-        "value": 36986090310
+        "value": 40788389360
       },
       {
         "ticker": "MSFT",
-        "value": 27338369560
+        "value": 39371961431
       },
       {
-        "ticker": "GOOGL",
-        "value": 25881507390
+        "ticker": "VUG",
+        "value": 30647832419
       },
       {
-        "ticker": "AVGO",
-        "value": 23202543061
-      },
-      {
-        "ticker": "SPY",
-        "value": 22983487901
-      },
-      {
-        "ticker": "JPM",
-        "value": 22804018083
+        "ticker": "VTV",
+        "value": 28547093927
       },
       {
         "ticker": "AMZN",
-        "value": 22218774583
+        "value": 25280831360
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 25084738440
+      },
+      {
+        "ticker": "SPY",
+        "value": 22914873033
+      },
+      {
+        "ticker": "AVGO",
+        "value": 20758012260
       },
       {
         "ticker": "IEFA",
-        "value": 19777993149
+        "value": 20328553568
       },
       {
         "ticker": "VOO",
-        "value": 19127640922
+        "value": 19936736481
       },
       {
         "ticker": "IEMG",
-        "value": 18402747495
+        "value": 18589074528
       },
       {
         "ticker": "IVV",
-        "value": 16591577910
+        "value": 17718409715
       },
       {
-        "ticker": "LLY",
-        "value": 13522666239
-      },
-      {
-        "ticker": "IWF",
-        "value": 13456877268
-      },
-      {
-        "ticker": "QQQ",
-        "value": 12472184585
+        "ticker": "JPM",
+        "value": 16244219461
       },
       {
         "ticker": "META",
-        "value": 12443082880
+        "value": 15959315952
       },
       {
-        "ticker": "MU",
-        "value": 11744620745
+        "ticker": "VEA",
+        "value": 14246930288
       },
       {
-        "ticker": "GOOG",
-        "value": 11512436759
+        "ticker": "IWF",
+        "value": 14013714520
+      },
+      {
+        "ticker": "VGT",
+        "value": 12791522529
+      },
+      {
+        "ticker": "LLY",
+        "value": 12762043790
+      },
+      {
+        "ticker": "QQQ",
+        "value": 12366289020
       },
       {
         "ticker": "GOVT",
-        "value": 11130203118
+        "value": 11325209292
+      },
+      {
+        "ticker": "GOOG",
+        "value": 11178603662
+      },
+      {
+        "ticker": "MU",
+        "value": 11087712988
       },
       {
         "ticker": "IWD",
-        "value": 10839511083
+        "value": 10760543424
       },
       {
         "ticker": "IWM",
-        "value": 10690149456
-      },
-      {
-        "ticker": "IUSG",
-        "value": 10065936509
-      },
-      {
-        "ticker": "IUSV",
-        "value": 9598746905
-      },
-      {
-        "ticker": "V",
-        "value": 7950114798
-      },
-      {
-        "ticker": "PANW",
-        "value": 7734973398
+        "value": 10746751466
       }
     ],
     "0000914208": [
       {
         "ticker": "NVDA",
-        "value": 65948361031
+        "value": 73245801657
       },
       {
         "ticker": "AAPL",
-        "value": 54389705423
-      },
-      {
-        "ticker": "MU",
-        "value": 41918317985
+        "value": 63921362384
       },
       {
         "ticker": "MSFT",
-        "value": 37394468009
+        "value": 52749884259
+      },
+      {
+        "ticker": "MU",
+        "value": 38760318315
       },
       {
         "ticker": "AMZN",
-        "value": 34277660305
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 32619896433
+        "value": 36092696765
       },
       {
         "ticker": "AMD",
-        "value": 30887683362
+        "value": 33042235827
       },
       {
-        "ticker": "AVGO",
-        "value": 26134380446
-      },
-      {
-        "ticker": "GOOG",
-        "value": 23351686193
-      },
-      {
-        "ticker": "TSLA",
-        "value": 23328344382
-      },
-      {
-        "ticker": "LRCX",
-        "value": 22671814148
-      },
-      {
-        "ticker": "INTC",
-        "value": 22047980480
+        "ticker": "GOOGL",
+        "value": 31444757173
       },
       {
         "ticker": "META",
-        "value": 21613714476
+        "value": 28092798609
+      },
+      {
+        "ticker": "GOOG",
+        "value": 22749563355
+      },
+      {
+        "ticker": "AVGO",
+        "value": 22390885390
+      },
+      {
+        "ticker": "TSLA",
+        "value": 20593891127
+      },
+      {
+        "ticker": "INTC",
+        "value": 20417661105
+      },
+      {
+        "ticker": "SPCX",
+        "value": 17633876350
+      },
+      {
+        "ticker": "LRCX",
+        "value": 16627943520
       },
       {
         "ticker": "WMT",
-        "value": 16814504040
+        "value": 15480891385
       },
       {
         "ticker": "CSCO",
-        "value": 16231453319
+        "value": 15019836407
       },
       {
-        "ticker": "KLAC",
-        "value": 13531347194
-      },
-      {
-        "ticker": "COST",
-        "value": 13086417802
-      },
-      {
-        "ticker": "SNDK",
-        "value": 12756411989
-      },
-      {
-        "ticker": "NFLX",
-        "value": 9668928498
-      },
-      {
-        "ticker": "WDC",
-        "value": 9220396498
-      },
-      {
-        "ticker": "MRVL",
-        "value": 9021793168
-      },
-      {
-        "ticker": "PANW",
-        "value": 8746462633
+        "ticker": "AMAT",
+        "value": 13941914183
       },
       {
         "ticker": "PLTR",
-        "value": 8218061784
+        "value": 13126102638
       },
       {
-        "ticker": "LIN",
-        "value": 7950856662
+        "ticker": "COST",
+        "value": 12824732441
       },
       {
-        "ticker": "ADI",
-        "value": 6757687313
+        "ticker": "PANW",
+        "value": 10834198682
+      },
+      {
+        "ticker": "TXN",
+        "value": 10216715755
+      },
+      {
+        "ticker": "SNDK",
+        "value": 10160604925
+      },
+      {
+        "ticker": "NFLX",
+        "value": 9328414187
+      },
+      {
+        "ticker": "CRWD",
+        "value": 8991964257
+      },
+      {
+        "ticker": "MRVL",
+        "value": 8897859225
       }
     ],
     "0000886982": [
       {
         "ticker": "NVDA",
-        "value": 38446626224
+        "value": 50266168974
       },
       {
         "ticker": "AAPL",
-        "value": 32334274116
+        "value": 34914232321
       },
       {
         "ticker": "MSFT",
-        "value": 23848318733
+        "value": 32256526565
       },
       {
         "ticker": "SPY",
-        "value": 23535132629
+        "value": 23893007131
       },
       {
         "ticker": "GOOGL",
-        "value": 20936514597
-      },
-      {
-        "ticker": "MU",
-        "value": 20879496990
+        "value": 21654401936
       },
       {
         "ticker": "AMZN",
-        "value": 16245631603
+        "value": 17021891072
       },
       {
-        "ticker": "AVGO",
-        "value": 14800276824
-      },
-      {
-        "ticker": "TSLA",
-        "value": 13064117894
+        "ticker": "MU",
+        "value": 16336595576
       },
       {
         "ticker": "META",
-        "value": 11795096180
+        "value": 15717694488
+      },
+      {
+        "ticker": "AVGO",
+        "value": 14952759840
       },
       {
         "ticker": "GOOG",
-        "value": 11784580252
+        "value": 11840741303
       },
       {
         "ticker": "VOO",
-        "value": 10617220352
+        "value": 11317193475
       },
       {
-        "ticker": "LLY",
-        "value": 9179190285
+        "ticker": "TSLA",
+        "value": 9729350346
       },
       {
         "ticker": "IVV",
-        "value": 8837557413
-      },
-      {
-        "ticker": "AMD",
-        "value": 8571718424
+        "value": 9603326977
       },
       {
         "ticker": "JPM",
-        "value": 8281728759
+        "value": 8271599207
       },
       {
-        "ticker": "TSM",
-        "value": 7700975273
+        "ticker": "LLY",
+        "value": 7936545915
       },
       {
-        "ticker": "KLAC",
-        "value": 6053974572
+        "ticker": "AMD",
+        "value": 7710002818
       },
       {
-        "ticker": "LRCX",
-        "value": 5513858421
+        "ticker": "QQQ",
+        "value": 7177427019
       },
       {
         "ticker": "V",
-        "value": 5433715219
+        "value": 5566911475
+      },
+      {
+        "ticker": "SPCX",
+        "value": 5474867855
+      },
+      {
+        "ticker": "TSM",
+        "value": 5355606301
+      },
+      {
+        "ticker": "CSCO",
+        "value": 5177180702
+      },
+      {
+        "ticker": "LRCX",
+        "value": 5124144526
+      },
+      {
+        "ticker": "XOM",
+        "value": 4934030546
       },
       {
         "ticker": "IWM",
-        "value": 5378596451
+        "value": 4764594226
       },
       {
         "ticker": "BRK-B",
-        "value": 5125331424
-      },
-      {
-        "ticker": "JNJ",
-        "value": 5008934490
-      },
-      {
-        "ticker": "CSCO",
-        "value": 4900274689
-      },
-      {
-        "ticker": "WMT",
-        "value": 4785801976
+        "value": 4504448334
       }
     ],
-    "0001374170": [
-      {
-        "ticker": "NVDA",
-        "value": 65219682456
-      },
-      {
-        "ticker": "AAPL",
-        "value": 55188725946
-      },
-      {
-        "ticker": "MSFT",
-        "value": 38321447247
-      },
-      {
-        "ticker": "AMZN",
-        "value": 33502405342
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 28922460851
-      },
-      {
-        "ticker": "GOOG",
-        "value": 26425115397
-      },
-      {
-        "ticker": "AVGO",
-        "value": 24920540717
-      },
-      {
-        "ticker": "META",
-        "value": 18434737191
-      },
-      {
-        "ticker": "MU",
-        "value": 17523095266
-      },
-      {
-        "ticker": "TSLA",
-        "value": 16324504693
-      },
-      {
-        "ticker": "LLY",
-        "value": 13759156895
-      },
-      {
-        "ticker": "AMD",
-        "value": 13570737265
-      },
-      {
-        "ticker": "JPM",
-        "value": 11823921297
-      },
-      {
-        "ticker": "INTC",
-        "value": 8617219651
-      },
-      {
-        "ticker": "JNJ",
-        "value": 8082616583
-      },
-      {
-        "ticker": "LRCX",
-        "value": 7853412489
-      },
-      {
-        "ticker": "BRK-A",
-        "value": 7766323350
-      },
-      {
-        "ticker": "WMT",
-        "value": 6503834199
-      },
-      {
-        "ticker": "CSCO",
-        "value": 6441000617
-      },
-      {
-        "ticker": "ABBV",
-        "value": 6430543942
-      },
-      {
-        "ticker": "AZN",
-        "value": 6334634620
-      },
-      {
-        "ticker": "COST",
-        "value": 6056950285
-      },
-      {
-        "ticker": "MA",
-        "value": 6036736272
-      },
-      {
-        "ticker": "KLAC",
-        "value": 5903063257
-      },
-      {
-        "ticker": "V",
-        "value": 5563259587
-      }
-    ],
+    "0001374170": [],
     "0000080255": [
       {
         "ticker": "NVDA",
-        "value": 73999242
+        "value": 84370776000
       },
       {
         "ticker": "AAPL",
-        "value": 46243017
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 36207335
+        "value": 52042596000
       },
       {
         "ticker": "MSFT",
-        "value": 32559858
+        "value": 46569952000
       },
       {
-        "ticker": "AVGO",
-        "value": 31297332
+        "ticker": "GOOGL",
+        "value": 34143084000
       },
       {
         "ticker": "AMZN",
-        "value": 25957006
+        "value": 28166455000
       },
       {
-        "ticker": "GOOG",
-        "value": 20937746
+        "ticker": "AVGO",
+        "value": 27258824000
       },
       {
         "ticker": "AMD",
-        "value": 20876894
+        "value": 22426785000
       },
       {
         "ticker": "META",
-        "value": 17345589
+        "value": 22084312000
+      },
+      {
+        "ticker": "GOOG",
+        "value": 19766267000
       },
       {
         "ticker": "LLY",
-        "value": 16686278
+        "value": 15485631000
       },
       {
         "ticker": "MU",
-        "value": 16351494
+        "value": 12459161000
       },
       {
         "ticker": "V",
-        "value": 12170104
-      },
-      {
-        "ticker": "LRCX",
-        "value": 10658313
-      },
-      {
-        "ticker": "TSLA",
-        "value": 10574406
-      },
-      {
-        "ticker": "UNH",
-        "value": 9623420
+        "value": 11792618000
       },
       {
         "ticker": "MA",
-        "value": 9515482
+        "value": 9667866000
       },
       {
         "ticker": "JPM",
-        "value": 9062486
+        "value": 9172397000
+      },
+      {
+        "ticker": "TSLA",
+        "value": 8641168000
+      },
+      {
+        "ticker": "UNH",
+        "value": 8139620000
       },
       {
         "ticker": "INTC",
-        "value": 7476876
+        "value": 7331070000
+      },
+      {
+        "ticker": "LRCX",
+        "value": 6683063000
       },
       {
         "ticker": "NFLX",
-        "value": 6681528
+        "value": 6324881000
       },
       {
-        "ticker": "CAT",
-        "value": 6572168
+        "ticker": "APH",
+        "value": 6076463000
       },
       {
-        "ticker": "LIN",
-        "value": 6140224
+        "ticker": "AMAT",
+        "value": 5873671000
+      },
+      {
+        "ticker": "XOM",
+        "value": 5835443000
+      },
+      {
+        "ticker": "GE",
+        "value": 5834643000
       },
       {
         "ticker": "JNJ",
-        "value": 5840518
-      },
-      {
-        "ticker": "CVNA",
-        "value": 5574661
+        "value": 5811435000
       },
       {
         "ticker": "TSM",
-        "value": 5406497
-      },
-      {
-        "ticker": "KLAC",
-        "value": 5303215
+        "value": 5643243000
       }
     ],
     "0000073124": [
       {
         "ticker": "NVDA",
-        "value": 50231151651
+        "value": 57017640159
       },
       {
         "ticker": "AAPL",
-        "value": 45656777846
+        "value": 52018491612
       },
       {
         "ticker": "MSFT",
-        "value": 29343038628
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 23416577406
+        "value": 40346830740
       },
       {
         "ticker": "AMZN",
-        "value": 22542592606
+        "value": 23439734016
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 22273034731
       },
       {
         "ticker": "GOOG",
-        "value": 18479595361
+        "value": 17678622279
       },
       {
         "ticker": "AVGO",
-        "value": 18204671167
-      },
-      {
-        "ticker": "MU",
-        "value": 12475980711
+        "value": 16768390791
       },
       {
         "ticker": "META",
-        "value": 12336962404
+        "value": 15957126134
       },
       {
-        "ticker": "TSLA",
-        "value": 10858119171
-      },
-      {
-        "ticker": "LLY",
-        "value": 10551224985
-      },
-      {
-        "ticker": "SPY",
-        "value": 10256600684
-      },
-      {
-        "ticker": "JPM",
-        "value": 10041579987
+        "ticker": "MU",
+        "value": 11941383839
       },
       {
         "ticker": "AMD",
-        "value": 9695151467
+        "value": 10289384757
+      },
+      {
+        "ticker": "SPY",
+        "value": 10216721508
+      },
+      {
+        "ticker": "LLY",
+        "value": 10169204697
+      },
+      {
+        "ticker": "JPM",
+        "value": 10049481645
+      },
+      {
+        "ticker": "TSLA",
+        "value": 9122494719
       },
       {
         "ticker": "BRK-B",
-        "value": 7724926746
+        "value": 7757380799
       },
       {
         "ticker": "JNJ",
-        "value": 7312320494
+        "value": 7464961936
       },
       {
         "ticker": "IVV",
-        "value": 6949305284
-      },
-      {
-        "ticker": "LRCX",
-        "value": 6072899385
-      },
-      {
-        "ticker": "CAT",
-        "value": 6031758660
+        "value": 7107252657
       },
       {
         "ticker": "V",
-        "value": 5991321315
+        "value": 6405475510
+      },
+      {
+        "ticker": "XOM",
+        "value": 5956039526
       },
       {
         "ticker": "INTC",
-        "value": 5978912336
-      },
-      {
-        "ticker": "CSCO",
-        "value": 5403970004
+        "value": 5304534014
       },
       {
         "ticker": "ABBV",
-        "value": 5173327604
+        "value": 5169652756
       },
       {
-        "ticker": "WMT",
-        "value": 4642552430
+        "ticker": "CSCO",
+        "value": 4713805239
       },
       {
-        "ticker": "KLAC",
-        "value": 4629866367
+        "ticker": "MA",
+        "value": 4686663934
+      },
+      {
+        "ticker": "LRCX",
+        "value": 4677117106
+      },
+      {
+        "ticker": "AMAT",
+        "value": 4450618891
       }
     ],
     "0001422849": [
       {
         "ticker": "AVGO",
-        "value": 46043125039
-      },
-      {
-        "ticker": "MU",
-        "value": 34016371133
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 26212379779
-      },
-      {
-        "ticker": "PM",
-        "value": 24089493986
-      },
-      {
-        "ticker": "META",
-        "value": 23025477388
-      },
-      {
-        "ticker": "NVDA",
-        "value": 21834390351
+        "value": 43355914357
       },
       {
         "ticker": "MSFT",
-        "value": 20566784158
+        "value": 28301273997
       },
       {
-        "ticker": "TSLA",
-        "value": 19235629659
+        "ticker": "GOOGL",
+        "value": 26544209573
+      },
+      {
+        "ticker": "META",
+        "value": 26333297405
+      },
+      {
+        "ticker": "PM",
+        "value": 24889063296
+      },
+      {
+        "ticker": "NVDA",
+        "value": 20285113737
+      },
+      {
+        "ticker": "MU",
+        "value": 19454576512
       },
       {
         "ticker": "LLY",
-        "value": 19076022904
-      },
-      {
-        "ticker": "TSM",
-        "value": 16410842195
-      },
-      {
-        "ticker": "GOOG",
-        "value": 14999280572
+        "value": 18291047426
       },
       {
         "ticker": "AMZN",
-        "value": 14588596371
+        "value": 16946550943
       },
       {
-        "ticker": "KLAC",
-        "value": 13667515542
+        "ticker": "TSLA",
+        "value": 15517133009
       },
       {
-        "ticker": "VRTX",
-        "value": 12972221775
+        "ticker": "TSM",
+        "value": 15417541178
       },
       {
-        "ticker": "UNH",
-        "value": 12422776956
+        "ticker": "GOOG",
+        "value": 15292280117
       },
       {
         "ticker": "AAPL",
-        "value": 11383175974
+        "value": 15018330440
       },
       {
-        "ticker": "WDC",
-        "value": 10601693655
+        "ticker": "VRTX",
+        "value": 13575850288
+      },
+      {
+        "ticker": "CNQ",
+        "value": 11768762659
       },
       {
         "ticker": "AMGN",
-        "value": 10528543565
+        "value": 11431723898
+      },
+      {
+        "ticker": "UNH",
+        "value": 10455486517
       },
       {
         "ticker": "V",
-        "value": 9698789013
+        "value": 10129881320
+      },
+      {
+        "ticker": "WDC",
+        "value": 9780406363
+      },
+      {
+        "ticker": "NET",
+        "value": 9205014064
       },
       {
         "ticker": "SBUX",
-        "value": 9348560838
+        "value": 8656136147
       },
       {
-        "ticker": "CVS",
-        "value": 7753834783
-      },
-      {
-        "ticker": "INTC",
-        "value": 7708263178
-      },
-      {
-        "ticker": "ASML",
-        "value": 7408061436
-      },
-      {
-        "ticker": "DE",
-        "value": 7295498317
+        "ticker": "KLAC",
+        "value": 8383363717
       },
       {
         "ticker": "EOG",
-        "value": 7194358794
+        "value": 8045537882
+      },
+      {
+        "ticker": "DE",
+        "value": 7704058531
+      },
+      {
+        "ticker": "INTC",
+        "value": 7494141206
       }
     ],
     "0001610520": [
       {
         "ticker": "NVDA",
-        "value": 16621590894
+        "value": 18525958590
       },
       {
         "ticker": "AAPL",
-        "value": 14989448711
+        "value": 15617532373
       },
       {
         "ticker": "MSFT",
-        "value": 13385391600
+        "value": 15557437184
       },
       {
         "ticker": "AVGO",
-        "value": 9496622535
-      },
-      {
-        "ticker": "SPY",
-        "value": 9161490108
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 9049872418
+        "value": 8807083118
       },
       {
         "ticker": "AMZN",
-        "value": 8158997645
+        "value": 8552305459
       },
       {
-        "ticker": "MU",
-        "value": 7031822714
+        "ticker": "GOOGL",
+        "value": 8225712391
       },
       {
-        "ticker": "GOOG",
-        "value": 6791990865
+        "ticker": "SPY",
+        "value": 7943878962
       },
       {
         "ticker": "IEFA",
-        "value": 6723205481
+        "value": 6947654548
       },
       {
-        "ticker": "JPM",
-        "value": 6156346372
+        "ticker": "MU",
+        "value": 6481929275
       },
       {
-        "ticker": "UBS",
-        "value": 5309722853
+        "ticker": "GOOG",
+        "value": 6058802549
       },
       {
         "ticker": "META",
-        "value": 4812238856
+        "value": 5929317517
       },
       {
-        "ticker": "LLY",
-        "value": 4636913621
+        "ticker": "JPM",
+        "value": 5641104406
       },
       {
-        "ticker": "TSM",
-        "value": 4569372568
-      },
-      {
-        "ticker": "V",
-        "value": 4356096737
+        "ticker": "UBS",
+        "value": 5020844448
       },
       {
         "ticker": "QQQ",
-        "value": 4189167516
+        "value": 4572074508
+      },
+      {
+        "ticker": "VONG",
+        "value": 4440385687
+      },
+      {
+        "ticker": "LLY",
+        "value": 4302297669
+      },
+      {
+        "ticker": "V",
+        "value": 4100005966
       },
       {
         "ticker": "AMD",
-        "value": 3575496983
+        "value": 4029536485
       },
       {
-        "ticker": "LRCX",
-        "value": 3331562806
+        "ticker": "VO",
+        "value": 4012361732
+      },
+      {
+        "ticker": "VONV",
+        "value": 3964995659
       },
       {
         "ticker": "VOO",
-        "value": 3278625583
+        "value": 3439867136
       },
       {
-        "ticker": "CSCO",
-        "value": 3264606421
+        "ticker": "TSM",
+        "value": 3278620651
       },
       {
-        "ticker": "ABBV",
-        "value": 3232345996
+        "ticker": "IVV",
+        "value": 3244638403
+      },
+      {
+        "ticker": "VUG",
+        "value": 3240056434
       },
       {
         "ticker": "IEMG",
-        "value": 3088527862
-      },
-      {
-        "ticker": "USIG",
-        "value": 3012990685
-      },
-      {
-        "ticker": "JNJ",
-        "value": 2803039208
+        "value": 3122973900
       }
     ],
     "0000884546": [
       {
         "ticker": "NVDA",
-        "value": 32057365841
+        "value": 38186226052
       },
       {
         "ticker": "AAPL",
-        "value": 29333615775
+        "value": 34892765543
       },
       {
         "ticker": "MSFT",
-        "value": 19507961097
+        "value": 28052257668
       },
       {
         "ticker": "AMZN",
-        "value": 15737427653
+        "value": 17215162674
       },
       {
         "ticker": "GOOGL",
-        "value": 14645221919
+        "value": 14621328785
       },
       {
         "ticker": "AVGO",
-        "value": 12617606280
-      },
-      {
-        "ticker": "GOOG",
-        "value": 11525246598
+        "value": 12446666659
       },
       {
         "ticker": "META",
-        "value": 8696222721
+        "value": 12205348833
       },
       {
-        "ticker": "UNH",
-        "value": 8242777944
+        "ticker": "FNDX",
+        "value": 11820530757
       },
       {
-        "ticker": "TSLA",
-        "value": 8109983684
+        "ticker": "GOOG",
+        "value": 11601639209
       },
       {
         "ticker": "MU",
-        "value": 8041236622
-      },
-      {
-        "ticker": "LLY",
-        "value": 7198924886
-      },
-      {
-        "ticker": "HD",
-        "value": 7145672690
-      },
-      {
-        "ticker": "MRK",
-        "value": 6985940692
-      },
-      {
-        "ticker": "AMD",
-        "value": 6980739121
-      },
-      {
-        "ticker": "PG",
-        "value": 6928782914
-      },
-      {
-        "ticker": "KO",
-        "value": 6569474322
-      },
-      {
-        "ticker": "JPM",
-        "value": 6281082303
+        "value": 8770198819
       },
       {
         "ticker": "CVX",
-        "value": 6252378387
+        "value": 8091745265
       },
       {
-        "ticker": "BRK-B",
-        "value": 5789809060
+        "ticker": "FNDF",
+        "value": 7562084884
       },
       {
-        "ticker": "AMGN",
-        "value": 5444125841
+        "ticker": "UNH",
+        "value": 7471288717
       },
       {
-        "ticker": "ABT",
-        "value": 5414865564
+        "ticker": "TXN",
+        "value": 7445877809
+      },
+      {
+        "ticker": "PG",
+        "value": 7437706427
+      },
+      {
+        "ticker": "MRK",
+        "value": 7385604823
+      },
+      {
+        "ticker": "KO",
+        "value": 7226374372
+      },
+      {
+        "ticker": "TSLA",
+        "value": 7184090340
+      },
+      {
+        "ticker": "AMD",
+        "value": 7164573406
+      },
+      {
+        "ticker": "LLY",
+        "value": 6762957992
+      },
+      {
+        "ticker": "HD",
+        "value": 6379601740
+      },
+      {
+        "ticker": "QCOM",
+        "value": 6276202936
       },
       {
         "ticker": "VZ",
-        "value": 5412196461
+        "value": 6240474137
       },
       {
-        "ticker": "V",
-        "value": 4976115295
+        "ticker": "JPM",
+        "value": 6239101278
       },
       {
-        "ticker": "PEP",
-        "value": 4887508616
+        "ticker": "SCHR",
+        "value": 6190155292
       }
     ],
     "0001793755": [
       {
-        "ticker": "ALC",
-        "value": 78402000
+        "ticker": "MSFT",
+        "value": 135345000
+      },
+      {
+        "ticker": "NVDA",
+        "value": 124498000
+      },
+      {
+        "ticker": "AAPL",
+        "value": 99702000
       },
       {
         "ticker": "GOOGL",
-        "value": 77166000
+        "value": 75391000
+      },
+      {
+        "ticker": "AMZN",
+        "value": 67040000
       },
       {
         "ticker": "AVGO",
-        "value": 74018000
+        "value": 66960000
+      },
+      {
+        "ticker": "V",
+        "value": 42630000
       },
       {
         "ticker": "AMRZ",
-        "value": 60256000
+        "value": 36988000
       },
       {
-        "ticker": "CAT",
-        "value": 28552000
+        "ticker": "AMD",
+        "value": 35663000
       },
       {
-        "ticker": "CSCO",
-        "value": 24611000
+        "ticker": "MU",
+        "value": 32165000
       },
       {
-        "ticker": "GOOG",
-        "value": 23965000
+        "ticker": "QQQ",
+        "value": 31102000
+      },
+      {
+        "ticker": "META",
+        "value": 28083000
+      },
+      {
+        "ticker": "LLY",
+        "value": 26192000
       },
       {
         "ticker": "ABBV",
-        "value": 22474000
+        "value": 25027000
+      },
+      {
+        "ticker": "GOOG",
+        "value": 24913000
+      },
+      {
+        "ticker": "INTC",
+        "value": 24878000
+      },
+      {
+        "ticker": "CSCO",
+        "value": 24099000
+      },
+      {
+        "ticker": "PANW",
+        "value": 22415000
+      },
+      {
+        "ticker": "JPM",
+        "value": 21805000
+      },
+      {
+        "ticker": "JNJ",
+        "value": 21687000
+      },
+      {
+        "ticker": "CAT",
+        "value": 20062000
       },
       {
         "ticker": "KO",
-        "value": 19409000
+        "value": 19705000
       },
       {
-        "ticker": "AZN",
-        "value": 11315000
+        "ticker": "MBB",
+        "value": 19358000
       },
       {
-        "ticker": "ETN",
-        "value": 9533000
+        "ticker": "SPY",
+        "value": 19059000
       },
       {
-        "ticker": "BMY",
-        "value": 7853000
-      },
-      {
-        "ticker": "GLW",
-        "value": 7445000
-      },
-      {
-        "ticker": "CB",
-        "value": 7259000
-      },
-      {
-        "ticker": "CCJ",
-        "value": 7180000
-      },
-      {
-        "ticker": "C",
-        "value": 7174000
-      },
-      {
-        "ticker": "COST",
-        "value": 7048000
-      },
-      {
-        "ticker": "DELL",
-        "value": 6994000
-      },
-      {
-        "ticker": "CRWD",
-        "value": 6976000
-      },
-      {
-        "ticker": "MMM",
-        "value": 6264000
-      },
-      {
-        "ticker": "CMI",
-        "value": 6217000
-      },
-      {
-        "ticker": "DE",
-        "value": 6127000
-      },
-      {
-        "ticker": "T",
-        "value": 5944000
-      },
-      {
-        "ticker": "CIEN",
-        "value": 5675000
-      },
-      {
-        "ticker": "CL",
-        "value": 5350000
+        "ticker": "PG",
+        "value": 19022000
       }
     ],
     "0001422848": [
       {
-        "ticker": "AVGO",
-        "value": 42731528140
+        "ticker": "MSFT",
+        "value": 48557712717
       },
       {
         "ticker": "NVDA",
-        "value": 40564718793
+        "value": 48481292753
       },
       {
-        "ticker": "MSFT",
-        "value": 35342477923
-      },
-      {
-        "ticker": "AMZN",
-        "value": 28745397548
-      },
-      {
-        "ticker": "LLY",
-        "value": 25037481632
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 22345263432
+        "ticker": "AVGO",
+        "value": 38178013652
       },
       {
         "ticker": "META",
-        "value": 22317365701
+        "value": 31189532596
+      },
+      {
+        "ticker": "AMZN",
+        "value": 29405254624
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 20956068621
+      },
+      {
+        "ticker": "LLY",
+        "value": 19670092948
       },
       {
         "ticker": "AAPL",
-        "value": 17184944157
+        "value": 16513760871
       },
       {
         "ticker": "PM",
-        "value": 15242589518
+        "value": 16335374450
       },
       {
         "ticker": "GOOG",
-        "value": 15154256971
-      },
-      {
-        "ticker": "SBUX",
-        "value": 11205315257
-      },
-      {
-        "ticker": "RCL",
-        "value": 10877491447
+        "value": 13279551083
       },
       {
         "ticker": "INTC",
-        "value": 10297284321
+        "value": 12730480470
       },
       {
         "ticker": "RTX",
-        "value": 9931589851
+        "value": 9516218070
+      },
+      {
+        "ticker": "SBUX",
+        "value": 9370288618
       },
       {
         "ticker": "VRTX",
-        "value": 9681703171
-      },
-      {
-        "ticker": "UBER",
-        "value": 9429141346
-      },
-      {
-        "ticker": "JPM",
-        "value": 9082316516
-      },
-      {
-        "ticker": "LIN",
-        "value": 9045038560
-      },
-      {
-        "ticker": "CSCO",
-        "value": 7890299515
-      },
-      {
-        "ticker": "CARR",
-        "value": 7779908643
-      },
-      {
-        "ticker": "ABBV",
-        "value": 7574798407
-      },
-      {
-        "ticker": "GLW",
-        "value": 6308791146
-      },
-      {
-        "ticker": "MA",
-        "value": 5971175786
-      },
-      {
-        "ticker": "HD",
-        "value": 5925852861
+        "value": 9313657644
       },
       {
         "ticker": "ORCL",
-        "value": 5824847174
+        "value": 9276651508
+      },
+      {
+        "ticker": "GE",
+        "value": 9131162262
+      },
+      {
+        "ticker": "UBER",
+        "value": 9126127428
+      },
+      {
+        "ticker": "JPM",
+        "value": 9045237845
+      },
+      {
+        "ticker": "LIN",
+        "value": 8407157138
+      },
+      {
+        "ticker": "CSCO",
+        "value": 8256574579
+      },
+      {
+        "ticker": "ABBV",
+        "value": 8139628876
+      },
+      {
+        "ticker": "AMAT",
+        "value": 8076811504
+      },
+      {
+        "ticker": "MA",
+        "value": 5863621579
+      },
+      {
+        "ticker": "PGR",
+        "value": 5757964559
+      },
+      {
+        "ticker": "CARR",
+        "value": 5744312845
       }
     ],
     "0001000275": [
       {
         "ticker": "AAPL",
-        "value": 18924916000
+        "value": 20256721000
       },
       {
         "ticker": "NVDA",
-        "value": 17430142000
+        "value": 19590535000
       },
       {
         "ticker": "MSFT",
-        "value": 13195766000
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 13085251000
-      },
-      {
-        "ticker": "AMZN",
-        "value": 12570489000
+        "value": 18427555000
       },
       {
         "ticker": "IVV",
-        "value": 11613640000
+        "value": 13545781000
+      },
+      {
+        "ticker": "RY",
+        "value": 13154993000
+      },
+      {
+        "ticker": "TD",
+        "value": 12448060000
+      },
+      {
+        "ticker": "AMZN",
+        "value": 12146252000
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 11120021000
+      },
+      {
+        "ticker": "BMO",
+        "value": 7703899000
       },
       {
         "ticker": "GOOG",
-        "value": 8007213000
-      },
-      {
-        "ticker": "AVGO",
-        "value": 7751104000
+        "value": 7270611000
       },
       {
         "ticker": "JPM",
-        "value": 7451548000
+        "value": 7220758000
       },
       {
-        "ticker": "CM",
-        "value": 7309745000
-      },
-      {
-        "ticker": "SPY",
-        "value": 6842191000
-      },
-      {
-        "ticker": "ENB",
-        "value": 5875697000
-      },
-      {
-        "ticker": "VOO",
-        "value": 5770245000
-      },
-      {
-        "ticker": "TNCAF",
-        "value": 5263680000
-      },
-      {
-        "ticker": "LLY",
-        "value": 5227598000
+        "ticker": "AVGO",
+        "value": 7037728000
       },
       {
         "ticker": "META",
-        "value": 5126304000
+        "value": 6872361000
       },
       {
-        "ticker": "CP",
-        "value": 4699603000
+        "ticker": "CM",
+        "value": 5856781000
       },
       {
-        "ticker": "BRK-B",
-        "value": 4482037000
+        "ticker": "BNS",
+        "value": 5804675000
       },
       {
-        "ticker": "V",
-        "value": 4255939000
+        "ticker": "CNQ",
+        "value": 5674828000
       },
       {
-        "ticker": "COST",
-        "value": 4015141000
+        "ticker": "SPY",
+        "value": 5108136000
       },
       {
-        "ticker": "MU",
-        "value": 3863474000
+        "ticker": "ENB",
+        "value": 5089445000
+      },
+      {
+        "ticker": "LLY",
+        "value": 4789143000
+      },
+      {
+        "ticker": "TRP",
+        "value": 4602017000
+      },
+      {
+        "ticker": "MFC",
+        "value": 4544623000
       },
       {
         "ticker": "SU",
-        "value": 3572209000
+        "value": 4467408000
       },
       {
-        "ticker": "JNJ",
-        "value": 3355317000
+        "ticker": "CP",
+        "value": 4437448000
       },
       {
-        "ticker": "AMD",
-        "value": 3346506000
+        "ticker": "V",
+        "value": 4381303000
       },
       {
-        "ticker": "SLF",
-        "value": 3258516000
+        "ticker": "BRK-B",
+        "value": 4338673000
       }
     ],
     "0000072971": [
       {
-        "ticker": "AAPL",
-        "value": 17335713111
+        "ticker": "AZN",
+        "value": 26409654437
       },
       {
-        "ticker": "IVV",
-        "value": 15291269173
+        "ticker": "AAPL",
+        "value": 19903339782
       },
       {
         "ticker": "MSFT",
-        "value": 12467479257
+        "value": 17649521465
+      },
+      {
+        "ticker": "IVV",
+        "value": 15525634422
       },
       {
         "ticker": "NVDA",
-        "value": 11777288131
+        "value": 14855301174
       },
       {
         "ticker": "ITOT",
-        "value": 10940263866
+        "value": 11018241376
       },
       {
         "ticker": "GOOGL",
-        "value": 10430729891
-      },
-      {
-        "ticker": "AVGO",
-        "value": 9499503628
-      },
-      {
-        "ticker": "SPY",
-        "value": 8959724294
+        "value": 10305509623
       },
       {
         "ticker": "IEFA",
-        "value": 8763097797
+        "value": 9274633200
+      },
+      {
+        "ticker": "SPY",
+        "value": 8768896130
+      },
+      {
+        "ticker": "AVGO",
+        "value": 8667238611
       },
       {
         "ticker": "AMZN",
-        "value": 8280515844
-      },
-      {
-        "ticker": "JPM",
-        "value": 7643174995
+        "value": 8583140079
       },
       {
         "ticker": "IEMG",
-        "value": 7548700316
+        "value": 7883340537
       },
       {
-        "ticker": "GOOG",
-        "value": 6602016446
+        "ticker": "VO",
+        "value": 7704247167
       },
       {
-        "ticker": "AGG",
-        "value": 6435134024
+        "ticker": "JPM",
+        "value": 7347127161
       },
       {
         "ticker": "META",
-        "value": 5645682778
+        "value": 7052854312
       },
       {
-        "ticker": "LLY",
-        "value": 5572694209
+        "ticker": "GOOG",
+        "value": 6401208349
+      },
+      {
+        "ticker": "AGG",
+        "value": 6217538703
       },
       {
         "ticker": "QQQ",
-        "value": 5333136041
+        "value": 5354378321
       },
       {
-        "ticker": "IWR",
-        "value": 5004926746
+        "ticker": "LLY",
+        "value": 5340332385
       },
       {
-        "ticker": "V",
-        "value": 4756646692
+        "ticker": "XLK",
+        "value": 4898251825
       },
       {
         "ticker": "VOO",
-        "value": 4437742293
-      },
-      {
-        "ticker": "CSCO",
-        "value": 4431885266
+        "value": 4664097862
       },
       {
         "ticker": "JNJ",
-        "value": 4412584719
+        "value": 4577154550
       },
       {
         "ticker": "IJH",
-        "value": 4395655923
+        "value": 4179796119
       },
       {
-        "ticker": "IWM",
-        "value": 3544263214
+        "ticker": "VEA",
+        "value": 4140174561
       },
       {
-        "ticker": "MU",
-        "value": 3290958496
+        "ticker": "IWR",
+        "value": 3953598652
       }
     ],
     "0001390777": [
       {
         "ticker": "NVDA",
-        "value": 30449194930
+        "value": 34269793038
       },
       {
         "ticker": "AAPL",
-        "value": 25574664458
+        "value": 29666829907
       },
       {
         "ticker": "MSFT",
-        "value": 19946204588
+        "value": 28120768153
       },
       {
         "ticker": "AMZN",
-        "value": 16341404661
+        "value": 16929291179
       },
       {
         "ticker": "GOOGL",
-        "value": 14014902610
-      },
-      {
-        "ticker": "AVGO",
-        "value": 10528191323
+        "value": 12833548431
       },
       {
         "ticker": "IVV",
-        "value": 10210192246
+        "value": 10339277609
+      },
+      {
+        "ticker": "AVGO",
+        "value": 9621956066
       },
       {
         "ticker": "GOOG",
-        "value": 9827698450
+        "value": 9262573838
       },
       {
         "ticker": "MU",
-        "value": 8248279864
-      },
-      {
-        "ticker": "META",
-        "value": 7792340324
+        "value": 7403337565
       },
       {
         "ticker": "JPM",
-        "value": 7084338908
-      },
-      {
-        "ticker": "TSLA",
-        "value": 6083630334
+        "value": 7166810488
       },
       {
         "ticker": "AMD",
-        "value": 5939516996
+        "value": 6560029055
       },
       {
-        "ticker": "LLY",
-        "value": 5737424031
+        "ticker": "XOM",
+        "value": 5834561904
       },
       {
         "ticker": "JNJ",
-        "value": 5506919975
+        "value": 5712992899
+      },
+      {
+        "ticker": "LLY",
+        "value": 5491386649
       },
       {
         "ticker": "BRK-B",
-        "value": 5271307686
+        "value": 5318521053
       },
       {
-        "ticker": "CSCO",
-        "value": 4714573687
+        "ticker": "TSLA",
+        "value": 5043825272
       },
       {
         "ticker": "IJH",
-        "value": 4664867546
+        "value": 4404948674
       },
       {
-        "ticker": "UNH",
-        "value": 4449316683
+        "ticker": "TXN",
+        "value": 4372049867
       },
       {
-        "ticker": "INTC",
-        "value": 4152105538
+        "ticker": "CSCO",
+        "value": 4091019312
       },
       {
         "ticker": "V",
-        "value": 3902044155
+        "value": 4041548920
       },
       {
-        "ticker": "LRCX",
-        "value": 3777584866
+        "ticker": "ABBV",
+        "value": 3931177396
       },
       {
         "ticker": "IEFA",
-        "value": 3732560289
+        "value": 3835388519
       },
       {
-        "ticker": "TSM",
-        "value": 3730787281
+        "ticker": "UNH",
+        "value": 3779174350
       },
       {
-        "ticker": "MA",
-        "value": 3582958302
+        "ticker": "INTC",
+        "value": 3648542864
+      },
+      {
+        "ticker": "AMAT",
+        "value": 3359700040
       }
     ],
     "0000902219": [
       {
         "ticker": "NVDA",
-        "value": 24427867396
-      },
-      {
-        "ticker": "AVGO",
-        "value": 19484610559
+        "value": 27421386996
       },
       {
         "ticker": "MSFT",
-        "value": 17757176935
+        "value": 26030394600
       },
       {
         "ticker": "AAPL",
-        "value": 17202675097
+        "value": 20484970012
       },
       {
-        "ticker": "GOOGL",
-        "value": 15868519535
-      },
-      {
-        "ticker": "LLY",
-        "value": 13192474197
+        "ticker": "AVGO",
+        "value": 17722791409
       },
       {
         "ticker": "AMZN",
-        "value": 13123016131
+        "value": 14654189525
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 14012640108
+      },
+      {
+        "ticker": "LLY",
+        "value": 12783990282
       },
       {
         "ticker": "MRK",
-        "value": 11083032867
-      },
-      {
-        "ticker": "MA",
-        "value": 6522070297
-      },
-      {
-        "ticker": "GOOG",
-        "value": 6080616381
-      },
-      {
-        "ticker": "MU",
-        "value": 5823555805
-      },
-      {
-        "ticker": "JNJ",
-        "value": 5736851124
-      },
-      {
-        "ticker": "AMD",
-        "value": 5422443981
-      },
-      {
-        "ticker": "AZN",
-        "value": 5363367781
-      },
-      {
-        "ticker": "KLAC",
-        "value": 4471831575
-      },
-      {
-        "ticker": "UNH",
-        "value": 4436922985
-      },
-      {
-        "ticker": "BLK",
-        "value": 4322283356
-      },
-      {
-        "ticker": "TSLA",
-        "value": 4139178857
+        "value": 10413574452
       },
       {
         "ticker": "META",
-        "value": 4070121742
+        "value": 8816622410
+      },
+      {
+        "ticker": "MA",
+        "value": 7837896419
+      },
+      {
+        "ticker": "GOOG",
+        "value": 5695456153
+      },
+      {
+        "ticker": "AMD",
+        "value": 5336574573
+      },
+      {
+        "ticker": "MU",
+        "value": 5149456430
+      },
+      {
+        "ticker": "JNJ",
+        "value": 5022249641
+      },
+      {
+        "ticker": "AZN",
+        "value": 5010413003
+      },
+      {
+        "ticker": "BLK",
+        "value": 4699514538
+      },
+      {
+        "ticker": "JPM",
+        "value": 4393273858
+      },
+      {
+        "ticker": "PM",
+        "value": 4257821235
       },
       {
         "ticker": "SRE",
-        "value": 4061974709
+        "value": 4156568215
       },
       {
-        "ticker": "TRGP",
-        "value": 3801258288
+        "ticker": "UNH",
+        "value": 3988426249
       },
       {
-        "ticker": "CAH",
-        "value": 3530205977
-      },
-      {
-        "ticker": "CVS",
-        "value": 3496725140
+        "ticker": "UBS",
+        "value": 3668632982
       },
       {
         "ticker": "WELL",
-        "value": 3445251168
+        "value": 3567715231
       },
       {
-        "ticker": "V",
-        "value": 3383993420
+        "ticker": "TRGP",
+        "value": 3448409814
+      },
+      {
+        "ticker": "TSM",
+        "value": 3432522734
+      },
+      {
+        "ticker": "BRK-B",
+        "value": 3429191931
       }
     ],
     "0000861177": [
       {
         "ticker": "NVDA",
-        "value": 38893514407
-      },
-      {
-        "ticker": "AAPL",
-        "value": 30093818772
+        "value": 51130192637
       },
       {
         "ticker": "MSFT",
-        "value": 24013296786
+        "value": 39560206793
       },
       {
-        "ticker": "AMZN",
-        "value": 16669848528
+        "ticker": "AAPL",
+        "value": 39489601531
       },
       {
         "ticker": "GOOGL",
-        "value": 15970353903
+        "value": 20803694778
+      },
+      {
+        "ticker": "AMZN",
+        "value": 20371770690
       },
       {
         "ticker": "AVGO",
-        "value": 15178195209
+        "value": 18313579037
       },
       {
         "ticker": "MU",
-        "value": 10271382616
-      },
-      {
-        "ticker": "AMD",
-        "value": 10194088098
-      },
-      {
-        "ticker": "GOOG",
-        "value": 10182688996
-      },
-      {
-        "ticker": "LLY",
-        "value": 8647152653
-      },
-      {
-        "ticker": "TSLA",
-        "value": 8215552881
+        "value": 10904338429
       },
       {
         "ticker": "META",
-        "value": 7230425929
+        "value": 10792566049
       },
       {
-        "ticker": "INTC",
-        "value": 6456370978
+        "ticker": "GOOG",
+        "value": 10484885329
+      },
+      {
+        "ticker": "LLY",
+        "value": 9691346859
       },
       {
         "ticker": "JPM",
-        "value": 6164741077
+        "value": 8378337571
       },
       {
-        "ticker": "LRCX",
-        "value": 5423120619
+        "ticker": "TSLA",
+        "value": 7410474382
       },
       {
         "ticker": "V",
-        "value": 5393398130
-      },
-      {
-        "ticker": "CSCO",
-        "value": 5103653562
+        "value": 6829751540
       },
       {
         "ticker": "JNJ",
-        "value": 4677142759
+        "value": 6118151462
       },
       {
-        "ticker": "BRK-B",
-        "value": 4458729599
+        "ticker": "AMAT",
+        "value": 6007323540
+      },
+      {
+        "ticker": "CSCO",
+        "value": 5602446949
+      },
+      {
+        "ticker": "INTC",
+        "value": 5364079606
       },
       {
         "ticker": "ABBV",
-        "value": 3590323274
+        "value": 5144298408
       },
       {
         "ticker": "MA",
-        "value": 3589031664
+        "value": 4683756590
       },
       {
-        "ticker": "KLAC",
-        "value": 3516914296
+        "ticker": "TSM",
+        "value": 4587401484
       },
       {
-        "ticker": "CAT",
-        "value": 3358309108
+        "ticker": "ADI",
+        "value": 4356692633
       },
       {
-        "ticker": "HD",
-        "value": 3203589586
+        "ticker": "BRK-B",
+        "value": 4354470674
       },
       {
-        "ticker": "WMT",
-        "value": 3059795917
+        "ticker": "PANW",
+        "value": 4180534756
+      },
+      {
+        "ticker": "XOM",
+        "value": 4171348908
+      },
+      {
+        "ticker": "LRCX",
+        "value": 4080637231
       }
     ],
     "0000312069": [
       {
         "ticker": "EEM",
-        "value": 64293998800
-      },
-      {
-        "ticker": "NVDA",
-        "value": 12165065822
-      },
-      {
-        "ticker": "AAPL",
-        "value": 8820919397
-      },
-      {
-        "ticker": "MSFT",
-        "value": 8768894473
-      },
-      {
-        "ticker": "MU",
-        "value": 8090649468
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 6299528597
-      },
-      {
-        "ticker": "AMZN",
-        "value": 6216265905
-      },
-      {
-        "ticker": "AVGO",
-        "value": 5165698774
-      },
-      {
-        "ticker": "SPY",
-        "value": 5136059290
+        "value": 26607678043
       },
       {
         "ticker": "TSLA",
-        "value": 4846126285
+        "value": 21422246991
       },
       {
-        "ticker": "AMD",
-        "value": 4820033920
+        "ticker": "NVDA",
+        "value": 16763498062
+      },
+      {
+        "ticker": "MSFT",
+        "value": 11108099442
+      },
+      {
+        "ticker": "AAPL",
+        "value": 8253380862
+      },
+      {
+        "ticker": "MU",
+        "value": 7012583054
+      },
+      {
+        "ticker": "AMZN",
+        "value": 6572204770
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 6247053166
+      },
+      {
+        "ticker": "AVGO",
+        "value": 6167220196
       },
       {
         "ticker": "META",
-        "value": 3703953954
-      },
-      {
-        "ticker": "V",
-        "value": 3681480242
-      },
-      {
-        "ticker": "JPM",
-        "value": 3144839341
-      },
-      {
-        "ticker": "GOOG",
-        "value": 3046411613
+        "value": 5027974619
       },
       {
         "ticker": "INTC",
-        "value": 2998249576
+        "value": 4913477278
       },
       {
-        "ticker": "LRCX",
-        "value": 2498054285
+        "ticker": "SPY",
+        "value": 4689131233
+      },
+      {
+        "ticker": "AMD",
+        "value": 4174108222
+      },
+      {
+        "ticker": "JPM",
+        "value": 3300822582
+      },
+      {
+        "ticker": "V",
+        "value": 3239819534
+      },
+      {
+        "ticker": "GOOG",
+        "value": 2655686669
       },
       {
         "ticker": "BRK-B",
-        "value": 2204714338
+        "value": 1924394005
       },
       {
-        "ticker": "QQQ",
-        "value": 2011064951
+        "ticker": "LRCX",
+        "value": 1910951538
       },
       {
-        "ticker": "BAC",
-        "value": 1971297058
+        "ticker": "AMAT",
+        "value": 1787136053
       },
       {
-        "ticker": "KLAC",
-        "value": 1815670265
-      },
-      {
-        "ticker": "MRVL",
-        "value": 1712623229
-      },
-      {
-        "ticker": "TSM",
-        "value": 1572586916
+        "ticker": "AZN",
+        "value": 1541996357
       },
       {
         "ticker": "GS",
-        "value": 1460967455
+        "value": 1446436446
       },
       {
-        "ticker": "UNH",
-        "value": 1424488286
+        "ticker": "MRVL",
+        "value": 1442168090
+      },
+      {
+        "ticker": "TXN",
+        "value": 1400336005
+      },
+      {
+        "ticker": "VLO",
+        "value": 1365365526
+      },
+      {
+        "ticker": "TSM",
+        "value": 1331994513
       }
     ],
     "0000820027": [
       {
         "ticker": "NVDA",
-        "value": 18348718196
+        "value": 20921840379
       },
       {
         "ticker": "AAPL",
-        "value": 14854898715
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 11497596835
+        "value": 17563275867
       },
       {
         "ticker": "MSFT",
-        "value": 10814561578
+        "value": 16701077045
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 10897695364
       },
       {
         "ticker": "AVGO",
-        "value": 10023165254
-      },
-      {
-        "ticker": "LRCX",
-        "value": 7508612263
+        "value": 9551547056
       },
       {
         "ticker": "AMZN",
-        "value": 7494079321
+        "value": 7754693715
       },
       {
-        "ticker": "JPM",
-        "value": 5675149778
-      },
-      {
-        "ticker": "BE",
-        "value": 5487903681
-      },
-      {
-        "ticker": "IVV",
-        "value": 5410348891
-      },
-      {
-        "ticker": "MU",
-        "value": 5010466937
+        "ticker": "LRCX",
+        "value": 5723969232
       },
       {
         "ticker": "META",
-        "value": 4507905771
+        "value": 5545563064
+      },
+      {
+        "ticker": "JPM",
+        "value": 5512217581
+      },
+      {
+        "ticker": "IVV",
+        "value": 5432732225
+      },
+      {
+        "ticker": "BE",
+        "value": 5104248317
+      },
+      {
+        "ticker": "MU",
+        "value": 4806688131
       },
       {
         "ticker": "V",
-        "value": 4245622645
-      },
-      {
-        "ticker": "GOOG",
-        "value": 3805647364
-      },
-      {
-        "ticker": "LLY",
-        "value": 3596399744
-      },
-      {
-        "ticker": "CSCO",
-        "value": 3595124857
-      },
-      {
-        "ticker": "JNJ",
-        "value": 3403878561
+        "value": 4603610599
       },
       {
         "ticker": "CVX",
-        "value": 3265238550
+        "value": 4000883448
       },
       {
-        "ticker": "BAC",
-        "value": 3249822015
+        "ticker": "GOOG",
+        "value": 3663486317
       },
       {
-        "ticker": "WMT",
-        "value": 3060888833
+        "ticker": "JNJ",
+        "value": 3556061567
       },
       {
-        "ticker": "VOO",
-        "value": 3011400973
+        "ticker": "LLY",
+        "value": 3555414757
       },
       {
-        "ticker": "MS",
-        "value": 2949944491
+        "ticker": "CSCO",
+        "value": 3293403350
+      },
+      {
+        "ticker": "AMAT",
+        "value": 3241659622
       },
       {
         "ticker": "ABBV",
-        "value": 2900213433
+        "value": 2976125730
+      },
+      {
+        "ticker": "VOO",
+        "value": 2921826451
+      },
+      {
+        "ticker": "BAC",
+        "value": 2897643370
+      },
+      {
+        "ticker": "MA",
+        "value": 2797341189
       },
       {
         "ticker": "QQQ",
-        "value": 2848377184
+        "value": 2744152791
       },
       {
-        "ticker": "MRVL",
-        "value": 2707917070
+        "ticker": "IWD",
+        "value": 2654842954
       }
     ],
     "0001562230": [
       {
         "ticker": "AVGO",
-        "value": 30902247270
+        "value": 28880001474
       },
       {
         "ticker": "MSFT",
-        "value": 20056194600
+        "value": 27983533151
       },
       {
         "ticker": "NVDA",
-        "value": 18595137155
-      },
-      {
-        "ticker": "GOOG",
-        "value": 14853486728
-      },
-      {
-        "ticker": "PM",
-        "value": 13073556624
-      },
-      {
-        "ticker": "MU",
-        "value": 11984727452
-      },
-      {
-        "ticker": "AAPL",
-        "value": 10769481702
-      },
-      {
-        "ticker": "KLAC",
-        "value": 10708695151
+        "value": 18909368970
       },
       {
         "ticker": "META",
-        "value": 10484051064
+        "value": 14429009635
+      },
+      {
+        "ticker": "GOOG",
+        "value": 14367837904
+      },
+      {
+        "ticker": "PM",
+        "value": 12812653117
+      },
+      {
+        "ticker": "MU",
+        "value": 12466572383
+      },
+      {
+        "ticker": "AAPL",
+        "value": 11984477101
       },
       {
         "ticker": "AMZN",
-        "value": 10276601235
+        "value": 10682658297
       },
       {
         "ticker": "WELL",
-        "value": 8965880965
+        "value": 8999670980
       },
       {
         "ticker": "V",
-        "value": 8385787432
-      },
-      {
-        "ticker": "RCL",
-        "value": 7779052694
+        "value": 8962037942
       },
       {
         "ticker": "GOOGL",
-        "value": 7230873534
+        "value": 7377939658
       },
       {
-        "ticker": "LLY",
-        "value": 6879841625
-      },
-      {
-        "ticker": "TDG",
-        "value": 6743529491
-      },
-      {
-        "ticker": "AZN",
-        "value": 6491696089
+        "ticker": "APH",
+        "value": 7295438033
       },
       {
         "ticker": "SHOP",
-        "value": 6267863333
+        "value": 6702213287
+      },
+      {
+        "ticker": "RCL",
+        "value": 6660467060
+      },
+      {
+        "ticker": "LLY",
+        "value": 6615888594
       },
       {
         "ticker": "MA",
-        "value": 5635483092
+        "value": 6404343288
       },
       {
-        "ticker": "TSM",
-        "value": 5540819815
+        "ticker": "KLAC",
+        "value": 6118304601
+      },
+      {
+        "ticker": "GE",
+        "value": 5724470357
       },
       {
         "ticker": "INTC",
-        "value": 5384206699
+        "value": 5712999864
       },
       {
-        "ticker": "ASML",
-        "value": 4804665620
+        "ticker": "MSTR",
+        "value": 5582789517
       },
       {
-        "ticker": "RTX",
-        "value": 4191120402
-      },
-      {
-        "ticker": "JPM",
-        "value": 4146179662
+        "ticker": "TDG",
+        "value": 5452649795
       },
       {
         "ticker": "DE",
-        "value": 4065720393
+        "value": 5147405097
+      },
+      {
+        "ticker": "TSM",
+        "value": 4990245886
+      },
+      {
+        "ticker": "ASML",
+        "value": 4317175679
       }
     ],
     "0000764068": [
       {
         "ticker": "NVDA",
-        "value": 31794749397
+        "value": 36095831027
       },
       {
         "ticker": "AAPL",
-        "value": 30443241805
+        "value": 35205747796
       },
       {
         "ticker": "MSFT",
-        "value": 18306442916
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 13298544285
+        "value": 24871054423
       },
       {
         "ticker": "AMZN",
-        "value": 12831376157
+        "value": 13617165946
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 12870660957
       },
       {
         "ticker": "AVGO",
-        "value": 11998147636
+        "value": 11211482631
       },
       {
         "ticker": "GOOG",
-        "value": 10670736315
-      },
-      {
-        "ticker": "TSLA",
-        "value": 8535611816
-      },
-      {
-        "ticker": "MU",
-        "value": 8402393192
+        "value": 10247804222
       },
       {
         "ticker": "META",
-        "value": 7942071307
+        "value": 9777841976
+      },
+      {
+        "ticker": "MU",
+        "value": 7712343293
+      },
+      {
+        "ticker": "TSLA",
+        "value": 7283599640
       },
       {
         "ticker": "AMD",
-        "value": 6378315116
+        "value": 6789022504
       },
       {
         "ticker": "LLY",
-        "value": 6171342026
+        "value": 6087417549
       },
       {
         "ticker": "JPM",
-        "value": 5857750050
+        "value": 5970690155
       },
       {
         "ticker": "JNJ",
-        "value": 4898295005
-      },
-      {
-        "ticker": "AZN",
-        "value": 4818951521
-      },
-      {
-        "ticker": "LRCX",
-        "value": 4495101951
-      },
-      {
-        "ticker": "INTC",
-        "value": 4096110000
+        "value": 5083573754
       },
       {
         "ticker": "V",
-        "value": 4081506029
+        "value": 4304706567
+      },
+      {
+        "ticker": "AZN",
+        "value": 4271508991
+      },
+      {
+        "ticker": "INTC",
+        "value": 3570840739
       },
       {
         "ticker": "CSCO",
-        "value": 3775570807
+        "value": 3396483032
       },
       {
-        "ticker": "KLAC",
-        "value": 3025115529
+        "ticker": "LRCX",
+        "value": 3388931827
       },
       {
-        "ticker": "ABBV",
-        "value": 2905952066
-      },
-      {
-        "ticker": "WMT",
-        "value": 2905654642
+        "ticker": "AMAT",
+        "value": 3097578496
       },
       {
         "ticker": "MA",
-        "value": 2889467373
+        "value": 3066116400
+      },
+      {
+        "ticker": "ABBV",
+        "value": 3010883630
+      },
+      {
+        "ticker": "MRK",
+        "value": 2786438406
       },
       {
         "ticker": "BRK-B",
-        "value": 2791595748
+        "value": 2757418046
       },
       {
-        "ticker": "CAT",
-        "value": 2783450525
+        "ticker": "XOM",
+        "value": 2582410245
       }
     ],
     "0000038777": [
       {
+        "ticker": "MSFT",
+        "value": 27054217717
+      },
+      {
         "ticker": "AAPL",
-        "value": 20024040097
+        "value": 23944880589
       },
       {
         "ticker": "NVDA",
-        "value": 18262535937
-      },
-      {
-        "ticker": "MSFT",
-        "value": 17814540403
+        "value": 18002548930
       },
       {
         "ticker": "AMZN",
-        "value": 14112711201
+        "value": 16278384535
       },
       {
         "ticker": "AVGO",
-        "value": 9326880689
+        "value": 7574771023
       },
       {
-        "ticker": "GOOGL",
-        "value": 7887996730
-      },
-      {
-        "ticker": "GOOG",
-        "value": 7418582851
-      },
-      {
-        "ticker": "LRCX",
-        "value": 5661724652
-      },
-      {
-        "ticker": "LLY",
-        "value": 5505649038
+        "ticker": "XOM",
+        "value": 7521988776
       },
       {
         "ticker": "META",
-        "value": 5300832361
+        "value": 6295642052
       },
       {
-        "ticker": "AMD",
-        "value": 5282369619
+        "ticker": "GOOGL",
+        "value": 6024855261
       },
       {
-        "ticker": "CSCO",
-        "value": 5096687024
-      },
-      {
-        "ticker": "C",
-        "value": 5040526365
+        "ticker": "GOOG",
+        "value": 5902764501
       },
       {
         "ticker": "ABBV",
-        "value": 5013985356
+        "value": 5807333774
+      },
+      {
+        "ticker": "LLY",
+        "value": 5511660641
       },
       {
         "ticker": "JPM",
-        "value": 4911647884
-      },
-      {
-        "ticker": "MU",
-        "value": 4195576311
-      },
-      {
-        "ticker": "BAC",
-        "value": 4116585311
-      },
-      {
-        "ticker": "PG",
-        "value": 3932886231
-      },
-      {
-        "ticker": "NEE",
-        "value": 3901816915
+        "value": 5357477086
       },
       {
         "ticker": "TMO",
-        "value": 3645646214
+        "value": 4959082748
+      },
+      {
+        "ticker": "AMD",
+        "value": 4879913300
+      },
+      {
+        "ticker": "CSCO",
+        "value": 4471337694
       },
       {
         "ticker": "V",
-        "value": 3597795632
+        "value": 4437473671
       },
       {
-        "ticker": "UNH",
-        "value": 3592618078
-      },
-      {
-        "ticker": "KO",
-        "value": 3513136198
+        "ticker": "C",
+        "value": 4424049208
       },
       {
         "ticker": "PM",
-        "value": 3497852252
+        "value": 4315105813
+      },
+      {
+        "ticker": "UNH",
+        "value": 4264161849
+      },
+      {
+        "ticker": "PG",
+        "value": 4034500321
+      },
+      {
+        "ticker": "KO",
+        "value": 3935487567
+      },
+      {
+        "ticker": "BAC",
+        "value": 3797042732
+      },
+      {
+        "ticker": "NEE",
+        "value": 3773668568
       },
       {
         "ticker": "SCHW",
-        "value": 3365708313
+        "value": 3667730835
+      },
+      {
+        "ticker": "AZN",
+        "value": 3590085344
       }
     ],
     "0000933478": [
       {
         "ticker": "NVDA",
-        "value": 27611700276
+        "value": 31669483376
       },
       {
         "ticker": "AAPL",
-        "value": 24154082648
+        "value": 27786270997
       },
       {
         "ticker": "MSFT",
-        "value": 15741225411
+        "value": 21759836355
       },
       {
         "ticker": "AMZN",
-        "value": 13103187195
+        "value": 13809239157
       },
       {
         "ticker": "GOOGL",
-        "value": 12041231570
+        "value": 11670849864
       },
       {
         "ticker": "AVGO",
-        "value": 10270285510
+        "value": 9649810582
       },
       {
         "ticker": "GOOG",
-        "value": 9581365503
-      },
-      {
-        "ticker": "MU",
-        "value": 7480393659
+        "value": 9346910495
       },
       {
         "ticker": "META",
-        "value": 7079283955
+        "value": 9204141924
+      },
+      {
+        "ticker": "MU",
+        "value": 6953761290
       },
       {
         "ticker": "TSLA",
-        "value": 6816037085
-      },
-      {
-        "ticker": "LLY",
-        "value": 5508155583
+        "value": 5790908296
       },
       {
         "ticker": "AMD",
-        "value": 5442835665
+        "value": 5772649336
+      },
+      {
+        "ticker": "LLY",
+        "value": 5394151911
       },
       {
         "ticker": "BRK-B",
-        "value": 5116043904
+        "value": 5182668580
       },
       {
         "ticker": "JPM",
-        "value": 4571846588
+        "value": 4965209784
       },
       {
-        "ticker": "INTC",
-        "value": 3621230884
+        "ticker": "XOM",
+        "value": 3782175406
       },
       {
         "ticker": "JNJ",
-        "value": 3432930268
+        "value": 3601751431
       },
       {
         "ticker": "V",
-        "value": 3271489064
+        "value": 3539201072
       },
       {
-        "ticker": "LRCX",
-        "value": 3114038079
-      },
-      {
-        "ticker": "CAT",
-        "value": 2816913946
-      },
-      {
-        "ticker": "WMT",
-        "value": 2793665610
-      },
-      {
-        "ticker": "CSCO",
-        "value": 2567798580
+        "ticker": "INTC",
+        "value": 3322453494
       },
       {
         "ticker": "ABBV",
-        "value": 2501249007
+        "value": 2614747696
       },
       {
-        "ticker": "AZN",
-        "value": 2481498734
+        "ticker": "WMT",
+        "value": 2612581223
       },
       {
         "ticker": "MA",
-        "value": 2374283433
+        "value": 2566646159
       },
       {
-        "ticker": "COST",
-        "value": 2354125222
+        "ticker": "RY",
+        "value": 2479679933
+      },
+      {
+        "ticker": "PLTR",
+        "value": 2467414708
+      },
+      {
+        "ticker": "LRCX",
+        "value": 2376379252
+      },
+      {
+        "ticker": "CSCO",
+        "value": 2362119984
       }
     ],
     "0001403438": [
       {
         "ticker": "IVV",
-        "value": 11070547690
-      },
-      {
-        "ticker": "QQQ",
-        "value": 7810818200
-      },
-      {
-        "ticker": "SPY",
-        "value": 7392651130
+        "value": 11963012911
       },
       {
         "ticker": "AAPL",
-        "value": 7018627323
+        "value": 8249034931
       },
       {
         "ticker": "NVDA",
-        "value": 6863565495
+        "value": 8121174861
       },
       {
-        "ticker": "IEFA",
-        "value": 4613002799
+        "ticker": "QQQ",
+        "value": 7860906796
       },
       {
-        "ticker": "VOO",
-        "value": 4548941407
+        "ticker": "SPY",
+        "value": 7589394050
       },
       {
-        "ticker": "AMZN",
-        "value": 4081352063
+        "ticker": "SPYM",
+        "value": 5826998237
       },
       {
         "ticker": "MSFT",
-        "value": 4013971076
+        "value": 5698206347
       },
       {
-        "ticker": "IEMG",
-        "value": 3982242229
+        "ticker": "SPYG",
+        "value": 5297921654
+      },
+      {
+        "ticker": "IEFA",
+        "value": 5025296658
+      },
+      {
+        "ticker": "VOO",
+        "value": 4876426873
+      },
+      {
+        "ticker": "AMZN",
+        "value": 4371832483
+      },
+      {
+        "ticker": "CGDV",
+        "value": 4243212139
+      },
+      {
+        "ticker": "VTI",
+        "value": 3964464510
+      },
+      {
+        "ticker": "QQQM",
+        "value": 3875707588
       },
       {
         "ticker": "GOVT",
-        "value": 3704328783
+        "value": 3779489296
+      },
+      {
+        "ticker": "IEMG",
+        "value": 3623427230
       },
       {
         "ticker": "DYNF",
-        "value": 3318008761
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 3251369281
-      },
-      {
-        "ticker": "IVW",
-        "value": 2965806020
-      },
-      {
-        "ticker": "QUAL",
-        "value": 2926215217
+        "value": 3563827672
       },
       {
         "ticker": "IUSB",
-        "value": 2869153618
+        "value": 3409891023
       },
       {
-        "ticker": "IUSG",
-        "value": 2751192093
+        "ticker": "SPYV",
+        "value": 3360379291
       },
       {
-        "ticker": "AVGO",
-        "value": 2600284103
+        "ticker": "GOOGL",
+        "value": 3236235101
       },
       {
-        "ticker": "MBB",
-        "value": 2564156422
+        "ticker": "QUAL",
+        "value": 3167093697
       },
       {
-        "ticker": "IJR",
-        "value": 2422062367
+        "ticker": "IVW",
+        "value": 3133455927
       },
       {
-        "ticker": "GOOG",
-        "value": 2304105927
+        "ticker": "CGGR",
+        "value": 3070938671
       },
       {
-        "ticker": "IVE",
-        "value": 2187126578
+        "ticker": "XLK",
+        "value": 3061705211
       },
       {
-        "ticker": "IUSV",
-        "value": 1920825845
-      },
-      {
-        "ticker": "IWF",
-        "value": 1918041501
-      },
-      {
-        "ticker": "MU",
-        "value": 1798191669
+        "ticker": "VONV",
+        "value": 3024000941
       }
     ],
     "0001407543": [
       {
         "ticker": "IVV",
-        "value": 30997946363
+        "value": 35527603799
       },
       {
         "ticker": "IUSB",
-        "value": 8307536393
+        "value": 11492665360
       },
       {
         "ticker": "DYNF",
-        "value": 7688235723
-      },
-      {
-        "ticker": "VOO",
-        "value": 7432569289
+        "value": 8604462740
       },
       {
         "ticker": "IVW",
-        "value": 6776848421
+        "value": 7875344787
       },
       {
-        "ticker": "IEMG",
-        "value": 5719938356
+        "ticker": "VOO",
+        "value": 7834315693
       },
       {
-        "ticker": "IVE",
-        "value": 5301695475
-      },
-      {
-        "ticker": "NVDA",
-        "value": 4782365403
-      },
-      {
-        "ticker": "IEFA",
-        "value": 4746471215
+        "ticker": "VEA",
+        "value": 6802019861
       },
       {
         "ticker": "MSFT",
-        "value": 4288893374
+        "value": 6244056218
       },
       {
-        "ticker": "AGG",
-        "value": 4260981008
+        "ticker": "IVE",
+        "value": 5978254549
+      },
+      {
+        "ticker": "NVDA",
+        "value": 5890979472
+      },
+      {
+        "ticker": "VUG",
+        "value": 5810903219
+      },
+      {
+        "ticker": "IEFA",
+        "value": 5756114334
+      },
+      {
+        "ticker": "VTV",
+        "value": 5404722912
       },
       {
         "ticker": "AAPL",
-        "value": 4044549889
+        "value": 4893671815
       },
       {
-        "ticker": "GOVT",
-        "value": 3808755052
+        "ticker": "IEMG",
+        "value": 4804876255
       },
       {
-        "ticker": "AMZN",
-        "value": 3099182401
-      },
-      {
-        "ticker": "BAI",
-        "value": 3034911975
-      },
-      {
-        "ticker": "AVGO",
-        "value": 2981830714
-      },
-      {
-        "ticker": "EFG",
-        "value": 2937631275
-      },
-      {
-        "ticker": "MBB",
-        "value": 2921648338
+        "ticker": "AGG",
+        "value": 4646411952
       },
       {
         "ticker": "IJH",
-        "value": 2868112620
+        "value": 4285458596
       },
       {
-        "ticker": "MTUM",
-        "value": 2708167782
+        "ticker": "CORO",
+        "value": 4096977572
+      },
+      {
+        "ticker": "GOVT",
+        "value": 3998935704
+      },
+      {
+        "ticker": "BNDX",
+        "value": 3356986396
+      },
+      {
+        "ticker": "AMZN",
+        "value": 3326786597
+      },
+      {
+        "ticker": "BLCR",
+        "value": 3212657231
+      },
+      {
+        "ticker": "ACWX",
+        "value": 3073299903
+      },
+      {
+        "ticker": "AVGO",
+        "value": 2873932969
+      },
+      {
+        "ticker": "BSV",
+        "value": 2831105119
       },
       {
         "ticker": "GOOGL",
-        "value": 2672040967
-      },
-      {
-        "ticker": "IWF",
-        "value": 2603007264
-      },
-      {
-        "ticker": "EFV",
-        "value": 2470622425
-      },
-      {
-        "ticker": "IJR",
-        "value": 2405487464
-      },
-      {
-        "ticker": "JPM",
-        "value": 2380687459
+        "value": 2779137293
       }
     ],
     "0001871926": [
       {
         "ticker": "NVDA",
-        "value": 26902182071
+        "value": 31888831076
       },
       {
         "ticker": "AAPL",
-        "value": 21665347279
+        "value": 23256033321
       },
       {
         "ticker": "MSFT",
-        "value": 15065960523
+        "value": 21421883647
       },
       {
         "ticker": "AVGO",
-        "value": 12800119951
+        "value": 12035227778
       },
       {
         "ticker": "AMZN",
-        "value": 11692653789
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 11382724332
+        "value": 11414682279
       },
       {
         "ticker": "GOOG",
-        "value": 11116768056
+        "value": 10512769381
       },
       {
-        "ticker": "TSLA",
-        "value": 6713540040
-      },
-      {
-        "ticker": "LLY",
-        "value": 6070926419
+        "ticker": "GOOGL",
+        "value": 10431909051
       },
       {
         "ticker": "META",
-        "value": 5428097786
-      },
-      {
-        "ticker": "JPM",
-        "value": 4688903859
+        "value": 7449930923
       },
       {
         "ticker": "MU",
-        "value": 4563315934
+        "value": 6413292217
       },
       {
-        "ticker": "LRCX",
-        "value": 3998326822
+        "ticker": "LLY",
+        "value": 6321975272
       },
       {
         "ticker": "AMD",
-        "value": 3929389304
+        "value": 5616624232
       },
       {
-        "ticker": "INTC",
-        "value": 3640326774
+        "ticker": "TSLA",
+        "value": 5283362540
+      },
+      {
+        "ticker": "JPM",
+        "value": 4774855112
       },
       {
         "ticker": "MA",
-        "value": 3592293772
+        "value": 4094404219
+      },
+      {
+        "ticker": "NXUS",
+        "value": 3977749337
       },
       {
         "ticker": "JNJ",
-        "value": 3296154221
+        "value": 3580681214
+      },
+      {
+        "ticker": "LRCX",
+        "value": 3245448369
+      },
+      {
+        "ticker": "XOM",
+        "value": 3148957977
+      },
+      {
+        "ticker": "INTC",
+        "value": 3118671196
+      },
+      {
+        "ticker": "AMAT",
+        "value": 3027688484
       },
       {
         "ticker": "PANW",
-        "value": 3073737999
+        "value": 2907153723
       },
       {
         "ticker": "COST",
-        "value": 2984037869
-      },
-      {
-        "ticker": "CSCO",
-        "value": 2774511804
-      },
-      {
-        "ticker": "CAT",
-        "value": 2769122088
+        "value": 2670028120
       },
       {
         "ticker": "BRK-B",
-        "value": 2613991674
+        "value": 2591926688
       },
       {
         "ticker": "V",
-        "value": 2483410836
-      },
-      {
-        "ticker": "WDC",
-        "value": 2439337341
+        "value": 2550830541
       },
       {
         "ticker": "ABBV",
-        "value": 2393093998
+        "value": 2546602342
       }
     ],
     "0001330387": [
       {
         "ticker": "NVDA",
-        "value": 25916353299
+        "value": 27926304186
       },
       {
         "ticker": "AAPL",
-        "value": 20474595069
+        "value": 24793077895
       },
       {
         "ticker": "MSFT",
-        "value": 17418075969
+        "value": 20884958662
       },
       {
         "ticker": "TTE",
-        "value": 16027824326
+        "value": 17219678457
       },
       {
         "ticker": "AMZN",
-        "value": 15211393159
+        "value": 17061830868
       },
       {
         "ticker": "GOOGL",
-        "value": 11865809038
-      },
-      {
-        "ticker": "AVGO",
-        "value": 10097093705
-      },
-      {
-        "ticker": "TSLA",
-        "value": 8436750256
+        "value": 10219562059
       },
       {
         "ticker": "GOOG",
-        "value": 7386872090
+        "value": 9522632159
       },
       {
         "ticker": "AMD",
-        "value": 6627849927
+        "value": 9015256942
       },
       {
-        "ticker": "META",
-        "value": 6253600206
+        "ticker": "AVGO",
+        "value": 8450084474
       },
       {
-        "ticker": "LLY",
-        "value": 5767032956
+        "ticker": "TSLA",
+        "value": 8107295809
       },
       {
         "ticker": "MU",
-        "value": 5056631556
+        "value": 7779911152
+      },
+      {
+        "ticker": "META",
+        "value": 7178580752
+      },
+      {
+        "ticker": "LLY",
+        "value": 5386764738
+      },
+      {
+        "ticker": "XOM",
+        "value": 4176375926
       },
       {
         "ticker": "INTC",
-        "value": 4229913563
+        "value": 4116684314
       },
       {
-        "ticker": "LRCX",
-        "value": 4084638886
+        "ticker": "AMAT",
+        "value": 4113933371
       },
       {
         "ticker": "JNJ",
-        "value": 3331491348
+        "value": 3189647352
       },
       {
-        "ticker": "AZN",
-        "value": 3114088303
-      },
-      {
-        "ticker": "KLAC",
-        "value": 2825758270
-      },
-      {
-        "ticker": "V",
-        "value": 2646911121
-      },
-      {
-        "ticker": "JPM",
-        "value": 2607487155
-      },
-      {
-        "ticker": "HD",
-        "value": 2588534694
+        "ticker": "CVX",
+        "value": 3152705071
       },
       {
         "ticker": "ABBV",
-        "value": 2526281104
+        "value": 3065958038
       },
       {
-        "ticker": "MRVL",
-        "value": 2455148961
+        "ticker": "V",
+        "value": 3028463931
       },
       {
         "ticker": "BRK-B",
-        "value": 2356729316
+        "value": 2973774829
       },
       {
-        "ticker": "WMT",
-        "value": 2355463348
+        "ticker": "COST",
+        "value": 2915858190
+      },
+      {
+        "ticker": "AZN",
+        "value": 2764584384
+      },
+      {
+        "ticker": "PLTR",
+        "value": 2698787889
+      },
+      {
+        "ticker": "TXN",
+        "value": 2654527587
       }
     ],
     "0000720005": [
       {
         "ticker": "VOO",
-        "value": 21393020283
-      },
-      {
-        "ticker": "AGG",
-        "value": 9187017423
+        "value": 22231709915
       },
       {
         "ticker": "AAPL",
-        "value": 8947218853
-      },
-      {
-        "ticker": "NVDA",
-        "value": 7181239784
+        "value": 10596375370
       },
       {
         "ticker": "MSFT",
-        "value": 6881441753
+        "value": 9725438153
+      },
+      {
+        "ticker": "AGG",
+        "value": 9153410615
+      },
+      {
+        "ticker": "NVDA",
+        "value": 8752178066
       },
       {
         "ticker": "AVGO",
-        "value": 6204257694
+        "value": 5860652777
       },
       {
         "ticker": "AMZN",
-        "value": 5043222430
+        "value": 5464650162
       },
       {
         "ticker": "JPM",
-        "value": 4839240243
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 4628215814
+        "value": 4803598170
       },
       {
         "ticker": "IEFA",
-        "value": 4447444936
+        "value": 4666708706
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 4520903963
       },
       {
         "ticker": "IVV",
-        "value": 3551370595
+        "value": 3802167421
       },
       {
         "ticker": "SPY",
-        "value": 3466540711
+        "value": 3649515908
       },
       {
         "ticker": "QQQ",
-        "value": 3106893221
-      },
-      {
-        "ticker": "IJH",
-        "value": 3012239724
-      },
-      {
-        "ticker": "WMT",
-        "value": 2743017246
-      },
-      {
-        "ticker": "GOOG",
-        "value": 2708317086
-      },
-      {
-        "ticker": "ABBV",
-        "value": 2619612537
-      },
-      {
-        "ticker": "JNJ",
-        "value": 2568731389
-      },
-      {
-        "ticker": "ETN",
-        "value": 2345527936
+        "value": 3214464938
       },
       {
         "ticker": "META",
-        "value": 2207091018
+        "value": 3031388075
       },
       {
-        "ticker": "IJR",
-        "value": 2092881233
+        "ticker": "IJH",
+        "value": 2930953011
       },
       {
-        "ticker": "BRK-B",
-        "value": 2067321874
+        "ticker": "GOOG",
+        "value": 2887054572
       },
       {
-        "ticker": "HD",
-        "value": 2058787799
+        "ticker": "JNJ",
+        "value": 2755331244
       },
       {
-        "ticker": "LLY",
-        "value": 2055644378
+        "ticker": "VO",
+        "value": 2612443312
+      },
+      {
+        "ticker": "ABBV",
+        "value": 2591482470
+      },
+      {
+        "ticker": "WMT",
+        "value": 2563884649
+      },
+      {
+        "ticker": "ETN",
+        "value": 2391457672
       },
       {
         "ticker": "AMD",
-        "value": 2005061423
+        "value": 2164429536
+      },
+      {
+        "ticker": "LLY",
+        "value": 2128109594
+      },
+      {
+        "ticker": "BRK-B",
+        "value": 2099878883
+      },
+      {
+        "ticker": "VUG",
+        "value": 2060842977
       }
     ],
     "0000948046": [
       {
         "ticker": "NVDA",
-        "value": 18399107676
-      },
-      {
-        "ticker": "AAPL",
-        "value": 13658359433
+        "value": 20888046568
       },
       {
         "ticker": "MSFT",
-        "value": 12147116165
+        "value": 17846936616
+      },
+      {
+        "ticker": "AAPL",
+        "value": 15462292103
       },
       {
         "ticker": "GOOGL",
-        "value": 10918574084
+        "value": 10652524460
       },
       {
         "ticker": "AMZN",
-        "value": 8408184738
+        "value": 9170150868
       },
       {
         "ticker": "GOOG",
-        "value": 6117459870
-      },
-      {
-        "ticker": "AVGO",
-        "value": 5661216105
-      },
-      {
-        "ticker": "MU",
-        "value": 5534631246
+        "value": 5932364498
       },
       {
         "ticker": "META",
-        "value": 5209048496
+        "value": 5914290337
       },
       {
         "ticker": "AMD",
-        "value": 4665039000
+        "value": 5660319187
+      },
+      {
+        "ticker": "MU",
+        "value": 5587258180
+      },
+      {
+        "ticker": "AVGO",
+        "value": 5405635184
       },
       {
         "ticker": "LLY",
-        "value": 4053626013
-      },
-      {
-        "ticker": "TSLA",
-        "value": 4039090358
-      },
-      {
-        "ticker": "JNJ",
-        "value": 3977506204
-      },
-      {
-        "ticker": "INTC",
-        "value": 3459818185
+        "value": 4391529363
       },
       {
         "ticker": "TTE",
-        "value": 3388612527
+        "value": 3767972007
+      },
+      {
+        "ticker": "JNJ",
+        "value": 3697934385
+      },
+      {
+        "ticker": "TSLA",
+        "value": 3696101186
       },
       {
         "ticker": "V",
-        "value": 3050055693
+        "value": 3475525643
       },
       {
         "ticker": "ABBV",
-        "value": 2710904889
+        "value": 2909993344
+      },
+      {
+        "ticker": "INTC",
+        "value": 2831918580
       },
       {
         "ticker": "JPM",
-        "value": 2589108287
-      },
-      {
-        "ticker": "AZN",
-        "value": 2396924225
-      },
-      {
-        "ticker": "BAC",
-        "value": 2359172456
+        "value": 2709794125
       },
       {
         "ticker": "WMT",
-        "value": 2107462458
+        "value": 2666709618
       },
       {
-        "ticker": "CSCO",
-        "value": 1997004178
+        "ticker": "BAC",
+        "value": 2407340436
       },
       {
-        "ticker": "LIN",
-        "value": 1906528995
-      },
-      {
-        "ticker": "LRCX",
-        "value": 1902715198
+        "ticker": "DB",
+        "value": 2377395914
       },
       {
         "ticker": "MA",
-        "value": 1889461983
+        "value": 2201635887
+      },
+      {
+        "ticker": "LIN",
+        "value": 2062224197
+      },
+      {
+        "ticker": "AMAT",
+        "value": 2007315312
+      },
+      {
+        "ticker": "PLTR",
+        "value": 2004969125
       }
     ],
     "0000850529": [
       {
         "ticker": "NVDA",
-        "value": 18195373846
+        "value": 21201005507
       },
       {
         "ticker": "AAPL",
-        "value": 16670059955
-      },
-      {
-        "ticker": "IEF",
-        "value": 15222380109
+        "value": 19463779038
       },
       {
         "ticker": "GOOGL",
-        "value": 14291169577
-      },
-      {
-        "ticker": "CAT",
-        "value": 10587791364
+        "value": 13990088843
       },
       {
         "ticker": "MSFT",
-        "value": 9926707366
+        "value": 13921965408
       },
       {
-        "ticker": "ASML",
-        "value": 9425199953
-      },
-      {
-        "ticker": "TSM",
-        "value": 9009930721
+        "ticker": "IEF",
+        "value": 11271866823
       },
       {
         "ticker": "AMZN",
-        "value": 8336759712
+        "value": 8863118039
+      },
+      {
+        "ticker": "ASML",
+        "value": 8767039793
+      },
+      {
+        "ticker": "TSM",
+        "value": 8636857621
+      },
+      {
+        "ticker": "CAT",
+        "value": 8088836782
+      },
+      {
+        "ticker": "VCIT",
+        "value": 7802014435
       },
       {
         "ticker": "GS",
-        "value": 7043295916
+        "value": 6376322745
       },
       {
         "ticker": "LLY",
-        "value": 6073333633
-      },
-      {
-        "ticker": "AVGO",
-        "value": 5715990096
-      },
-      {
-        "ticker": "JPM",
-        "value": 5704514924
-      },
-      {
-        "ticker": "MS",
-        "value": 5471202923
-      },
-      {
-        "ticker": "C",
-        "value": 5102404623
+        "value": 6276033816
       },
       {
         "ticker": "MRK",
-        "value": 4949339962
+        "value": 6059344577
       },
       {
-        "ticker": "WMT",
-        "value": 4699516990
+        "ticker": "JPM",
+        "value": 5871990571
       },
       {
-        "ticker": "RTX",
-        "value": 4339553116
+        "ticker": "AVGO",
+        "value": 5437429435
       },
       {
-        "ticker": "FCX",
-        "value": 4208725507
+        "ticker": "XOM",
+        "value": 5197180970
       },
       {
-        "ticker": "GEV",
-        "value": 4181889801
-      },
-      {
-        "ticker": "CSCO",
-        "value": 3924658829
+        "ticker": "MS",
+        "value": 4999507358
       },
       {
         "ticker": "META",
-        "value": 3827005774
+        "value": 4994276301
       },
       {
-        "ticker": "UNH",
-        "value": 3774863715
+        "ticker": "C",
+        "value": 4813123114
       },
       {
-        "ticker": "HD",
-        "value": 3654018211
+        "ticker": "FCX",
+        "value": 4767786853
       },
       {
-        "ticker": "JNJ",
-        "value": 3379593434
+        "ticker": "GEV",
+        "value": 4677421867
+      },
+      {
+        "ticker": "TLT",
+        "value": 4606237181
+      },
+      {
+        "ticker": "CSCO",
+        "value": 4374793401
+      },
+      {
+        "ticker": "WMT",
+        "value": 4349516040
+      },
+      {
+        "ticker": "RTX",
+        "value": 4349015183
       }
     ],
     "0001445893": [
       {
         "ticker": "SPY",
-        "value": 200849019
-      },
-      {
-        "ticker": "AMZN",
-        "value": 161910559
-      },
-      {
-        "ticker": "MU",
-        "value": 159084248
-      },
-      {
-        "ticker": "SLV",
-        "value": 156708646
-      },
-      {
-        "ticker": "GS",
-        "value": 119809924
-      },
-      {
-        "ticker": "INTC",
-        "value": 104056744
-      },
-      {
-        "ticker": "ASML",
-        "value": 95942733
-      },
-      {
-        "ticker": "PLTR",
-        "value": 87249559
-      },
-      {
-        "ticker": "MELI",
-        "value": 66284777
-      },
-      {
-        "ticker": "BABA",
-        "value": 59243463
-      },
-      {
-        "ticker": "AAPL",
-        "value": 53801862
-      },
-      {
-        "ticker": "COIN",
-        "value": 52952649
-      },
-      {
-        "ticker": "CAT",
-        "value": 50729706
-      },
-      {
-        "ticker": "MA",
-        "value": 40312978
-      },
-      {
-        "ticker": "ORCL",
-        "value": 39642361
-      },
-      {
-        "ticker": "MSTR",
-        "value": 37563409
-      },
-      {
-        "ticker": "JPM",
-        "value": 26676413
-      },
-      {
-        "ticker": "XLE",
-        "value": 24220140
-      },
-      {
-        "ticker": "UNH",
-        "value": 21210846
-      },
-      {
-        "ticker": "BKNG",
-        "value": 19464164
-      },
-      {
-        "ticker": "C",
-        "value": 13109773
+        "value": 538053768
       },
       {
         "ticker": "TSM",
-        "value": 5405137
+        "value": 116456639
       },
       {
-        "ticker": "BAC",
-        "value": 4420053
+        "ticker": "AMZN",
+        "value": 101354967
+      },
+      {
+        "ticker": "AVGO",
+        "value": 96404816
+      },
+      {
+        "ticker": "GS",
+        "value": 96233178
+      },
+      {
+        "ticker": "AAPL",
+        "value": 96059286
       },
       {
         "ticker": "LLY",
-        "value": 1631225
+        "value": 92092653
+      },
+      {
+        "ticker": "NFLX",
+        "value": 58711743
+      },
+      {
+        "ticker": "HYG",
+        "value": 52726015
+      },
+      {
+        "ticker": "MELI",
+        "value": 51776388
+      },
+      {
+        "ticker": "XLE",
+        "value": 45797588
+      },
+      {
+        "ticker": "MSTR",
+        "value": 44090839
+      },
+      {
+        "ticker": "QQQ",
+        "value": 42696565
+      },
+      {
+        "ticker": "BABA",
+        "value": 41959420
+      },
+      {
+        "ticker": "JPM",
+        "value": 39295987
+      },
+      {
+        "ticker": "ADBE",
+        "value": 37344022
+      },
+      {
+        "ticker": "IBM",
+        "value": 36837615
+      },
+      {
+        "ticker": "BKNG",
+        "value": 35937783
+      },
+      {
+        "ticker": "WFC",
+        "value": 31448110
+      },
+      {
+        "ticker": "CRM",
+        "value": 29436843
+      },
+      {
+        "ticker": "MU",
+        "value": 29342715
+      },
+      {
+        "ticker": "BA",
+        "value": 27444422
+      },
+      {
+        "ticker": "MA",
+        "value": 22551263
+      },
+      {
+        "ticker": "META",
+        "value": 18174461
+      },
+      {
+        "ticker": "UNH",
+        "value": 16511625
       }
     ],
     "0000912938": [
       {
         "ticker": "NVDA",
-        "value": 13660451307
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 10524433101
-      },
-      {
-        "ticker": "AAPL",
-        "value": 8929188117
-      },
-      {
-        "ticker": "AMZN",
-        "value": 8849366281
+        "value": 15124637554
       },
       {
         "ticker": "MSFT",
-        "value": 8756244370
+        "value": 12275658239
+      },
+      {
+        "ticker": "GOOGL",
+        "value": 10041139023
+      },
+      {
+        "ticker": "AMZN",
+        "value": 8807317046
+      },
+      {
+        "ticker": "AAPL",
+        "value": 8685538217
       },
       {
         "ticker": "AVGO",
-        "value": 5459679444
+        "value": 5037962825
       },
       {
         "ticker": "TSM",
-        "value": 4728671524
-      },
-      {
-        "ticker": "KLAC",
-        "value": 4473694536
+        "value": 4449787448
       },
       {
         "ticker": "JPM",
-        "value": 4026741252
-      },
-      {
-        "ticker": "LIN",
-        "value": 3254734640
-      },
-      {
-        "ticker": "UBS",
-        "value": 3198086308
-      },
-      {
-        "ticker": "CI",
-        "value": 2895610431
+        "value": 3553705307
       },
       {
         "ticker": "MA",
-        "value": 2822752612
-      },
-      {
-        "ticker": "JNJ",
-        "value": 2703293314
-      },
-      {
-        "ticker": "MDT",
-        "value": 2606272456
-      },
-      {
-        "ticker": "AON",
-        "value": 2575299415
-      },
-      {
-        "ticker": "V",
-        "value": 2539934804
-      },
-      {
-        "ticker": "BDX",
-        "value": 2483123897
+        "value": 2895644934
       },
       {
         "ticker": "TMO",
-        "value": 2276759119
+        "value": 2851755823
       },
       {
-        "ticker": "WTW",
-        "value": 2256971395
+        "ticker": "WAT",
+        "value": 2818362655
       },
       {
-        "ticker": "RTX",
-        "value": 2243831039
-      },
-      {
-        "ticker": "ADI",
-        "value": 2153919421
-      },
-      {
-        "ticker": "SCHW",
-        "value": 2129335613
-      },
-      {
-        "ticker": "ETN",
-        "value": 2115435860
+        "ticker": "LIN",
+        "value": 2802457562
       },
       {
         "ticker": "META",
-        "value": 2066227674
+        "value": 2780329186
+      },
+      {
+        "ticker": "UBS",
+        "value": 2666905506
+      },
+      {
+        "ticker": "CI",
+        "value": 2666377106
+      },
+      {
+        "ticker": "FNV",
+        "value": 2654546969
+      },
+      {
+        "ticker": "MDT",
+        "value": 2555233164
+      },
+      {
+        "ticker": "BDX",
+        "value": 2386054242
+      },
+      {
+        "ticker": "V",
+        "value": 2324999526
+      },
+      {
+        "ticker": "KLAC",
+        "value": 2290843627
+      },
+      {
+        "ticker": "AEM",
+        "value": 2289176228
+      },
+      {
+        "ticker": "BSX",
+        "value": 2288428071
+      },
+      {
+        "ticker": "JNJ",
+        "value": 2131921074
+      },
+      {
+        "ticker": "WTW",
+        "value": 2115049476
+      },
+      {
+        "ticker": "BAC",
+        "value": 2096354369
       }
     ],
     "0000927971": [
       {
         "ticker": "NVDA",
-        "value": 10087603487
+        "value": 12377737855
+      },
+      {
+        "ticker": "RY",
+        "value": 11429263710
       },
       {
         "ticker": "AAPL",
-        "value": 7736471666
+        "value": 8699299479
       },
       {
         "ticker": "GOOGL",
-        "value": 6872640483
-      },
-      {
-        "ticker": "AMZN",
-        "value": 5567226260
+        "value": 7409655543
       },
       {
         "ticker": "MSFT",
-        "value": 5454219290
+        "value": 7339857615
       },
       {
-        "ticker": "BUR",
-        "value": 4906694663
+        "ticker": "TD",
+        "value": 7179622704
       },
       {
-        "ticker": "CM",
-        "value": 4894718800
-      },
-      {
-        "ticker": "SPY",
-        "value": 4814279745
-      },
-      {
-        "ticker": "AVGO",
-        "value": 4432738345
-      },
-      {
-        "ticker": "GOOG",
-        "value": 3719135944
-      },
-      {
-        "ticker": "ENB",
-        "value": 3331001219
+        "ticker": "AMZN",
+        "value": 6035325369
       },
       {
         "ticker": "META",
-        "value": 3093271656
+        "value": 5626649623
       },
       {
-        "ticker": "TSLA",
-        "value": 2953971612
+        "ticker": "SPY",
+        "value": 5076674105
+      },
+      {
+        "ticker": "BMO",
+        "value": 4895071901
+      },
+      {
+        "ticker": "CM",
+        "value": 4694686917
+      },
+      {
+        "ticker": "BNS",
+        "value": 4536514484
+      },
+      {
+        "ticker": "TEVA",
+        "value": 4528968078
+      },
+      {
+        "ticker": "AVGO",
+        "value": 3998892702
+      },
+      {
+        "ticker": "GOOG",
+        "value": 3690401204
+      },
+      {
+        "ticker": "CNQ",
+        "value": 3325969229
       },
       {
         "ticker": "AMD",
-        "value": 2885587355
+        "value": 2746410262
       },
       {
-        "ticker": "MU",
-        "value": 2532514515
+        "ticker": "ENB",
+        "value": 2740062921
       },
       {
-        "ticker": "TNCAF",
-        "value": 2465057480
-      },
-      {
-        "ticker": "SU",
-        "value": 2288649075
-      },
-      {
-        "ticker": "NFLX",
-        "value": 2204691654
-      },
-      {
-        "ticker": "LLY",
-        "value": 2068658744
-      },
-      {
-        "ticker": "JPM",
-        "value": 1902124060
+        "ticker": "TRP",
+        "value": 2723647606
       },
       {
         "ticker": "GDX",
-        "value": 1835881901
+        "value": 2667327890
       },
       {
-        "ticker": "AEM",
-        "value": 1800281961
+        "ticker": "SU",
+        "value": 2617922777
       },
       {
-        "ticker": "QQQ",
-        "value": 1769835852
+        "ticker": "MFC",
+        "value": 2470532702
       },
       {
-        "ticker": "V",
-        "value": 1740316721
+        "ticker": "TSLA",
+        "value": 2262616115
       },
       {
-        "ticker": "IVV",
-        "value": 1737684308
+        "ticker": "NFLX",
+        "value": 2200805406
+      },
+      {
+        "ticker": "SHOP",
+        "value": 2172866311
       }
     ],
     "0000831001": [
       {
         "ticker": "NVDA",
-        "value": 12265970726
+        "value": 12201159389
       },
       {
         "ticker": "AAPL",
-        "value": 7318683944
+        "value": 7845802764
       },
       {
         "ticker": "MSFT",
-        "value": 7106196638
-      },
-      {
-        "ticker": "MU",
-        "value": 6115854941
+        "value": 7650959746
       },
       {
         "ticker": "AMZN",
-        "value": 4549524102
-      },
-      {
-        "ticker": "AVGO",
-        "value": 4280761075
+        "value": 4349369934
       },
       {
         "ticker": "GOOGL",
-        "value": 4184749113
+        "value": 4142975422
       },
       {
-        "ticker": "AMD",
-        "value": 3706808203
+        "ticker": "MU",
+        "value": 3565605955
+      },
+      {
+        "ticker": "AVGO",
+        "value": 3342360639
       },
       {
         "ticker": "TSLA",
-        "value": 3321928242
+        "value": 3085016042
       },
       {
-        "ticker": "GOOG",
-        "value": 2602715048
+        "ticker": "AMD",
+        "value": 2959253189
       },
       {
         "ticker": "META",
-        "value": 2601475745
-      },
-      {
-        "ticker": "VOO",
-        "value": 2519019721
+        "value": 2888213064
       },
       {
         "ticker": "QQQ",
-        "value": 2226345156
+        "value": 2652075452
       },
       {
-        "ticker": "INTC",
-        "value": 2135186997
+        "ticker": "VOO",
+        "value": 2608493311
       },
       {
-        "ticker": "LRCX",
-        "value": 1824371995
+        "ticker": "GOOG",
+        "value": 2565081196
       },
       {
-        "ticker": "JPM",
-        "value": 1658596608
+        "ticker": "XBI",
+        "value": 2024242255
       },
       {
-        "ticker": "TSM",
-        "value": 1598745093
+        "ticker": "IWM",
+        "value": 1753500472
       },
       {
-        "ticker": "LLY",
-        "value": 1438180906
-      },
-      {
-        "ticker": "GEV",
-        "value": 1426825307
-      },
-      {
-        "ticker": "KLAC",
-        "value": 1398140636
-      },
-      {
-        "ticker": "TLT",
-        "value": 1396066533
-      },
-      {
-        "ticker": "CSCO",
-        "value": 1352412533
-      },
-      {
-        "ticker": "MRVL",
-        "value": 1321916182
+        "ticker": "SPY",
+        "value": 1714871416
       },
       {
         "ticker": "V",
-        "value": 1291277259
+        "value": 1570661237
+      },
+      {
+        "ticker": "INTC",
+        "value": 1498429703
+      },
+      {
+        "ticker": "JPM",
+        "value": 1456062072
+      },
+      {
+        "ticker": "LLY",
+        "value": 1347371940
       },
       {
         "ticker": "CAT",
-        "value": 1284199342
+        "value": 1233408268
+      },
+      {
+        "ticker": "GLD",
+        "value": 1213152795
+      },
+      {
+        "ticker": "CRM",
+        "value": 1110292735
+      },
+      {
+        "ticker": "LRCX",
+        "value": 1089007069
+      },
+      {
+        "ticker": "GS",
+        "value": 1069567063
       }
     ],
     "0001109448": [
       {
         "ticker": "NVDA",
-        "value": 16780915368
-      },
-      {
-        "ticker": "KLAC",
-        "value": 10999818539
+        "value": 21466121471
       },
       {
         "ticker": "AAPL",
-        "value": 10921455723
-      },
-      {
-        "ticker": "GOOG",
-        "value": 10518904050
+        "value": 13935743579
       },
       {
         "ticker": "MSFT",
-        "value": 9623849568
+        "value": 13595557424
+      },
+      {
+        "ticker": "GOOG",
+        "value": 12106812257
       },
       {
         "ticker": "AMZN",
-        "value": 7856449454
-      },
-      {
-        "ticker": "BKNG",
-        "value": 7761855440
-      },
-      {
-        "ticker": "AVGO",
-        "value": 7124299013
+        "value": 9282529570
       },
       {
         "ticker": "META",
-        "value": 6810079410
+        "value": 8157938999
+      },
+      {
+        "ticker": "AVGO",
+        "value": 7901572853
       },
       {
         "ticker": "V",
-        "value": 5321520639
+        "value": 6065481861
       },
       {
         "ticker": "LLY",
-        "value": 3919494082
-      },
-      {
-        "ticker": "IVV",
-        "value": 3686318129
+        "value": 4604389422
       },
       {
         "ticker": "GOOGL",
-        "value": 3372560329
+        "value": 4127497000
       },
       {
-        "ticker": "NFLX",
-        "value": 3371962520
+        "ticker": "IVV",
+        "value": 4073638096
       },
       {
-        "ticker": "COST",
-        "value": 2539900070
+        "ticker": "MU",
+        "value": 4028921677
+      },
+      {
+        "ticker": "AMD",
+        "value": 3324042646
       },
       {
         "ticker": "TSM",
-        "value": 2375688805
+        "value": 2990518238
       },
       {
         "ticker": "IXUS",
-        "value": 2234757417
+        "value": 2518208648
       },
       {
-        "ticker": "HD",
-        "value": 2170784178
+        "ticker": "TXN",
+        "value": 2488781791
       },
       {
         "ticker": "UNH",
-        "value": 2075268358
+        "value": 2411932419
       },
       {
-        "ticker": "MNST",
-        "value": 1960768759
-      },
-      {
-        "ticker": "BRK-B",
-        "value": 1736174186
-      },
-      {
-        "ticker": "RTX",
-        "value": 1697983346
-      },
-      {
-        "ticker": "JNJ",
-        "value": 1678634257
-      },
-      {
-        "ticker": "ISRG",
-        "value": 1674668799
+        "ticker": "AMAT",
+        "value": 2319754756
       },
       {
         "ticker": "ETN",
-        "value": 1653416489
+        "value": 2256827818
+      },
+      {
+        "ticker": "NFLX",
+        "value": 2243145352
+      },
+      {
+        "ticker": "COST",
+        "value": 2233401125
+      },
+      {
+        "ticker": "JNJ",
+        "value": 2176672038
+      },
+      {
+        "ticker": "BRK-B",
+        "value": 2134069188
+      },
+      {
+        "ticker": "ITOT",
+        "value": 1914149679
+      },
+      {
+        "ticker": "MRK",
+        "value": 1899690552
       }
     ],
     "0001067983": [
       {
         "ticker": "AAPL",
-        "value": 65950296923
+        "value": 75901188420
       },
       {
         "ticker": "AXP",
-        "value": 51282319275
+        "value": 46104813870
       },
       {
         "ticker": "KO",
-        "value": 32508000000
+        "value": 34432000000
       },
       {
         "ticker": "GOOGL",
-        "value": 28157599351
+        "value": 27110464741
       },
       {
         "ticker": "BAC",
-        "value": 27543790975
+        "value": 24812509222
       },
       {
         "ticker": "CVX",
-        "value": 13986141890
+        "value": 17230393553
+      },
+      {
+        "ticker": "OXY",
+        "value": 14656559963
+      },
+      {
+        "ticker": "MCO",
+        "value": 11203286284
       },
       {
         "ticker": "CB",
-        "value": 11670066615
+        "value": 11139546771
       },
       {
         "ticker": "GOOG",
-        "value": 9606489032
+        "value": 9264186660
       },
       {
         "ticker": "KHC",
-        "value": 7691494401
-      },
-      {
-        "ticker": "DVA",
-        "value": 6425268898
+        "value": 7398423065
       },
       {
         "ticker": "DAL",
-        "value": 5368591200
+        "value": 5378997000
+      },
+      {
+        "ticker": "DVA",
+        "value": 5019719296
+      },
+      {
+        "ticker": "SIRI",
+        "value": 3230008188
+      },
+      {
+        "ticker": "LEN",
+        "value": 2124149633
       },
       {
         "ticker": "KR",
-        "value": 2165670000
+        "value": 2051700000
       },
       {
-        "ticker": "LEN",
-        "value": 1186481443
+        "ticker": "VRSN",
+        "value": 1670101573
+      },
+      {
+        "ticker": "LLYVK",
+        "value": 1029599657
+      },
+      {
+        "ticker": "ALLY",
+        "value": 1015740001
+      },
+      {
+        "ticker": "NYT",
+        "value": 1000090000
+      },
+      {
+        "ticker": "BSP",
+        "value": 689379305
       },
       {
         "ticker": "LLYVA",
-        "value": 1118425787
-      },
-      {
-        "ticker": "LLYVA",
-        "value": 504941901
-      },
-      {
-        "ticker": "LPX",
-        "value": 445592617
+        "value": 471930689
       },
       {
         "ticker": "NUE",
-        "value": 413814258
+        "value": 369506390
       },
       {
-        "ticker": "NVR",
-        "value": 75710501
+        "ticker": "LPX",
+        "value": 365662388
       },
       {
-        "ticker": "LEN",
-        "value": 26445959
+        "ticker": "COF",
+        "value": 222030500
       }
     ],
     "0001166588": [
       {
-        "ticker": "MU",
-        "value": 9349718988
-      },
-      {
         "ticker": "NVDA",
-        "value": 6650302490
+        "value": 10010961935
       },
       {
         "ticker": "AMZN",
-        "value": 4009417448
+        "value": 6630302314
       },
       {
-        "ticker": "TSLA",
-        "value": 3800801951
-      },
-      {
-        "ticker": "GOOGL",
-        "value": 3536623577
-      },
-      {
-        "ticker": "AMD",
-        "value": 3404883716
-      },
-      {
-        "ticker": "AAPL",
-        "value": 3123959785
+        "ticker": "MU",
+        "value": 6367625931
       },
       {
         "ticker": "MSFT",
-        "value": 2730270278
+        "value": 4608409577
       },
       {
-        "ticker": "JPM",
-        "value": 2641637551
+        "ticker": "AAPL",
+        "value": 4006915622
       },
       {
-        "ticker": "GOOG",
-        "value": 2527999477
+        "ticker": "GOOGL",
+        "value": 3881622909
+      },
+      {
+        "ticker": "TSLA",
+        "value": 2939115470
       },
       {
         "ticker": "AVGO",
-        "value": 2395293863
+        "value": 2906963285
       },
       {
         "ticker": "SPY",
-        "value": 2382211982
-      },
-      {
-        "ticker": "SNDK",
-        "value": 2256686120
-      },
-      {
-        "ticker": "IWM",
-        "value": 2124590112
-      },
-      {
-        "ticker": "INTC",
-        "value": 1923790863
+        "value": 2792812833
       },
       {
         "ticker": "META",
-        "value": 1910632927
+        "value": 2413245302
       },
       {
-        "ticker": "EWY",
-        "value": 1629185815
+        "ticker": "AMD",
+        "value": 2331649218
       },
       {
-        "ticker": "UNH",
-        "value": 1526781892
+        "ticker": "JPM",
+        "value": 2313466400
       },
       {
-        "ticker": "CSCO",
-        "value": 1427559624
+        "ticker": "XBI",
+        "value": 2299586514
       },
       {
-        "ticker": "LRCX",
-        "value": 1243453435
+        "ticker": "GOOG",
+        "value": 2169198203
+      },
+      {
+        "ticker": "INTC",
+        "value": 1960210563
       },
       {
         "ticker": "TSM",
-        "value": 1181725952
+        "value": 1915945994
+      },
+      {
+        "ticker": "IWM",
+        "value": 1680098764
+      },
+      {
+        "ticker": "CSCO",
+        "value": 1410918118
       },
       {
         "ticker": "ORCL",
-        "value": 1160254376
+        "value": 1324551910
       },
       {
-        "ticker": "LLY",
-        "value": 1153247147
+        "ticker": "XLE",
+        "value": 1170265726
       },
       {
-        "ticker": "V",
-        "value": 1148323945
+        "ticker": "LRCX",
+        "value": 1044242621
       },
       {
-        "ticker": "SOXX",
-        "value": 1097883310
+        "ticker": "UNH",
+        "value": 1023578720
+      },
+      {
+        "ticker": "XOM",
+        "value": 965582079
+      },
+      {
+        "ticker": "ADI",
+        "value": 963391590
+      },
+      {
+        "ticker": "AMAT",
+        "value": 937996719
       }
     ]
   }

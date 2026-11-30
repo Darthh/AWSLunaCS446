@@ -488,13 +488,11 @@ export async function GET(request) {
   } catch (e) {
     // A manager that didn't file that quarter is a real, final answer, and
     // telling the reader to try again in a moment would be a lie.
-    // Two shapes of the same final answer: no filing for that quarter, or a
-    // filing that reported no holdings - Norges Bank's Q3 2024 is a single
-    // placeholder row at zero value. Either way there is no book to show and
-    // no amount of retrying will produce one.
+    // A public information table can also be empty when holdings were omitted
+    // under a request for confidential treatment.
     if (e instanceof NoFilingError) {
       return Response.json(
-        { error: "This manager reported no 13F holdings for that quarter." },
+        { error: "No public 13F holdings are available for this manager and quarter." },
         { status: 404 }
       );
     }

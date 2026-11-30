@@ -22,6 +22,7 @@ const { MANAGERS, ROSTERS, isKnownManager, managerByCik, minValueFor, isRoster }
 const { INSTITUTIONS } = await import("../lib/institutions.js");
 const { HEDGE_QUARTERS } = await import("../lib/hedgeFundQuarters.js");
 const { HEDGE_AGGREGATES } = await import("../lib/hedgeFundAggregates.js");
+const { HEDGE_TOP20 } = await import("../lib/hedgeFundTop20.js");
 
 // No firm on both lists. The institutions page this was drawn from carries
 // several trading firms that are already under Hedgefunds, and letting one
@@ -80,10 +81,23 @@ for (const [name, byQuarter] of Object.entries(HEDGE_QUARTERS.rosters)) {
   }
 }
 
-// The span the page offers: 14 quarters reaching Q1 2023.
-assert.equal(HEDGE_QUARTERS.quarters.length, 14);
+// Keep the full published history as new quarters are added.
+const quarters = [...new Set(HEDGE_QUARTERS.quarters)].sort().reverse();
 assert.equal(HEDGE_QUARTERS.quarters.at(-1), "2023-03-31");
-assert.deepEqual(HEDGE_QUARTERS.quarters, [...HEDGE_QUARTERS.quarters].sort().reverse());
+assert.deepEqual(HEDGE_QUARTERS.quarters, quarters);
+
+const latest = quarters[0];
+assert.equal(HEDGE_TOP20.asOf, latest);
+assert.deepEqual(HEDGE_TOP20.increased, HEDGE_AGGREGATES[latest].increased);
+assert.deepEqual(HEDGE_TOP20.mostOwned, HEDGE_AGGREGATES[latest].mostOwned);
+for (const [roster, byQuarter] of Object.entries(HEDGE_QUARTERS.rosters)) {
+  assert.deepEqual(Object.keys(byQuarter).sort().reverse(), quarters, `${roster}: missing quarter`);
+  assert.ok(byQuarter[latest].length, `${roster}: empty latest quarter`);
+  for (const { cik } of byQuarter[latest]) {
+    // A manager filing for confidential treatment can have an empty public book.
+    assert.ok(Array.isArray(HEDGE_TOP20.weights[cik]), `${roster} ${latest}: missing weights for ${cik}`);
+  }
+}
 
 // Every picker quarter has immutable aggregate boards. A request must never
 // fall through to the incremental EDGAR builder merely because it is old.

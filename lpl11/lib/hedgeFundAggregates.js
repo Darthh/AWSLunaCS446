@@ -1,6 +1,416 @@
 // Generated immutable Top 20 boards by reporting quarter.
+// Q3 2026 boards copied from FearGreedFlow's amendment-adjusted SEC 13F snapshot.
 // Rebuild with scripts/build-hedge-aggregate-history.mjs after each 13F deadline.
 export const HEDGE_AGGREGATES = {
+  "2026-09-30": {
+    "asOf": "2026-09-30",
+    "generated": "2026-11-24",
+    "funds": 56,
+    "increased": [
+      {
+        "ticker": "SPY",
+        "name": "STATE STR SPDR S&P 500 ETF T",
+        "value": 63087457603,
+        "added": 15988976231,
+        "funds": 28,
+        "adds": 15,
+        "reduces": 13,
+        "opened": 3
+      },
+      {
+        "ticker": "NVDA",
+        "name": "NVIDIA CORPORATION",
+        "value": 91981468022,
+        "added": 10859171356,
+        "funds": 44,
+        "adds": 24,
+        "reduces": 19,
+        "opened": 2
+      },
+      {
+        "ticker": "META",
+        "name": "META PLATFORMS INC",
+        "value": 38883498746,
+        "added": 9080496992,
+        "funds": 47,
+        "adds": 25,
+        "reduces": 22,
+        "opened": 3
+      },
+      {
+        "ticker": "INTC",
+        "name": "INTEL CORP",
+        "value": 19972566363,
+        "added": 8148923554,
+        "funds": 44,
+        "adds": 34,
+        "reduces": 10,
+        "opened": 3
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MICROSOFT CORP",
+        "value": 71235769366,
+        "added": 7729564360,
+        "funds": 43,
+        "adds": 18,
+        "reduces": 24,
+        "opened": 2
+      },
+      {
+        "ticker": "MU",
+        "name": "MICRON TECHNOLOGY INC",
+        "value": 33370680977,
+        "added": 7365507455,
+        "funds": 40,
+        "adds": 22,
+        "reduces": 18,
+        "opened": 3
+      },
+      {
+        "ticker": "AMZN",
+        "name": "AMAZON COM INC",
+        "value": 66448383624,
+        "added": 6007696266,
+        "funds": 49,
+        "adds": 18,
+        "reduces": 31,
+        "opened": 2
+      },
+      {
+        "ticker": "AVGO",
+        "name": "BROADCOM INC",
+        "value": 24784073969,
+        "added": 5373021711,
+        "funds": 42,
+        "adds": 25,
+        "reduces": 16,
+        "opened": 2
+      },
+      {
+        "ticker": "GOOG",
+        "name": "ALPHABET INC",
+        "value": 29627408260,
+        "added": 4868712101,
+        "funds": 36,
+        "adds": 18,
+        "reduces": 15,
+        "opened": 4
+      },
+      {
+        "ticker": "QQQ",
+        "name": "INVESCO QQQ TR",
+        "value": 14432803464,
+        "added": 4722401818,
+        "funds": 22,
+        "adds": 18,
+        "reduces": 4,
+        "opened": 3
+      },
+      {
+        "ticker": "VOO",
+        "name": "VANGUARD INDEX FDS",
+        "value": 7782906319,
+        "added": 4592263151,
+        "funds": 18,
+        "adds": 10,
+        "reduces": 8,
+        "opened": 3
+      },
+      {
+        "ticker": "TSLA",
+        "name": "TESLA INC",
+        "value": 16324683871,
+        "added": 4454061445,
+        "funds": 34,
+        "adds": 19,
+        "reduces": 13,
+        "opened": 5
+      },
+      {
+        "ticker": "SHOP",
+        "name": "SHOPIFY INC",
+        "value": 7261882328,
+        "added": 4442309766,
+        "funds": 32,
+        "adds": 21,
+        "reduces": 11,
+        "opened": 9
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "ALPHABET INC",
+        "value": 37164207185,
+        "added": 4107693379,
+        "funds": 44,
+        "adds": 21,
+        "reduces": 21,
+        "opened": 4
+      },
+      {
+        "ticker": "MA",
+        "name": "MASTERCARD INCORPORATED",
+        "value": 15561498953,
+        "added": 4007101596,
+        "funds": 37,
+        "adds": 21,
+        "reduces": 14,
+        "opened": 6
+      },
+      {
+        "ticker": "SOXX",
+        "name": "ISHARES TR",
+        "value": 5316850005,
+        "added": 3964405130,
+        "funds": 22,
+        "adds": 15,
+        "reduces": 6,
+        "opened": 8
+      },
+      {
+        "ticker": "TSM",
+        "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+        "value": 24795148713,
+        "added": 3854651747,
+        "funds": 41,
+        "adds": 22,
+        "reduces": 18,
+        "opened": 1
+      },
+      {
+        "ticker": "SKHY",
+        "name": "SK HYNIX INC",
+        "value": 3836612659,
+        "added": 3836612659,
+        "funds": 28,
+        "adds": 28,
+        "reduces": 0,
+        "opened": 28
+      },
+      {
+        "ticker": "PG",
+        "name": "PROCTER & GAMBLE CO",
+        "value": 8147289703,
+        "added": 3504068102,
+        "funds": 31,
+        "adds": 21,
+        "reduces": 10,
+        "opened": 5
+      },
+      {
+        "ticker": "AMAT",
+        "name": "APPLIED MATLS INC",
+        "value": 11064067180,
+        "added": 3320500792,
+        "funds": 34,
+        "adds": 23,
+        "reduces": 11,
+        "opened": 3
+      }
+    ],
+    "mostOwned": [
+      {
+        "ticker": "NVDA",
+        "name": "NVIDIA CORPORATION",
+        "value": 91981468022,
+        "added": 10859171356,
+        "funds": 44,
+        "adds": 24,
+        "reduces": 19,
+        "opened": 2
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MICROSOFT CORP",
+        "value": 71235769366,
+        "added": 7729564360,
+        "funds": 43,
+        "adds": 18,
+        "reduces": 24,
+        "opened": 2
+      },
+      {
+        "ticker": "AMZN",
+        "name": "AMAZON COM INC",
+        "value": 66448383624,
+        "added": 6007696266,
+        "funds": 49,
+        "adds": 18,
+        "reduces": 31,
+        "opened": 2
+      },
+      {
+        "ticker": "IVV",
+        "name": "ISHARES TR",
+        "value": 63816767390,
+        "added": 742769355,
+        "funds": 25,
+        "adds": 8,
+        "reduces": 17,
+        "opened": 1
+      },
+      {
+        "ticker": "SPY",
+        "name": "STATE STR SPDR S&P 500 ETF T",
+        "value": 63087457603,
+        "added": 15988976231,
+        "funds": 28,
+        "adds": 15,
+        "reduces": 13,
+        "opened": 3
+      },
+      {
+        "ticker": "AAPL",
+        "name": "APPLE INC",
+        "value": 54320528777,
+        "added": 2645991383,
+        "funds": 33,
+        "adds": 10,
+        "reduces": 23,
+        "opened": 1
+      },
+      {
+        "ticker": "META",
+        "name": "META PLATFORMS INC",
+        "value": 38883498746,
+        "added": 9080496992,
+        "funds": 47,
+        "adds": 25,
+        "reduces": 22,
+        "opened": 3
+      },
+      {
+        "ticker": "GOOGL",
+        "name": "ALPHABET INC",
+        "value": 37164207185,
+        "added": 4107693379,
+        "funds": 44,
+        "adds": 21,
+        "reduces": 21,
+        "opened": 4
+      },
+      {
+        "ticker": "MU",
+        "name": "MICRON TECHNOLOGY INC",
+        "value": 33370680977,
+        "added": 7365507455,
+        "funds": 40,
+        "adds": 22,
+        "reduces": 18,
+        "opened": 3
+      },
+      {
+        "ticker": "GOOG",
+        "name": "ALPHABET INC",
+        "value": 29627408260,
+        "added": 4868712101,
+        "funds": 36,
+        "adds": 18,
+        "reduces": 15,
+        "opened": 4
+      },
+      {
+        "ticker": "V",
+        "name": "VISA INC",
+        "value": 25609128364,
+        "added": 2416665207,
+        "funds": 34,
+        "adds": 14,
+        "reduces": 18,
+        "opened": 3
+      },
+      {
+        "ticker": "TSM",
+        "name": "TAIWAN SEMICONDUCTOR MANUFAC",
+        "value": 24795148713,
+        "added": 3854651747,
+        "funds": 41,
+        "adds": 22,
+        "reduces": 18,
+        "opened": 1
+      },
+      {
+        "ticker": "AVGO",
+        "name": "BROADCOM INC",
+        "value": 24784073969,
+        "added": 5373021711,
+        "funds": 42,
+        "adds": 25,
+        "reduces": 16,
+        "opened": 2
+      },
+      {
+        "ticker": "GE",
+        "name": "GE AEROSPACE",
+        "value": 20711258440,
+        "added": 1252531014,
+        "funds": 29,
+        "adds": 19,
+        "reduces": 10,
+        "opened": 5
+      },
+      {
+        "ticker": "INTC",
+        "name": "INTEL CORP",
+        "value": 19972566363,
+        "added": 8148923554,
+        "funds": 44,
+        "adds": 34,
+        "reduces": 10,
+        "opened": 3
+      },
+      {
+        "ticker": "AMD",
+        "name": "ADVANCED MICRO DEVICES INC",
+        "value": 16513926884,
+        "added": 1982117178,
+        "funds": 34,
+        "adds": 13,
+        "reduces": 20,
+        "opened": 0
+      },
+      {
+        "ticker": "TSLA",
+        "name": "TESLA INC",
+        "value": 16324683871,
+        "added": 4454061445,
+        "funds": 34,
+        "adds": 19,
+        "reduces": 13,
+        "opened": 5
+      },
+      {
+        "ticker": "LRCX",
+        "name": "LAM RESEARCH CORP",
+        "value": 15881678291,
+        "added": 1897565713,
+        "funds": 33,
+        "adds": 20,
+        "reduces": 13,
+        "opened": 0
+      },
+      {
+        "ticker": "MA",
+        "name": "MASTERCARD INCORPORATED",
+        "value": 15561498953,
+        "added": 4007101596,
+        "funds": 37,
+        "adds": 21,
+        "reduces": 14,
+        "opened": 6
+      },
+      {
+        "ticker": "JPM",
+        "name": "JPMORGAN CHASE & CO",
+        "value": 15544605981,
+        "added": 1665635598,
+        "funds": 32,
+        "adds": 19,
+        "reduces": 12,
+        "opened": 4
+      }
+    ]
+  },
   "2026-06-30": {
     "asOf": "2026-06-30",
     "generated": "2026-08-30",

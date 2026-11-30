@@ -1,14 +1,9 @@
-// Generated 2026-09-01 from SEC 13F filings by
-// scripts/build-hedge-quarters.mjs. Don't edit by hand - see that file, and
-// rerun it after the next filing deadline.
-//
-// Every quarter's list as it stood at that quarter, for both rosters. Building
-// these live is two EDGAR reads per manager per quarter; a filed 13F never
-// changes, so they are read once and served from here. An empty `quarters`
-// sends the API back to building the list live.
+// Q3 2026 list copied from FearGreedFlow and checked against SEC EDGAR cover pages.
+// Rebuild with scripts/build-hedge-quarters.mjs after a filing deadline.
 export const HEDGE_QUARTERS = {
-  "generated": "2026-09-01",
+  "generated": "2026-11-29",
   "quarters": [
+    "2026-09-30",
     "2026-06-30",
     "2026-03-31",
     "2025-12-31",
@@ -26,6 +21,548 @@ export const HEDGE_QUARTERS = {
   ],
   "rosters": {
     "hedgefunds": {
+      "2026-09-30": [
+        {
+          "cik": "0001446194",
+          "name": "SUSQUEHANNA INTERNATIONAL GROUP, LLP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 1256605740316,
+          "positions": 15637,
+          "yoy": 43.620569078505234,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001595888",
+          "name": "JANE STREET GROUP, LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 1194275249469,
+          "positions": 14764,
+          "yoy": 81.74524744834339,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001423053",
+          "name": "CITADEL ADVISORS LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 899604780240,
+          "positions": 16527,
+          "yoy": 36.895080707941915,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000354204",
+          "name": "DIMENSIONAL FUND ADVISORS LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-04",
+          "totalValue": 550809593184,
+          "positions": 13804,
+          "yoy": 18.198069056835212,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001452861",
+          "name": "IMC-Chicago, LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-05",
+          "totalValue": 483407087400,
+          "positions": 6844,
+          "yoy": 75.75592966761751,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001859606",
+          "name": "Optiver Holding B.V.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 387246897240,
+          "positions": 1838,
+          "yoy": 54.52240893912321,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001167557",
+          "name": "AQR CAPITAL MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 337406348561,
+          "positions": 25388,
+          "yoy": 116.2868552938634,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001273087",
+          "name": "MILLENNIUM MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 302248162268,
+          "positions": 6103,
+          "yoy": 29.004630778198816,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001164508",
+          "name": "ARROWSTREET CAPITAL, LIMITED PARTNERSHIP",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 233546595900,
+          "positions": 1786,
+          "yoy": 47.26358798081755,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001009207",
+          "name": "D. E. Shaw & Co., Inc.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 208992908553,
+          "positions": 6478,
+          "yoy": 17.967008594582705,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001488542",
+          "name": "SIMPLEX TRADING, LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-04",
+          "totalValue": 183823872854,
+          "positions": 10469,
+          "yoy": null,
+          "yoyPriorPeriod": null
+        },
+        {
+          "cik": "0001632341",
+          "name": "Belvedere Trading LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-05",
+          "totalValue": 170773880165,
+          "positions": 1060,
+          "yoy": 96.62395624383213,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001179392",
+          "name": "TWO SIGMA INVESTMENTS, LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 141912496371,
+          "positions": 4830,
+          "yoy": 111.2611716012575,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001729829",
+          "name": "Qube Research & Technologies Ltd",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 122988546245,
+          "positions": 3627,
+          "yoy": 27.07643463965462,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001318757",
+          "name": "MARSHALL WACE, LLP",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 114305358463,
+          "positions": 6720,
+          "yoy": 15.929024975121584,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001758720",
+          "name": "Walleye Capital LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 108543289295,
+          "positions": 5915,
+          "yoy": 307.2479983203227,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001642575",
+          "name": "Squarepoint Ops LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-09",
+          "totalValue": 90818308090,
+          "positions": 4353,
+          "yoy": -8.759489332784783,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001603466",
+          "name": "Point72 Asset Management, L.P.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 90042211133,
+          "positions": 3856,
+          "yoy": 50.67951593638558,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000923093",
+          "name": "TUDOR INVESTMENT CORP ET AL",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 76623373608,
+          "positions": 3509,
+          "yoy": 30.00424257631079,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001037389",
+          "name": "RENAISSANCE TECHNOLOGIES LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 73424247652,
+          "positions": 3151,
+          "yoy": -3.074372305755076,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000932540",
+          "name": "GROUP ONE TRADING LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-10",
+          "totalValue": 73342832951,
+          "positions": 8058,
+          "yoy": 28.95109433054925,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001165408",
+          "name": "ADAGE CAPITAL PARTNERS GP, L.L.C.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 71420547041,
+          "positions": 1054,
+          "yoy": 13.117679980666509,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001637460",
+          "name": "Man Group plc",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 67757232209,
+          "positions": 3821,
+          "yoy": 17.822488591366188,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001389958",
+          "name": "PEAK6 LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 54841102517,
+          "positions": 2603,
+          "yoy": -19.66398909694595,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001135730",
+          "name": "COATUE MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 54495247703,
+          "positions": 263,
+          "yoy": 33.604541925586226,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001517857",
+          "name": "Soroban Capital Partners LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 52297911495,
+          "positions": 29,
+          "yoy": 294.3916694110711,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001647251",
+          "name": "TCI FUND MANAGEMENT LTD",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 49583884496,
+          "positions": 12,
+          "yoy": -5.912126072845016,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001700574",
+          "name": "Holocene Advisors, LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 42307593016,
+          "positions": 767,
+          "yoy": -3.602686126883139,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001453072",
+          "name": "Alyeska Investment Group, L.P.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 38416916187,
+          "positions": 581,
+          "yoy": 16.22586259145704,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001784547",
+          "name": "Woodline Partners LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 33232847777,
+          "positions": 1029,
+          "yoy": 56.429681375880094,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001393825",
+          "name": "Hudson Bay Capital Management LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 32971603545,
+          "positions": 1531,
+          "yoy": 9.587552200069183,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001103804",
+          "name": "VIKING GLOBAL INVESTORS LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 32703894076,
+          "positions": 79,
+          "yoy": -15.065739545031159,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001557017",
+          "name": "Capula Management Ltd",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 32345587291,
+          "positions": 1985,
+          "yoy": 61.032243611530234,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001791786",
+          "name": "Elliott Investment Management L.P.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 28637999237,
+          "positions": 39,
+          "yoy": 26.041101443476943,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001665241",
+          "name": "Schonfeld Strategic Advisors LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 26717234541,
+          "positions": 2757,
+          "yoy": 51.819598986708826,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001020066",
+          "name": "SANDS CAPITAL MANAGEMENT, LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 24794399522,
+          "positions": 68,
+          "yoy": -31.59826660868344,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000909661",
+          "name": "FARALLON CAPITAL MANAGEMENT, L.L.C.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 23212840535,
+          "positions": 116,
+          "yoy": -4.9750273614279745,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001350694",
+          "name": "Bridgewater Associates, LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 22985792515,
+          "positions": 974,
+          "yoy": -9.957367379123621,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001167483",
+          "name": "TIGER GLOBAL MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 20173101170,
+          "positions": 45,
+          "yoy": -37.65990596991976,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001736225",
+          "name": "ExodusPoint Capital Management, LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 18964834965,
+          "positions": 1606,
+          "yoy": 93.77910325499928,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001454027",
+          "name": "Verition Fund Management LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 17991554442,
+          "positions": 2057,
+          "yoy": -25.742434099251604,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001592643",
+          "name": "Select Equity Group, L.P.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 16689067053,
+          "positions": 142,
+          "yoy": -31.24270416449244,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001666335",
+          "name": "Rokos Capital Management LLP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 16449441394,
+          "positions": 148,
+          "yoy": -29.31057658073966,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001061165",
+          "name": "LONE PINE CAPITAL LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 15329467248,
+          "positions": 31,
+          "yoy": 11.54421674476418,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001279891",
+          "name": "WOLVERINE ASSET MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-02",
+          "totalValue": 14856724584,
+          "positions": 1734,
+          "yoy": 9.875322461354507,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001512857",
+          "name": "Brevan Howard Capital Management LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 13596884236,
+          "positions": 2118,
+          "yoy": -39.30711215364593,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000934639",
+          "name": "MAVERICK CAPITAL LTD",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 12820348682,
+          "positions": 502,
+          "yoy": 71.35299552066355,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0002007591",
+          "name": "Freestone Grove Partners LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 11727975592,
+          "positions": 620,
+          "yoy": -12.41069947609566,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001387322",
+          "name": "Whale Rock Capital Management LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 11449943528,
+          "positions": 40,
+          "yoy": 34.832992668187764,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000921669",
+          "name": "ICAHN CARL C",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 9428081917,
+          "positions": 16,
+          "yoy": 3.133835532815447,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001029160",
+          "name": "SOROS FUND MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 8508315961,
+          "positions": 263,
+          "yoy": 21.188325250701716,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001656456",
+          "name": "APPALOOSA LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 7559628593,
+          "positions": 24,
+          "yoy": 2.3842006180306607,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001040273",
+          "name": "Third Point LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 4589115363,
+          "positions": 39,
+          "yoy": -48.9476226248318,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001535472",
+          "name": "Corvex Management LP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 3291331563,
+          "positions": 28,
+          "yoy": 9.1523782102888,
+          "yoyPriorPeriod": "2025-09-30"
+        }
+      ],
       "2026-06-30": [
         {
           "cik": "0001446194",
@@ -7236,6 +7773,428 @@ export const HEDGE_QUARTERS = {
       ]
     },
     "institutions": {
+      "2026-09-30": [
+        {
+          "cik": "0002012383",
+          "name": "BlackRock, Inc.",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 6791591104981,
+          "positions": 50911,
+          "yoy": 18.895107405669513,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0002100119",
+          "name": "VANGUARD CAPITAL MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 4762563346699,
+          "positions": 4072,
+          "yoy": null,
+          "yoyPriorPeriod": null
+        },
+        {
+          "cik": "0000093751",
+          "name": "STATE STREET CORP",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 3435560457924,
+          "positions": 4310,
+          "yoy": 19.13264874009038,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000315066",
+          "name": "FMR LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-10",
+          "totalValue": 2318343172144,
+          "positions": 14644,
+          "yoy": 20.543408871235265,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0002100121",
+          "name": "VANGUARD PORTFOLIO MANAGEMENT LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 2213841210442,
+          "positions": 3126,
+          "yoy": null,
+          "yoyPriorPeriod": null
+        },
+        {
+          "cik": "0000895421",
+          "name": "MORGAN STANLEY",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 1955925983190,
+          "positions": 45241,
+          "yoy": 18.421134308138186,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001214717",
+          "name": "GEODE CAPITAL MANAGEMENT, LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-06",
+          "totalValue": 1924364235538,
+          "positions": 8379,
+          "yoy": 22.759716266369075,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000019617",
+          "name": "JPMORGAN CHASE & CO",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 1842872896476,
+          "positions": 35990,
+          "yoy": 10.413082664275013,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000070858",
+          "name": "BANK OF AMERICA CORP /DE/",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 1558895556322,
+          "positions": 18416,
+          "yoy": 5.727495676504403,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000914208",
+          "name": "Invesco Ltd.",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 1274368362963,
+          "positions": 24348,
+          "yoy": 100.77540394563871,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000886982",
+          "name": "GOLDMAN SACHS GROUP INC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 1166985800775,
+          "positions": 14139,
+          "yoy": 42.77168483661594,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001374170",
+          "name": "NORGES BANK",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 1011453007122,
+          "positions": 1490,
+          "yoy": 16.244949420985872,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000073124",
+          "name": "NORTHERN TRUST CORP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 859862510550,
+          "positions": 19578,
+          "yoy": 9.998026612739256,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001422849",
+          "name": "Capital World Investors",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 824390559131,
+          "positions": 648,
+          "yoy": 12.615187315427265,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000884546",
+          "name": "CHARLES SCHWAB INVESTMENT MANAGEMENT INC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 774392476212,
+          "positions": 5064,
+          "yoy": 23.621474102931504,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001610520",
+          "name": "UBS Group AG",
+          "period": "2026-09-30",
+          "filed": "2026-11-10",
+          "totalValue": 765034091592,
+          "positions": 24277,
+          "yoy": 19.842445292583747,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001422848",
+          "name": "Capital Research Global Investors",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 704405897890,
+          "positions": 424,
+          "yoy": 32.16667858263727,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001000275",
+          "name": "ROYAL BANK OF CANADA",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 663812905000,
+          "positions": 27032,
+          "yoy": 8.77812416587785,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000861177",
+          "name": "UBS AM, a distinct business unit of UBS ASSET MANAGEMENT AMERICAS LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 660746695989,
+          "positions": 20291,
+          "yoy": 43.47715544165596,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000072971",
+          "name": "WELLS FARGO & COMPANY/MN",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 643727171039,
+          "positions": 18617,
+          "yoy": 22.381567879637014,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001390777",
+          "name": "Bank of New York Mellon Corp",
+          "period": "2026-09-30",
+          "filed": "2026-11-05",
+          "totalValue": 608486273647,
+          "positions": 34105,
+          "yoy": 9.158090000410647,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000902219",
+          "name": "WELLINGTON MANAGEMENT GROUP LLP",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 560335610260,
+          "positions": 7435,
+          "yoy": -1.9215204646777506,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000312069",
+          "name": "BARCLAYS PLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-06",
+          "totalValue": 500172000641,
+          "positions": 10915,
+          "yoy": 8.443500792795401,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001330387",
+          "name": "Amundi",
+          "period": "2026-09-30",
+          "filed": "2026-11-06",
+          "totalValue": 496122143779,
+          "positions": 5639,
+          "yoy": 59.45265236441914,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000820027",
+          "name": "AMERIPRISE FINANCIAL INC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 493129463971,
+          "positions": 11760,
+          "yoy": 13.262365016099714,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000764068",
+          "name": "Legal & General Group Plc",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 485465201671,
+          "positions": 8131,
+          "yoy": 8.906703040948708,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001562230",
+          "name": "Capital International Investors",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 483048266025,
+          "positions": 491,
+          "yoy": -22.01361881309372,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000038777",
+          "name": "FRANKLIN TEMPLETON INC",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 473567641578,
+          "positions": 14954,
+          "yoy": 18.090820729195997,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001403438",
+          "name": "LPL Financial LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-06",
+          "totalValue": 467881446670,
+          "positions": 6298,
+          "yoy": 36.364353253684044,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001407543",
+          "name": "ENVESTNET ASSET MANAGEMENT INC",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 464268725723,
+          "positions": 4963,
+          "yoy": 33.588535620738895,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000933478",
+          "name": "VANGUARD FIDUCIARY TRUST CO",
+          "period": "2026-09-30",
+          "filed": "2026-11-13",
+          "totalValue": 462965210897,
+          "positions": 4081,
+          "yoy": null,
+          "yoyPriorPeriod": null
+        },
+        {
+          "cik": "0001871926",
+          "name": "Nuveen, LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-10",
+          "totalValue": 420451547796,
+          "positions": 10073,
+          "yoy": 10.974631446618947,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000720005",
+          "name": "RAYMOND JAMES FINANCIAL INC",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 375162013193,
+          "positions": 13666,
+          "yoy": 20.59199284356577,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000948046",
+          "name": "DEUTSCHE BANK AG\\",
+          "period": "2026-09-30",
+          "filed": "2026-11-06",
+          "totalValue": 362350478790,
+          "positions": 14680,
+          "yoy": 21.41490999534863,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001445893",
+          "name": "CTC LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 357240506776,
+          "positions": 144,
+          "yoy": 79.01824433564106,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000850529",
+          "name": "Fisher Asset Management, LLC",
+          "period": "2026-09-30",
+          "filed": "2026-11-06",
+          "totalValue": 348264167857,
+          "positions": 1060,
+          "yoy": 26.05096699832416,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001109448",
+          "name": "ALLIANCEBERNSTEIN L.P.",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 320816661269,
+          "positions": 3344,
+          "yoy": 1.0263978624015837,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000927971",
+          "name": "BANK OF MONTREAL /CAN/",
+          "period": "2026-09-30",
+          "filed": "2026-11-09",
+          "totalValue": 312672428206,
+          "positions": 14866,
+          "yoy": 19.93870802560722,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000831001",
+          "name": "CITIGROUP INC",
+          "period": "2026-09-30",
+          "filed": "2026-11-04",
+          "totalValue": 308299622766,
+          "positions": 12011,
+          "yoy": 37.44636247383454,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001067983",
+          "name": "Berkshire Hathaway Inc",
+          "period": "2026-09-30",
+          "filed": "2026-11-16",
+          "totalValue": 304196581325,
+          "positions": 89,
+          "yoy": 13.788747468220519,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0000912938",
+          "name": "MASSACHUSETTS FINANCIAL SERVICES CO /MA/",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 296370265943,
+          "positions": 4265,
+          "yoy": -8.18691285873386,
+          "yoyPriorPeriod": "2025-09-30"
+        },
+        {
+          "cik": "0001166588",
+          "name": "BNP PARIBAS FINANCIAL MARKETS",
+          "period": "2026-09-30",
+          "filed": "2026-11-12",
+          "totalValue": 293761491524,
+          "positions": 20033,
+          "yoy": 56.86341143459165,
+          "yoyPriorPeriod": "2025-09-30"
+        }
+      ],
       "2026-06-30": [
         {
           "cik": "0002012383",
