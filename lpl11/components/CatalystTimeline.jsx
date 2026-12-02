@@ -84,11 +84,13 @@ export default function CatalystTimeline({ symbol, name, points, fallback }) {
           {sources.map((source, index) => (
             <a className="catalyst-news-card" href={source.url} target="_blank" rel="noopener noreferrer" key={source.url}>
               <div className="catalyst-news-image">
+                {/* The publisher's icon sits underneath; the article picture covers it when there is one and it loads. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="catalyst-news-icon" src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(source.domain)}&sz=128`} alt="" loading="lazy" referrerPolicy="no-referrer" onError={dropBrokenImage} />
                 {source.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={source.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={dropBrokenImage} />
                 ) : null}
-                <span>{source.domain.slice(0, 1).toUpperCase()}</span>
                 <i>{String(index + 1).padStart(2, "0")}</i>
               </div>
               <div className="catalyst-news-body">

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { BedrockAgentCoreClient, InvokeWebSearchCommand } from "@aws-sdk/client-bedrock-agentcore";
 import { DynamoDBClient, UpdateItemCommand } from "@aws-sdk/client-dynamodb";
-import { searchAgentCore, stockNewsSources } from "./agentCoreWebSearch.mjs";
+import { pageImage, searchAgentCore, stockNewsSources } from "./agentCoreWebSearch.mjs";
 import { reserveClassChat, reserveClassWebSearch } from "./classChatBudget.mjs";
 
 test("AgentCore search makes one bounded request and keeps valid evidence links", async (t) => {
@@ -49,6 +49,15 @@ test("stock news keeps dated stories and drops quote pages and SEC filings", asy
     excerpt: "Story",
     image: null,
   }]);
+});
+
+test("article preview picture comes from og:image or twitter:image and must be https", () => {
+  const page = "https://news.example.com/story/1";
+  assert.equal(pageImage(`<meta content='/img/a.jpg?w=1&amp;h=2' property="og:image">`, page), "https://news.example.com/img/a.jpg?w=1&h=2");
+  assert.equal(pageImage(`<meta name="twitter:image" content="https://cdn.example.com/t.png">`, page), "https://cdn.example.com/t.png");
+  assert.equal(pageImage(`<meta property="og:image" content="http://cdn.example.com/a.jpg"><meta name="twitter:image" content="https://cdn.example.com/b.jpg">`, page), "https://cdn.example.com/b.jpg");
+  assert.equal(pageImage(`<meta property="og:image" content="javascript:alert(1)">`, page), null);
+  assert.equal(pageImage(`<meta property="og:title" content="No picture">`, page), null);
 });
 
 test("class web search keeps its own atomic 30-attempt budget and fails closed on store errors", async (t) => {

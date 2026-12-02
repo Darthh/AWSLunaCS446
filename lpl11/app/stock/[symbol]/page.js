@@ -84,9 +84,6 @@ const MAX_COMPARE = 2;
 // renders and doesn't re-trigger the fetch effect.
 const NO_COMPARE = [];
 
-// Three years of quarters in the Earnings History card before "Show more".
-const HISTORY_QUARTERS = 12;
-
 const NO_TECHNICALS = { ...Object.fromEntries(MA_LINES.map((ma) => [ma.key, false])), rsi: false };
 // Only the daily ranges can be padded with prior sessions; on 1D and 5D the
 // candles are minutes, so an average is over minutes and starts in-range.
@@ -317,9 +314,6 @@ function StockDetail({ symbol }) {
   // Which candle the cursor is over on the price chart, for the HTML tooltip.
   const [chartHover, setChartHover] = useState(null);
   const [descOpen, setDescOpen] = useState(false);
-  const [historyTab, setHistoryTab] = useState("eps");
-  // Earnings History opens on 3 years and expands to everything the feeds have.
-  const [historyOpen, setHistoryOpen] = useState(false);
   const [epsMode, setEpsMode] = useState("normalized");
   const [revMode, setRevMode] = useState("quarterly");
   // Index of the EPS quarter under the cursor, so the card header can echo it.
@@ -1053,7 +1047,7 @@ function StockDetail({ symbol }) {
     };
   }, [view, range]);
 
-  // ----- Earnings Trends: EPS estimate vs actual (7 reported + 1 est) -----
+  // ----- Earnings Trends: EPS estimate vs actual (9 reported + 1 est) -----
   // What each quarter was expected to earn is drawn on both bases, as the same
   // grey ring behind the filled dot.
   //
@@ -1126,7 +1120,7 @@ function StockDetail({ symbol }) {
         dragMeasure: { series: [{ datasetIndex: 1, format: (v) => `$${v.toFixed(2)}` }] },
       },
       scales: {
-        x: { grid: { display: false }, ticks: { color: NEUTRAL, maxRotation: 0, autoSkip: false, font: { size: 10 } } },
+        x: { grid: { display: false }, ticks: { color: NEUTRAL, maxRotation: 0, font: { size: 10 } } },
         y: { grid: { color: "rgba(139,147,163,0.12)" }, ticks: { color: NEUTRAL, maxTicksLimit: 6 } },
       },
     }),
@@ -1186,161 +1180,6 @@ function StockDetail({ symbol }) {
     }),
     []
   );
-
-  // ----- Earnings History: 3 years of quarters, expandable to the full run -----
-  const sideHistory = useMemo(() => {
-    const all = profile?.earningsHistory ?? [];
-    if (!all.length) return null;
-
-    const reported = all.filter((r) => !r.upcoming);
-    const upcoming = all.filter((r) => r.upcoming);
-    const hasMore = reported.length > HISTORY_QUARTERS;
-    const shown = historyOpen ? all : [...reported.slice(-HISTORY_QUARTERS), ...upcoming];
-    // Points get cramped once the sidebar holds a full five years.
-    const radius = shown.length > 15 ? 4 : 5;
-
-    // The axis spans exactly the values on screen. Anything wider leaves the
-    // series stranded in a band of empty chart - a company that grew from a
-    // loss to $25 a share otherwise reads as a flat line under one spike.
-    const boundsOf = (datasets) => {
-      const values = datasets.flatMap((d) => d.data).filter((v) => v != null && Number.isFinite(v));
-      if (!values.length) return null;
-      const lo = Math.min(...values);
-      const hi = Math.max(...values);
-      if (lo === hi) {
-        const pad = Math.max(Math.abs(lo) * 0.1, 0.01);
-        return { min: lo - pad, max: hi + pad };
-      }
-      return { min: lo, max: hi };
-    };
-
-    // Shared marker shape: hollow ring for what analysts expected, filled
-    // dot for what the company actually posted.
-    const ring = (data) => ({
-      label: "Estimate",
-      data,
-      showLine: false,
-      clip: false,
-      pointRadius: radius,
-      pointHoverRadius: radius + 1,
-      pointBorderWidth: 1.6,
-      pointBorderColor: NEUTRAL,
-      pointBackgroundColor: "transparent",
-    });
-    const dot = (label, data, colors) => ({
-      label,
-      data,
-      showLine: false,
-      clip: false,
-      pointRadius: radius,
-      pointHoverRadius: radius + 1,
-      pointBackgroundColor: colors,
-      pointBorderColor: "transparent",
-    });
-
-    // Both tabs score the same way: green when the company came in above
-    // consensus, red below, grey on the nose. The tolerance is relative so
-    // it reads the same on a $2 EPS and a $40B revenue line.
-    const scoreColor = (actual, estimate) => {
-      if (actual == null || estimate == null || estimate === 0) return UP;
-      const diff = (actual - estimate) / Math.abs(estimate);
-      if (Math.abs(diff) < 0.0005) return NEUTRAL;
-      return diff > 0 ? UP : DOWN;
-    };
-
-    const eps = historyTab === "eps";
-    const estimateOf = (r) => (eps ? r.estimate : r.revenueEstimate);
-    const actualOf = (r) => (eps ? r.actual : r.revenue);
-
-    const rows = shown.filter((r) => actualOf(r) != null || estimateOf(r) != null);
-    if (!rows.length) return null;
-    const datasets = [
-      ring(rows.map(estimateOf)),
-      dot(
-        "Actual",
-        rows.map(actualOf),
-        rows.map((r) => scoreColor(actualOf(r), estimateOf(r)))
-      ),
-    ];
-    return {
-      kind: eps ? "eps" : "revenue",
-      rows,
-      hasMore,
-      radius,
-      estimateOf,
-      actualOf,
-      bounds: boundsOf(datasets),
-      data: { labels: rows.map((r) => r.label), datasets },
-    };
-  }, [profile, historyTab, historyOpen]);
-
-  const sideHistoryOptions = useMemo(() => {
-    // Surprise for the hovered quarter, shared by the footer text and its
-    // colour so the two can never disagree.
-    const surpriseAt = (index) => {
-      const row = sideHistory?.rows?.[index];
-      if (!row) return null;
-      const estimate = sideHistory.estimateOf(row);
-      const actual = sideHistory.actualOf(row);
-      if (estimate == null || actual == null || estimate === 0) return null;
-      const pct = ((actual - estimate) / Math.abs(estimate)) * 100;
-      if (Math.abs(pct) < 0.05) return { pct, label: "Match", color: NEUTRAL };
-      return {
-        pct,
-        label: `${pct > 0 ? "Beat" : "Miss"} ${pct > 0 ? "+" : ""}${pct.toFixed(2)}%`,
-        color: pct > 0 ? UP : DOWN,
-      };
-    };
-
-    return {
-      responsive: true,
-      maintainAspectRatio: false,
-      // Index mode so one hover reports the estimate and the actual together
-      // rather than whichever marker the cursor happens to be nearest.
-      interaction: { mode: "index", intersect: false },
-      plugins: {
-        tooltip: {
-          // Repeated here because the tooltip resolves its own mode before
-          // falling back to options.interaction, and anything short of index
-          // mode only answers when the cursor is right on top of a marker.
-          mode: "index",
-          intersect: false,
-          displayColors: false,
-          // Quarters missing one of the two values shouldn't print a blank row.
-          filter: (item) => item.parsed.y != null,
-          footerColor: (ctx) => surpriseAt(ctx.tooltip?.dataPoints?.[0]?.dataIndex)?.color ?? NEUTRAL,
-          callbacks: {
-            label: (item) =>
-              `${item.datasetIndex === 0 ? "Est." : "Act."}  ${
-                historyTab === "eps" ? `$${item.parsed.y.toFixed(2)}` : formatCap(item.parsed.y)
-              }`,
-            // Spell out the beat or miss the two markers encode.
-            footer: (items) => surpriseAt(items[0]?.dataIndex)?.label ?? "",
-          },
-        },
-        dragMeasure: {
-          series: [
-            { datasetIndex: 1, format: (v) => (historyTab === "eps" ? `$${v.toFixed(2)}` : formatCap(v)) },
-          ],
-        },
-      },
-      // The axis ends on the extreme values, so the markers sitting on them
-      // need room to draw outside the plot area instead of being sheared.
-      layout: { padding: { top: (sideHistory?.radius ?? 5) + 2, bottom: (sideHistory?.radius ?? 5) + 2 } },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: NEUTRAL, maxTicksLimit: 6, maxRotation: 0, font: { size: 9 } } },
-        y: {
-          ...(sideHistory?.bounds ?? {}),
-          grid: { color: "rgba(139,147,163,0.12)" },
-          ticks: {
-            color: NEUTRAL,
-            maxTicksLimit: 5,
-            callback: (v) => (historyTab === "eps" ? `$${v.toFixed(2)}` : formatCount(v)),
-          },
-        },
-      },
-    };
-  }, [historyTab, sideHistory]);
 
   if (profileError) {
     return (
@@ -1823,178 +1662,6 @@ function StockDetail({ symbol }) {
               ))}
             </section>
           </div>
-
-          <h2 className="stock-section-title">Earnings Trends</h2>
-          <div className="stock-stats-cards">
-            <section className="stock-card">
-              <div className="stock-card-head">
-                <h3 className="stock-card-title">Earnings Per Share</h3>
-                <div className="stock-toggle">
-                  <button className={epsMode === "gaap" ? "active" : ""} onClick={() => setEpsMode("gaap")}>
-                    GAAP
-                  </button>
-                  <button className={epsMode === "normalized" ? "active" : ""} onClick={() => setEpsMode("normalized")}>
-                    Normalized
-                  </button>
-                </div>
-              </div>
-              {trendEps ? (
-                <>
-                  {(() => {
-                    const active =
-                      (epsHover != null && trendEps.rows[epsHover]) || trendEps.lastReported;
-                    if (!active) return null;
-                    const value = trendEps.actualOf(active);
-                    const resultClass =
-                      value != null && active.estimate != null && value < active.estimate ? "down" : "up";
-                    return (
-                      <div className="stock-trend-sub">
-                        <b>{active.label}</b>
-                        {active.estimate != null && (
-                          <>
-                            {" "}
-                            <i className="stock-eps-ring" />{" "}
-                            {trendEps.gaapMode ? "Estimate (norm.)" : "Estimate"}{" "}
-                            {fmtSigned(active.estimate)}
-                          </>
-                        )}{" "}
-                        <i className="stock-eps-fill" style={{ background: trendEps.colorOf(active) }} />{" "}
-                        {trendEps.gaapMode ? "GAAP" : "Actual"}{" "}
-                        {value != null ? (
-                          <span className={resultClass}>{fmtSigned(value)}</span>
-                        ) : (
-                          <span className="stock-beat-date">n/a</span>
-                        )}
-                      </div>
-                    );
-                  })()}
-                  <div className="stock-trend-chart">
-                    <Line data={trendEps.data} options={scatterOptions} />
-                  </div>
-                  <div className="stock-beat-row">
-                    {trendEps.rows.map((r) => {
-                      const actual = trendEps.actualOf(r);
-                      const surprise = actual != null && r.estimate != null ? actual - r.estimate : null;
-                      return (
-                        <div className="stock-beat-cell" key={r.label}>
-                          {r.upcoming ? (
-                            <span className="stock-beat-date">{nextEarningsLabel ?? "Est."}</span>
-                          ) : surprise != null ? (
-                            <span className={surprise >= 0 ? "up" : "down"}>
-                              {surprise >= 0 ? "Beat" : "Miss"} {fmtSigned(surprise)}
-                            </span>
-                          ) : (
-                            <span className="stock-beat-date">n/a</span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <div className="stock-chart-empty">No EPS data</div>
-              )}
-            </section>
-
-            <section className="stock-card">
-              <div className="stock-card-head">
-                <h3 className="stock-card-title">Revenue vs. Earnings</h3>
-                <div className="stock-toggle">
-                  <button className={revMode === "annual" ? "active" : ""} onClick={() => setRevMode("annual")}>
-                    Annual
-                  </button>
-                  <button className={revMode === "quarterly" ? "active" : ""} onClick={() => setRevMode("quarterly")}>
-                    Quarterly
-                  </button>
-                </div>
-              </div>
-              {trendRev ? (
-                <>
-                  <div className="stock-trend-sub">
-                    <b>{trendRev.latest.label}</b> <i className="stock-dot-rev" /> Revenue{" "}
-                    {formatCount(trendRev.latest.revenue)} <i className="stock-dot-earn" /> Earnings{" "}
-                    {formatCount(trendRev.latest.netIncome)}
-                  </div>
-                  <div className="stock-trend-chart">
-                    <Bar data={trendRev.data} options={barOptions} />
-                  </div>
-                </>
-              ) : (
-                <div className="stock-chart-empty">No revenue data</div>
-              )}
-            </section>
-          </div>
-
-          <CatalystTimeline
-            symbol={symbol}
-            name={profile.name}
-            points={view?.points ?? []}
-            fallback={{
-              pct: view?.changePct,
-              timestamp: profile.market.closeTime,
-              close: view?.last,
-            }}
-          />
-
-          {profile.peers.length > 0 && (
-            <>
-              <h2 className="stock-section-title">Compare</h2>
-              <div className="stock-peers">
-                {profile.peers.map((p) => {
-                  const path = sparkPath(p.spark);
-                  const sparkUp = (p.sparkChangePct ?? 0) >= 0;
-                  return (
-                  <a className="stock-peer-card" key={p.symbol} href={`/stock/${p.symbol}`}>
-                    <div className="stock-peer-head">
-                      <span className="stock-peer-symbol">{p.symbol}</span>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={logoUrl(p.symbol)}
-                        alt=""
-                        onError={hideBrokenLogo}
-                      />
-                    </div>
-                    <div className="stock-peer-name">{p.name}</div>
-                    <div className="stock-peer-price">
-                      {p.price != null ? p.price.toFixed(2) : "n/a"}{" "}
-                      {p.changePct != null && (
-                        <span className={p.changePct >= 0 ? "up" : "down"}>
-                          {p.changePct >= 0 ? "+" : ""}
-                          {p.changePct.toFixed(2)}%
-                        </span>
-                      )}
-                    </div>
-                    <div className="stock-peer-row">
-                      <span>Mkt Cap</span>
-                      <span>{formatCount(p.cap)}</span>
-                    </div>
-                    <div className="stock-peer-row">
-                      <span>Industry</span>
-                      <span>{p.industry}</span>
-                    </div>
-                    {/* Three months of daily closes, from the same quote request
-                        the price above came from. */}
-                    {path && (
-                      <div className="stock-peer-spark">
-                        <svg
-                          viewBox={`0 0 ${SPARK_W} ${SPARK_H}`}
-                          preserveAspectRatio="none"
-                          aria-hidden="true"
-                        >
-                          <path d={path} className={sparkUp ? "up" : "down"} />
-                        </svg>
-                        <span className={`stock-peer-spark-pct ${sparkUp ? "up" : "down"}`}>
-                          3M {sparkUp ? "+" : "−"}
-                          {Math.abs(p.sparkChangePct).toFixed(1)}%
-                        </span>
-                      </div>
-                    )}
-                  </a>
-                  );
-                })}
-              </div>
-            </>
-          )}
         </div>
 
         <aside className="stock-side">
@@ -2135,47 +1802,182 @@ function StockDetail({ symbol }) {
               </section>
             </>
           )}
-
-          {sideHistory && (
-            <>
-              <div className="stock-side-head">
-                <h3 className="stock-side-title">Earnings History</h3>
-                <div className="stock-tabs">
-                  <button className={historyTab === "eps" ? "active" : ""} onClick={() => setHistoryTab("eps")}>
-                    EPS
-                  </button>
-                  <button className={historyTab === "revenue" ? "active" : ""} onClick={() => setHistoryTab("revenue")}>
-                    Revenue
-                  </button>
-                </div>
-              </div>
-              <section className="stock-card">
-                <div className="stock-history-legend">
-                  <span>
-                    <i className="stock-eps-ring" /> Estimate
-                  </span>
-                  <span>
-                    <i className="stock-hist-dot" style={{ background: UP }} /> Beat
-                  </span>
-                  <span>
-                    <i className="stock-hist-dot" style={{ background: DOWN }} /> Miss
-                  </span>
-                  <span>
-                    <i className="stock-hist-dot" style={{ background: NEUTRAL }} /> Match
-                  </span>
-                </div>
-                <div className="stock-history-chart">
-                  <Line data={sideHistory.data} options={sideHistoryOptions} />
-                </div>
-                {sideHistory.hasMore && (
-                  <button className="stock-history-more" onClick={() => setHistoryOpen((v) => !v)}>
-                    {historyOpen ? "Show less" : "Show more"} <span aria-hidden>{historyOpen ? "‹" : "›"}</span>
-                  </button>
-                )}
-              </section>
-            </>
-          )}
         </aside>
+      </div>
+
+      {/* Full width below the two columns: the side column ends well above these. */}
+      <div className="stock-main">
+        <h2 className="stock-section-title">Earnings Trends</h2>
+        <div className="stock-stats-cards">
+          <section className="stock-card">
+            <div className="stock-card-head">
+              <h3 className="stock-card-title">Earnings Per Share</h3>
+              <div className="stock-toggle">
+                <button className={epsMode === "gaap" ? "active" : ""} onClick={() => setEpsMode("gaap")}>
+                  GAAP
+                </button>
+                <button className={epsMode === "normalized" ? "active" : ""} onClick={() => setEpsMode("normalized")}>
+                  Normalized
+                </button>
+              </div>
+            </div>
+            {trendEps ? (
+              <>
+                {(() => {
+                  const active =
+                    (epsHover != null && trendEps.rows[epsHover]) || trendEps.lastReported;
+                  if (!active) return null;
+                  const value = trendEps.actualOf(active);
+                  const resultClass =
+                    value != null && active.estimate != null && value < active.estimate ? "down" : "up";
+                  return (
+                    <div className="stock-trend-sub">
+                      <b>{active.label}</b>
+                      {active.estimate != null && (
+                        <>
+                          {" "}
+                          <i className="stock-eps-ring" />{" "}
+                          {trendEps.gaapMode ? "Estimate (norm.)" : "Estimate"}{" "}
+                          {fmtSigned(active.estimate)}
+                        </>
+                      )}{" "}
+                      <i className="stock-eps-fill" style={{ background: trendEps.colorOf(active) }} />{" "}
+                      {trendEps.gaapMode ? "GAAP" : "Actual"}{" "}
+                      {value != null ? (
+                        <span className={resultClass}>{fmtSigned(value)}</span>
+                      ) : (
+                        <span className="stock-beat-date">n/a</span>
+                      )}
+                    </div>
+                  );
+                })()}
+                <div className="stock-trend-chart">
+                  <Line data={trendEps.data} options={scatterOptions} />
+                </div>
+                <div className="stock-beat-row">
+                  {trendEps.rows.map((r) => {
+                    const actual = trendEps.actualOf(r);
+                    const surprise = actual != null && r.estimate != null ? actual - r.estimate : null;
+                    return (
+                      <div className="stock-beat-cell" key={r.label}>
+                        {r.upcoming ? (
+                          <span className="stock-beat-date">{nextEarningsLabel ?? "Est."}</span>
+                        ) : surprise != null ? (
+                          <span className={surprise >= 0 ? "up" : "down"}>
+                            {surprise >= 0 ? "Beat" : "Miss"}<br />{fmtSigned(surprise)}
+                          </span>
+                        ) : (
+                          <span className="stock-beat-date">n/a</span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="stock-chart-empty">No EPS data</div>
+            )}
+          </section>
+
+          <section className="stock-card">
+            <div className="stock-card-head">
+              <h3 className="stock-card-title">Revenue vs. Earnings</h3>
+              <div className="stock-toggle">
+                <button className={revMode === "annual" ? "active" : ""} onClick={() => setRevMode("annual")}>
+                  Annual
+                </button>
+                <button className={revMode === "quarterly" ? "active" : ""} onClick={() => setRevMode("quarterly")}>
+                  Quarterly
+                </button>
+              </div>
+            </div>
+            {trendRev ? (
+              <>
+                <div className="stock-trend-sub">
+                  <b>{trendRev.latest.label}</b> <i className="stock-dot-rev" /> Revenue{" "}
+                  {formatCount(trendRev.latest.revenue)} <i className="stock-dot-earn" /> Earnings{" "}
+                  {formatCount(trendRev.latest.netIncome)}
+                </div>
+                <div className="stock-trend-chart">
+                  <Bar data={trendRev.data} options={barOptions} />
+                </div>
+              </>
+            ) : (
+              <div className="stock-chart-empty">No revenue data</div>
+            )}
+          </section>
+        </div>
+
+        <CatalystTimeline
+          symbol={symbol}
+          name={profile.name}
+          points={view?.points ?? []}
+          fallback={{
+            pct: view?.changePct,
+            timestamp: profile.market.closeTime,
+            close: view?.last,
+          }}
+        />
+
+        {profile.peers.length > 0 && (
+          <>
+            <h2 className="stock-section-title">Compare</h2>
+            <div className="stock-peers">
+              {profile.peers.map((p) => {
+                const path = sparkPath(p.spark);
+                const sparkUp = (p.sparkChangePct ?? 0) >= 0;
+                return (
+                <a className="stock-peer-card" key={p.symbol} href={`/stock/${p.symbol}`}>
+                  <div className="stock-peer-head">
+                    <span className="stock-peer-symbol">{p.symbol}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={logoUrl(p.symbol)}
+                      alt=""
+                      onError={hideBrokenLogo}
+                    />
+                  </div>
+                  <div className="stock-peer-name">{p.name}</div>
+                  <div className="stock-peer-price">
+                    {p.price != null ? p.price.toFixed(2) : "n/a"}{" "}
+                    {p.changePct != null && (
+                      <span className={p.changePct >= 0 ? "up" : "down"}>
+                        {p.changePct >= 0 ? "+" : ""}
+                        {p.changePct.toFixed(2)}%
+                      </span>
+                    )}
+                  </div>
+                  <div className="stock-peer-row">
+                    <span>Mkt Cap</span>
+                    <span>{formatCount(p.cap)}</span>
+                  </div>
+                  <div className="stock-peer-row">
+                    <span>Industry</span>
+                    <span>{p.industry}</span>
+                  </div>
+                  {/* Three months of daily closes, from the same quote request
+                      the price above came from. */}
+                  {path && (
+                    <div className="stock-peer-spark">
+                      <svg
+                        viewBox={`0 0 ${SPARK_W} ${SPARK_H}`}
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <path d={path} className={sparkUp ? "up" : "down"} />
+                      </svg>
+                      <span className={`stock-peer-spark-pct ${sparkUp ? "up" : "down"}`}>
+                        3M {sparkUp ? "+" : "−"}
+                        {Math.abs(p.sparkChangePct).toFixed(1)}%
+                      </span>
+                    </div>
+                  )}
+                </a>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     </main>
   );

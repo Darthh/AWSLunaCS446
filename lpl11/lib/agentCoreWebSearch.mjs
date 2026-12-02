@@ -32,6 +32,50 @@ export function stockNewsSources(results) {
   });
 }
 
+// The article's own preview picture (og:image / twitter:image), https only.
+const IMAGE_KEYS = ["og:image:secure_url", "og:image", "twitter:image", "twitter:image:src"];
+export function pageImage(html, pageUrl) {
+  const found = {};
+  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const attr = (name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"))?.slice(1).find((v) => v != null);
+    const key = (attr("property") ?? attr("name"))?.toLowerCase();
+    const content = attr("content")?.trim();
+    if (key && content && !(key in found)) found[key] = content;
+  }
+  for (const key of IMAGE_KEYS) {
+    const url = found[key] && URL.parse(decode(found[key]), pageUrl);
+    if (url?.protocol === "https:") return url.href;
+  }
+  return null;
+}
+
+// Reads only the page head, and gives up after 4 seconds; a blocked or slow site keeps image: null.
+async function previewImage(source) {
+  const url = URL.parse(source.url);
+  if (url?.protocol !== "https:" || /^[\d.]+$|^\[|localhost$/i.test(url.hostname)) return source;
+  try {
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(4000),
+      headers: { accept: "text/html", "user-agent": "Mozilla/5.0 (compatible; LunaTerminalClass/1.0)" },
+    });
+    if (!response.ok || !response.headers.get("content-type")?.includes("html")) return source;
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let html = "";
+    while (html.length < 300_000 && !/<\/head>/i.test(html)) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      html += decoder.decode(value, { stream: true });
+    }
+    reader.cancel().catch(() => {});
+    return { ...source, image: pageImage(html, response.url) };
+  } catch {
+    return source;
+  }
+}
+
+export const withPreviewImages = (sources) => Promise.all(sources.map(previewImage));
+
 export async function searchAgentCore(query) {
   const searchQuery = Array.from(query.trim().replace(/\s+/g, " ")).slice(0, 200).join("").trimEnd();
   const { results } = await client.send(new InvokeWebSearchCommand({

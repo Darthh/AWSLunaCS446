@@ -4836,9 +4836,14 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
 }
 .catalyst-news-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   padding: 16px 0 20px;
+}
+@media (max-width: 1100px) {
+  .catalyst-news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .catalyst-news-card {
   display: flex;
@@ -4859,8 +4864,6 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
 }
 .catalyst-news-image {
   position: relative;
-  /* Three across rather than two, so each card is narrower - the picture comes
-     down with it or the card is nearly all image. */
   height: 132px;
   overflow: hidden;
   background:
@@ -4887,15 +4890,12 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
 .catalyst-news-card:hover .catalyst-news-image img {
   transform: scale(1.025);
 }
-.catalyst-news-image > span {
-  position: absolute;
-  left: 18px;
-  bottom: 12px;
-  color: var(--text-soft);
-  font-size: 4rem;
-  font-weight: min(calc(800 + var(--w-step, 0)), 900);
-  line-height: 0.8;
-  opacity: 0.16;
+.catalyst-news-image img.catalyst-news-icon {
+  margin: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: contain;
 }
 .catalyst-news-image > i {
   position: absolute;
@@ -5533,16 +5533,14 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
 .stock-card-head .stock-card-title {
   margin-bottom: 0;
 }
-.stock-toggle,
-.stock-tabs {
+.stock-toggle {
   display: inline-flex;
   gap: 2px;
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 2px;
 }
-.stock-toggle button,
-.stock-tabs button {
+.stock-toggle button {
   border: none;
   background: none;
   color: var(--text-soft);
@@ -5552,8 +5550,7 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
   border-radius: 999px;
   cursor: pointer;
 }
-.stock-toggle button.active,
-.stock-tabs button.active {
+.stock-toggle button.active {
   background: var(--chip-bg);
   color: var(--text);
   border: 1px solid var(--border);
@@ -5612,6 +5609,8 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
 }
 .stock-beat-cell {
   flex: 1;
+  min-width: 0;
+  line-height: 1.3;
   text-align: center;
   font-size: 0.7rem;
   font-weight: min(calc(600 + var(--w-step, 0)), 900);
@@ -5619,20 +5618,15 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
 .stock-beat-date {
   color: var(--text-soft);
 }
+@media (max-width: 560px) {
+  .stock-beat-cell {
+    font-size: 0.56rem;
+  }
+}
 .stock-side-title {
   font-size: 1.02rem;
   font-weight: min(calc(700 + var(--w-step, 0)), 900);
   margin: 4px 0 10px;
-}
-.stock-side-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.stock-side-head .stock-side-title {
-  margin: 0;
 }
 .stock-consensus-top {
   display: flex;
@@ -5730,50 +5724,6 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-}
-.stock-history-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 0.72rem;
-  color: var(--text-soft);
-  margin-bottom: 8px;
-}
-.stock-history-legend span {
-  display: inline-flex;
-  align-items: center;
-}
-.stock-history-legend .stock-eps-ring {
-  margin-left: 0;
-}
-.stock-hist-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-right: 4px;
-}
-.stock-history-chart {
-  height: 210px;
-}
-.stock-history-more {
-  display: block;
-  width: 100%;
-  margin: 10px 0 0;
-  padding: 8px 0 0;
-  border: none;
-  border-top: 1px solid var(--border);
-  background: none;
-  color: var(--text-soft);
-  font-size: 0.78rem;
-  font-weight: min(calc(600 + var(--w-step, 0)), 900);
-  cursor: pointer;
-}
-.stock-history-more:hover {
-  color: var(--text);
-}
-.stock-history-more span {
-  margin-left: 2px;
 }
 .header-search-wrap {
   position: relative;
@@ -6243,8 +6193,7 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
 .indicator-chart-wrap canvas,
 .stock-chart canvas,
 .stock-volume canvas,
-.stock-trend-chart canvas,
-.stock-history-chart canvas {
+.stock-trend-chart canvas {
   cursor: crosshair;
 }
 

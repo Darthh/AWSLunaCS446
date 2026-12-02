@@ -7,7 +7,7 @@ import {
   searchCompanyNews,
 } from "@/lib/newsResearch";
 import { rankNews } from "@/lib/research";
-import { searchAgentCore, stockNewsSources } from "@/lib/agentCoreWebSearch.mjs";
+import { searchAgentCore, stockNewsSources, withPreviewImages } from "@/lib/agentCoreWebSearch.mjs";
 import { reserveClassNewsSearch } from "@/lib/classChatBudget.mjs";
 
 const ANON_RESEARCH_LIMIT = 12;
@@ -35,7 +35,7 @@ async function agentCoreNews({ symbol, date }) {
   });
   // Yahoo Finance often republishes other outlets, so the original publishers go first; for some tickers it is all the search finds.
   const yahoo = (source) => /(^|\.)yahoo\.com$/.test(source.domain);
-  const sources = [...ranked.filter((source) => !yahoo(source)), ...ranked.filter(yahoo)].slice(0, 3);
+  const sources = await withPreviewImages([...ranked.filter((source) => !yahoo(source)), ...ranked.filter(yahoo)].slice(0, 4));
   agentCoreCache.set(key, { sources, until: Date.now() + CACHE_MS });
   return sources;
 }
@@ -62,7 +62,7 @@ async function resolveArticleUrl(source) {
   try {
     const response = await fetch(source.url, {
       redirect: "follow",
-      // The three resolve in parallel, so this is the wait for the slowest of
+      // The four resolve in parallel, so this is the wait for the slowest of
       // them rather than a per-article cost.
       signal: AbortSignal.timeout(9000),
       next: { revalidate: 86400 },
@@ -132,10 +132,10 @@ export async function GET(request) {
         const publisher = `${source.publisher ?? ""} ${source.author ?? ""}`.toLowerCase();
         return !publisher.includes("yahoo") && !/(^|\.)yahoo\.com$/.test(source.domain);
       })
-      .slice(0, 3);
+      .slice(0, 4);
 
     // ...and those redirects are followed here, so a card links to the article
-    // itself rather than bouncing the reader through Finnhub. Only the three
+    // itself rather than bouncing the reader through Finnhub. Only the four
     // that survived the cut are resolved, and a failure keeps the wrapper -
     // a working redirect beats a dead card.
     const resolved = (await Promise.all(sources.map(resolveArticleUrl))).filter(

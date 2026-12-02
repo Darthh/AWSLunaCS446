@@ -1434,16 +1434,15 @@ export async function GET(request) {
     });
   }
 
-  // The Earnings Trends card shows a fixed 7 reported quarters + 1 estimate;
-  // the Earnings History section gets the full run.
-  const WINDOW = 7;
+  // The Earnings Trends cards span the full page width, so they show 9 reported quarters + 1 estimate.
+  const WINDOW = 9;
   const reportedQuarters = earningsQuarters.filter((r) => !r.upcoming);
   const epsQuarters = [
     ...reportedQuarters.slice(-WINDOW),
     ...earningsQuarters.filter((r) => r.upcoming).slice(0, 1),
   ];
 
-  // Last 7 reported quarters (deep feed) + 1 forward estimate for revenue.
+  // Last 9 reported quarters (deep feed) + 1 forward estimate for revenue.
   const recent = deepFinancials.slice(-WINDOW);
   const revenueQuarters = recent.map((r) => ({
     label: r.fyLabel,
