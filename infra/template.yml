@@ -259,6 +259,13 @@ Resources:
               - Effect: Allow
                 Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
                 Resource: !Sub 'arn:${AWS::Partition}:s3:::${CodeBucket}/terminal-cache/*'
+              # Lets S3 report a cache miss as NoSuchKey instead of AccessDenied.
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${CodeBucket}'
+                Condition:
+                  StringLike:
+                    s3:prefix: ['terminal-cache/*']
               - Effect: Allow
                 Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
                 Resource:

@@ -25,12 +25,15 @@ function wantsMarkdown(request) {
   return html === -1 || md < html;
 }
 
-export default auth((request) => {
+function handle(request) {
   if (request.nextUrl.pathname === "/" && wantsMarkdown(request)) {
     return NextResponse.rewrite(new URL("/index.md", request.url));
   }
   return NextResponse.next();
-});
+}
+
+// The class build signs in with Cognito and has no Auth.js secret; skip Auth.js there.
+export default process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET ? auth(handle) : handle;
 
 export const config = {
   matcher: [

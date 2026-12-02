@@ -46,6 +46,9 @@ try {
     if (Test-Path -LiteralPath $bundle) { Remove-Item -LiteralPath $bundle }
     tar -a -cf $bundle src package.json node_modules
     if ($LASTEXITCODE -ne 0) { throw 'Lambda packaging failed.' }
+    # Restore dev dependencies: provision-user.mjs and verify-aws.mjs need the Cognito client.
+    npm ci --no-audit --no-fund
+    if ($LASTEXITCODE -ne 0) { throw 'npm ci failed.' }
     $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $bundle).Hash.ToLowerInvariant()
     $key = "lambda/$hash.zip"
     Invoke-Aws s3 cp $bundle "s3://$artifacts/$key" --only-show-errors
