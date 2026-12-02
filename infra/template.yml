@@ -282,7 +282,7 @@ Resources:
                 Resource: !GetAtt Data.Arn
                 Condition:
                   ForAllValues:StringEquals:
-                    dynamodb:LeadingKeys: ['AI#GLOBAL', 'WEB_SEARCH#GLOBAL']
+                    dynamodb:LeadingKeys: ['AI#GLOBAL', 'WEB_SEARCH#GLOBAL', 'NEWS#GLOBAL']
 
   TerminalFunction:
     Type: AWS::Lambda::Function

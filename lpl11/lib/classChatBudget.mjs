@@ -3,10 +3,9 @@ import { awsClientOptions } from "./awsAuth.mjs";
 import { checkRateLimitInMemory } from "./rateLimit.js";
 
 const dayMs = 86_400_000;
-const limit = 30;
 const client = new DynamoDBClient({ ...awsClientOptions(), maxAttempts: 2 });
 
-async function reserveDailyRequest(TableName, category, day) {
+async function reserveDailyRequest(TableName, category, day, limit = 30) {
   try {
     await client.send(new UpdateItemCommand({
       TableName,
@@ -32,11 +31,15 @@ export async function reserveClassChat() {
   return table ? reserveDailyRequest(table, "AI", Math.floor(Date.now() / dayMs)) : true;
 }
 
-export async function reserveClassWebSearch() {
+async function reserveSearch(category, limit) {
   const now = Date.now();
   const day = Math.floor(now / dayMs);
   const table = process.env.LUNA_CLASS_CHAT_TABLE;
-  if (table) return reserveDailyRequest(table, "WEB_SEARCH", day);
+  if (table) return reserveDailyRequest(table, category, day, limit);
   if (process.env.AWS_LAMBDA_FUNCTION_NAME) throw new Error("The web search quota table is missing.");
-  return checkRateLimitInMemory("local-web-search:" + day, limit, dayMs, now).ok;
+  return checkRateLimitInMemory("local-" + category + ":" + day, limit, dayMs, now).ok;
 }
+
+// Chat (30) and stock-page news (100) together stay under AgentCore's 5,000 free searches a month.
+export const reserveClassWebSearch = () => reserveSearch("WEB_SEARCH", 30);
+export const reserveClassNewsSearch = () => reserveSearch("NEWS", 100);

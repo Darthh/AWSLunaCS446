@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { BedrockAgentCoreClient, InvokeWebSearchCommand } from "@aws-sdk/client-bedrock-agentcore";
 import { DynamoDBClient, UpdateItemCommand } from "@aws-sdk/client-dynamodb";
-import { searchAgentCore } from "./agentCoreWebSearch.mjs";
+import { searchAgentCore, stockNewsSources } from "./agentCoreWebSearch.mjs";
 import { reserveClassChat, reserveClassWebSearch } from "./classChatBudget.mjs";
 
 test("AgentCore search makes one bounded request and keeps valid evidence links", async (t) => {
@@ -30,6 +30,25 @@ test("AgentCore search makes one bounded request and keeps valid evidence links"
     publishedDate: "2026-11-27T12:00:00.000Z",
   }]);
   assert.equal(send.mock.callCount(), 1);
+});
+
+test("stock news keeps dated stories and drops quote pages and SEC filings", async (t) => {
+  t.mock.method(BedrockAgentCoreClient.prototype, "send", async () => ({ results: [
+    { title: "Nvidia&#39;s drop keeps the market &amp; Nasdaq lower", url: "https://www.latimes.com/a", text: "Story", publishedAt: new Date("2026-11-20T15:00:00Z") },
+    { title: "NVIDIA (NVDA) Stock Price, News &amp; Analysis", url: "https://www.marketbeat.com/q", text: "Quote page" },
+    { title: "NASDAQ: NVDA Live - Investing.com", url: "https://www.investing.com/live", text: "Ticker page" },
+    { title: "Apple Inc. (AAPL) Stock Historical Prices &amp; Data", url: "https://finance.yahoo.com/h", text: "Price table" },
+    { title: "Form 8-K", url: "https://www.sec.gov/f", text: "Filing" },
+  ] }));
+  assert.deepEqual(stockNewsSources(await searchAgentCore("NVIDIA NVDA stock news")), [{
+    title: "Nvidia's drop keeps the market & Nasdaq lower",
+    url: "https://www.latimes.com/a",
+    domain: "latimes.com",
+    publisher: "latimes.com",
+    publishedDate: "2026-11-20",
+    excerpt: "Story",
+    image: null,
+  }]);
 });
 
 test("class web search keeps its own atomic 30-attempt budget and fails closed on store errors", async (t) => {

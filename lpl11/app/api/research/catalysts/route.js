@@ -7,9 +7,37 @@ import {
   searchCompanyNews,
 } from "@/lib/newsResearch";
 import { rankNews } from "@/lib/research";
+import { searchAgentCore, stockNewsSources } from "@/lib/agentCoreWebSearch.mjs";
+import { reserveClassNewsSearch } from "@/lib/classChatBudget.mjs";
 
 const ANON_RESEARCH_LIMIT = 12;
 const USER_RESEARCH_LIMIT = 80;
+
+// shortcut: per-instance cache, so each warm Lambda pays one search per stock and move; share it (DynamoDB) if the daily news budget runs out.
+const agentCoreCache = new Map();
+const CACHE_MS = 6 * 60 * 60 * 1000;
+
+// Without Finnhub, AgentCore Web Search finds reporting dated near the move.
+async function agentCoreNews({ symbol, name, date }) {
+  const key = `${symbol}:${name}:${date}`;
+  const hit = agentCoreCache.get(key);
+  if (hit?.until > Date.now()) return hit.sources;
+  if (!await reserveClassNewsSearch()) {
+    throw Object.assign(new Error("The daily news search limit has been reached. Try again tomorrow UTC."), { status: 429 });
+  }
+  const day = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const company = name && name !== symbol ? `${name} ${symbol}` : symbol;
+  const results = await searchAgentCore(`${company} stock news ${day}`);
+  const ranked = rankNews(stockNewsSources(results), {
+    targetDate: date,
+    optionalTerms: [name, symbol, "earnings", "guidance", "analyst", "product", "regulation"],
+  });
+  // Yahoo Finance often republishes other outlets, so the original publishers go first; for some tickers it is all the search finds.
+  const yahoo = (source) => /(^|\.)yahoo\.com$/.test(source.domain);
+  const sources = [...ranked.filter((source) => !yahoo(source)), ...ranked.filter(yahoo)].slice(0, 3);
+  agentCoreCache.set(key, { sources, until: Date.now() + CACHE_MS });
+  return sources;
+}
 
 function validDay(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value ?? "") && Number.isFinite(Date.parse(`${value}T00:00:00Z`));
@@ -55,11 +83,8 @@ export async function GET(request) {
   if (!symbol?.match(/^[A-Z0-9.^=-]{1,16}$/) || !validDay(date) || !Number.isFinite(move) || Math.abs(move) > 500) {
     return Response.json({ error: "Bad symbol, date, or move" }, { status: 400 });
   }
-  if (!process.env.FINNHUB_API_KEY) {
-    return Response.json({ configured: false, error: "Add FINNHUB_API_KEY to enable recent stock news." });
-  }
-
-  const session = await auth();
+  // The class build signs in with Cognito and has no Auth.js secret.
+  const session = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET ? await auth() : null;
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const identity = session?.user?.id ?? `ip:${ip}`;
   const rate = await checkRateLimit(`news:catalyst:${identity}`, session?.user?.id ? USER_RESEARCH_LIMIT : ANON_RESEARCH_LIMIT);
@@ -72,6 +97,23 @@ export async function GET(request) {
 
   const direction = move >= 0 ? "rose" : "fell";
   const dates = { from: shiftDay(date, -3).slice(0, 10), to: shiftDay(date, 4).slice(0, 10) };
+  const details = {
+    configured: true,
+    symbol,
+    move: { date, pct: move, direction },
+    caveat: "These sources were published near the move. Their timing supports context, not proof of causation.",
+  };
+
+  if (!process.env.FINNHUB_API_KEY) {
+    try {
+      const sources = await agentCoreNews({ symbol, name, date });
+      return Response.json(researchPayload(sources, details), { headers: { "Cache-Control": "private, max-age=300" } });
+    } catch (error) {
+      if (error.status === 429) return Response.json({ error: error.message }, { status: 429 });
+      console.error("AgentCore stock news failed", error?.name, error?.$metadata?.requestId);
+      return Response.json({ error: "Recent news is temporarily unavailable." }, { status: 502 });
+    }
+  }
 
   try {
     const news = await searchCompanyNews({ symbol, ...dates });
@@ -101,12 +143,7 @@ export async function GET(request) {
       (source) => !/(^|\.)yahoo\.com$/.test(source.domain)
     );
     return Response.json(
-      researchPayload(resolved, {
-        configured: true,
-        symbol,
-        move: { date, pct: move, direction },
-        caveat: "These sources were published near the move. Their timing supports context, not proof of causation.",
-      }),
+      researchPayload(resolved, details),
       { headers: { "Cache-Control": "private, max-age=300" } }
     );
   } catch (error) {

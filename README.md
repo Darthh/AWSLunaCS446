@@ -89,7 +89,7 @@ The separate terminal chat uses the inherited Yahoo Finance quote feed for stock
 | Research requests | API Gateway limits the research route to 2 requests per second with a burst of 2. A warm cache avoids the two SEC calls. |
 | Research AI | 5 answers per Cognito user per UTC day. Each Nova Micro call has a 360-token output limit and a 12-second deadline. |
 | Shared AI allowance | 30 AI requests per UTC day across the class research API and terminal chat combined. |
-| Web search | A separate DynamoDB counter caps the class deployment at 30 searches per UTC day. AWS includes 5,000 free AgentCore web searches per month, shared across supported Regions and accounts in an AWS organization. [AWS search allowance](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-agentcore-free-web-search-queries/) |
+| Web search | A separate DynamoDB counter caps the class deployment at 30 chat searches per UTC day. **Recent News** on stock pages searches for reporting dated near the chart's biggest move, with its own cap of 100 searches per UTC day and a six-hour cache per stock and date. AWS includes 5,000 free AgentCore web searches per month, shared across supported Regions and accounts in an AWS organization. [AWS search allowance](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-agentcore-free-web-search-queries/) |
 | Budget alerts | The $1 monthly budget and separate $5 class lab budget were verified for the report. The alerts remain outside the CloudFormation stack. |
 | Cleanup | Remove the class stack and its artifact bucket after the demo using the [teardown steps](#aws-deployment-and-teardown). |
 
