@@ -14,4 +14,4 @@ await client.send(new AdminCreateUserCommand({
   UserAttributes: [{ Name: "email", Value: email }, { Name: "email_verified", Value: "true" }],
 }));
 await client.send(new AdminSetUserPasswordCommand({ UserPoolId, Username: email, Password, Permanent: true }));
-console.log("Cognito account created. The owner can set their password using the hosted sign-in reset flow.");
+console.log("Cognito account created. The owner can set their password with "Forgot password?" in the sign-in dialog.");

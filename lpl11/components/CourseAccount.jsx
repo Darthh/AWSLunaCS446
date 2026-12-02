@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { clearCourseSession, restoreCourseSession, signInToCourse, signOutOfCourse } from "./courseSession.mjs";
+import { clearCourseSession, restoreCourseSession } from "./courseSession.mjs";
+import CourseAuthModal from "./CourseAuthModal";
 
 const CourseAccountContext = createContext(null);
 
@@ -9,16 +10,14 @@ export function CourseAccountProvider({ children }) {
   const restoring = useRef(null);
   const [session, setSession] = useState(null);
   const [ready, setReady] = useState(false);
-  const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [modal, setModal] = useState(null);
 
   useEffect(() => {
     let mounted = true;
     restoring.current ??= restoreCourseSession();
     restoring.current.then((value) => {
       if (mounted) setSession(value);
-    }).catch((failure) => {
-      if (mounted) setError(failure.message);
     }).finally(() => {
       if (mounted) setReady(true);
     });
@@ -37,25 +36,23 @@ export function CourseAccountProvider({ children }) {
     return () => clearTimeout(timer);
   }, [session, invalidate]);
 
-  async function authenticate() {
+  // Login opens the sign-in dialog; when signed in, the same button signs out.
+  function authenticate() {
     setError("");
-    setPending(true);
-    try {
-      if (session) {
-        setSession(null);
-        await signOutOfCourse();
-      } else {
-        await signInToCourse();
-      }
-    } catch (failure) {
-      setError(failure.message);
-      setPending(false);
-    }
+    if (!session) return setModal("signin");
+    clearCourseSession();
+    setSession(null);
+  }
+
+  function signedIn(value) {
+    setSession(value);
+    setModal(null);
   }
 
   return (
-    <CourseAccountContext.Provider value={{ session, ready, pending, error, invalidate, authenticate }}>
+    <CourseAccountContext.Provider value={{ session, ready, error, invalidate, authenticate }}>
       {children}
+      {modal && <CourseAuthModal mode={modal} onSignedIn={signedIn} onClose={() => setModal(null)} />}
     </CourseAccountContext.Provider>
   );
 }

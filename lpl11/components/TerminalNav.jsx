@@ -334,7 +334,7 @@ export default function TerminalNav({ appearance, onAppearanceChange }) {
               type="button"
               aria-label={course.session ? "Sign out" : "Login"}
               title={course.session ? "Sign out" : "Login"}
-              disabled={!course.ready || course.pending}
+              disabled={!course.ready}
               onClick={course.authenticate}
             >
               <span className="tnav-icon">{AccountIcon}</span>

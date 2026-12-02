@@ -120,13 +120,19 @@ Resources:
       UserPoolTier: LITE
       UsernameAttributes: [email]
       AutoVerifiedAttributes: [email]
+      # Anyone can create an account from the sign-in dialog; Cognito emails a code to verify it.
       AdminCreateUserConfig:
-        AllowAdminCreateUserOnly: true
+        AllowAdminCreateUserOnly: false
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+        EmailSubject: Your Luna Terminal code
+        EmailMessage: 'Your Luna Terminal code is {####}. It expires in 24 hours.'
+      # Matches the dialog's rule (components/courseSession.mjs): 8+ characters, a number and a symbol.
       Policies:
         PasswordPolicy:
-          MinimumLength: 12
-          RequireLowercase: true
-          RequireUppercase: true
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireUppercase: false
           RequireNumbers: true
           RequireSymbols: true
       AccountRecoverySetting:
@@ -144,7 +150,7 @@ Resources:
       AllowedOAuthFlows: [code]
       AllowedOAuthScopes: [openid, email]
       SupportedIdentityProviders: [COGNITO]
-      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH, ALLOW_ADMIN_USER_PASSWORD_AUTH]
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH, ALLOW_ADMIN_USER_PASSWORD_AUTH]
       CallbackURLs:
         - !Sub 'https://${Distribution.DomainName}/'
         - !Sub 'https://${Distribution.DomainName}/dashboard/cs446'

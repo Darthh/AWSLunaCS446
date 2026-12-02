@@ -55,7 +55,7 @@ Company research often requires switching between filing databases, watchlists, 
 | --- | --- |
 | Amazon S3 | Private buckets store static terminal assets and deployment artifacts. S3 serves these files without a dedicated web server. |
 | Amazon CloudFront | Provides one HTTPS entry point. It serves static assets through origin access control and forwards research API requests with CDN caching disabled. |
-| Amazon Cognito | Manages invited users, hosted login, and password recovery. The browser uses the authorization code flow with PKCE and a state check in place of a browser client secret. |
+| Amazon Cognito | Holds the user accounts. The sign-in dialog creates an account (8+ characters, a number and a symbol), verifies the email with a 6-digit code, signs in and resets passwords by calling the Cognito user pool API directly; the app client has no secret. |
 | Amazon API Gateway | Routes terminal and research requests through an HTTP API, validates Cognito JWTs on the class research path, and throttles requests. |
 | AWS Lambda | Hosts the Next.js terminal through OpenNext and runs the class research API in a separate function. Both run on demand for the intermittent demo workload. |
 | Amazon DynamoDB | On-demand capacity suits small key-based reads and writes. The table stores user-scoped watchlists, six-hour research cache entries, and atomic AI usage counters. |
@@ -153,7 +153,7 @@ $env:AWS_REGION = "us-east-1"
 ./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID
 ```
 
-For an invited reviewer, run `node scripts/provision-user.mjs POOL_ID REVIEWER_EMAIL` with the class profile active. The script generates the initial password in memory. The reviewer uses the hosted reset flow. The code repository is private and requires GitHub access for the reviewer.
+For an invited reviewer, run `node scripts/provision-user.mjs POOL_ID REVIEWER_EMAIL` with the class profile active. The script generates the initial password in memory. The reviewer sets a password with **Forgot password?** in the sign-in dialog, or creates an account there. The code repository is private and requires GitHub access for the reviewer.
 
 | Task | Command |
 | --- | --- |

@@ -1,80 +1,90 @@
 const sessionKey = "luna.cs446.terminal.session";
-const pendingKey = "luna.cs446.terminal.login";
-const callbackUrl = () => new URL("/dashboard/cs446", window.location.origin).href;
 const apiRoot = "/api/cs446";
 
-function read(key) {
+async function config() {
+  const response = await fetch(apiRoot, { cache: "no-store" });
+  if (!response.ok) throw new Error("Cognito configuration is unavailable.");
+  const { cognitoHost, clientId } = await response.json();
+  // The hosted domain names the region: https://<prefix>.auth.<region>.amazoncognito.com
+  return { clientId, region: new URL(cognitoHost).hostname.split(".")[2] };
+}
+
+const MESSAGES = {
+  NotAuthorizedException: "Incorrect email or password.",
+  UserNotFoundException: "Incorrect email or password.",
+  UsernameExistsException: "An account with this email already exists. Sign in instead.",
+  CodeMismatchException: "That code is not right. Check the email and try again.",
+  ExpiredCodeException: "That code has expired. Ask for a new one.",
+  LimitExceededException: "Too many attempts. Wait a few minutes and try again.",
+  TooManyRequestsException: "Too many attempts. Wait a few minutes and try again.",
+  TooManyFailedAttemptsException: "Too many attempts. Wait a few minutes and try again.",
+};
+
+// Cognito's public user-pool API. The app client has no secret, so the browser calls it directly.
+async function cognito(action, body) {
+  const { clientId, region } = await config();
+  const response = await fetch(`https://cognito-idp.${region}.amazonaws.com/`, {
+    method: "POST",
+    headers: { "content-type": "application/x-amz-json-1.1", "x-amz-target": `AWSCognitoIdentityProviderService.${action}` },
+    body: JSON.stringify({ ClientId: clientId, ...body }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (response.ok) return payload;
+  const type = String(payload.__type ?? "").split("#").pop();
+  // InvalidPasswordException carries Cognito's own reason ("Password must have symbol characters").
+  const error = new Error(MESSAGES[type] ?? (payload.message || "Sign-in is unavailable right now. Try again."));
+  error.type = type;
+  throw error;
+}
+
+function read() {
   try {
-    return JSON.parse(sessionStorage.getItem(key) || "null");
+    return JSON.parse(sessionStorage.getItem(sessionKey) || "null");
   } catch {
     return null;
   }
 }
 
-async function config() {
-  const response = await fetch(apiRoot, { cache: "no-store" });
-  if (!response.ok) throw new Error("Cognito configuration is unavailable.");
-  return response.json();
-}
-
-function base64url(bytes) {
-  return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
-}
-
-const random = () => base64url(crypto.getRandomValues(new Uint8Array(32)));
-
 export async function restoreCourseSession() {
-  const query = new URLSearchParams(location.search);
-  if (location.pathname !== "/dashboard/cs446" || (!query.has("code") && !query.has("error"))) {
-    const previous = read(sessionKey);
-    return previous?.expires > Date.now() ? previous : null;
-  }
-  const pending = read(pendingKey);
-  sessionStorage.removeItem(pendingKey);
-  history.replaceState(null, "", callbackUrl());
-  if (query.has("error") || !pending || pending.state !== query.get("state") ||
-      Date.now() - pending.started > 900_000) throw new Error("Sign-in expired or was canceled.");
-  const { cognitoHost, clientId } = await config();
-  const response = await fetch(new URL("/oauth2/token", cognitoHost), {
-    method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "authorization_code", client_id: clientId, redirect_uri: callbackUrl(),
-      code: query.get("code"), code_verifier: pending.verifier,
-    }),
+  const previous = read();
+  return previous?.expires > Date.now() ? previous : null;
+}
+
+export async function signInToCourse(email, password) {
+  const { AuthenticationResult: tokens } = await cognito("InitiateAuth", {
+    AuthFlow: "USER_PASSWORD_AUTH",
+    AuthParameters: { USERNAME: email, PASSWORD: password },
   });
-  const tokens = await response.json();
-  if (!response.ok || !tokens.access_token) throw new Error("Cognito could not complete sign-in.");
-  const session = { token: tokens.access_token, expires: Date.now() + Number(tokens.expires_in) * 1000 };
+  if (!tokens?.AccessToken) throw new Error("Cognito could not complete sign-in.");
+  const session = { token: tokens.AccessToken, expires: Date.now() + Number(tokens.ExpiresIn) * 1000 };
   sessionStorage.setItem(sessionKey, JSON.stringify(session));
   return session;
 }
 
-export async function signInToCourse() {
-  const { cognitoHost, clientId } = await config();
-  const verifier = random();
-  const state = random();
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
-  sessionStorage.setItem(pendingKey, JSON.stringify({ verifier, state, started: Date.now() }));
-  const url = new URL("/oauth2/authorize", cognitoHost);
-  url.search = new URLSearchParams({
-    client_id: clientId, response_type: "code", redirect_uri: callbackUrl(), scope: "openid email",
-    code_challenge: base64url(new Uint8Array(digest)), code_challenge_method: "S256", state,
-  });
-  location.assign(url);
+export const signUpForCourse = (email, password) =>
+  cognito("SignUp", { Username: email, Password: password, UserAttributes: [{ Name: "email", Value: email }] });
+export const confirmCourseSignUp = (email, code) => cognito("ConfirmSignUp", { Username: email, ConfirmationCode: code });
+export const resendCourseCode = (email) => cognito("ResendConfirmationCode", { Username: email });
+export const startCoursePasswordReset = (email) => cognito("ForgotPassword", { Username: email });
+export const finishCoursePasswordReset = (email, code, password) =>
+  cognito("ConfirmForgotPassword", { Username: email, ConfirmationCode: code, Password: password });
+
+// The same rule as the user pool (infra/template.yml): 8+ characters, a number and one of Cognito's symbols.
+// The fourth bar is for a long or mixed-case password, as on lunaterminal.com.
+const SYMBOL = /[\^$*.[\]{}()?"!@#%&/\\,><':;|_~`=+-]/;
+export function passwordStrength(password) {
+  const has = [password.length >= 8, /\d/.test(password), SYMBOL.test(password),
+    password.length >= 12 || (/\p{Ll}/u.test(password) && /\p{Lu}/u.test(password))];
+  const ok = has[0] && has[1] && has[2];
+  return {
+    ok,
+    score: password ? Math.max(1, has.filter(Boolean).length) : 0,
+    label: !has[0] ? "Too short" : !has[1] ? "Add a number" : !has[2] ? "Add a symbol" : has[3] ? "Strong" : "Good",
+  };
 }
 
 export function clearCourseSession() {
   sessionStorage.removeItem(sessionKey);
-  sessionStorage.removeItem(pendingKey);
-}
-
-export async function signOutOfCourse() {
-  clearCourseSession();
-  const { cognitoHost, clientId } = await config();
-  const url = new URL("/logout", cognitoHost);
-  url.search = new URLSearchParams({ client_id: clientId, logout_uri: callbackUrl() });
-  location.assign(url);
 }
 
 export async function fetchCourse(path, token, { method = "GET", body, signal } = {}) {
