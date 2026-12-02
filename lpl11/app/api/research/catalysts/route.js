@@ -18,19 +18,20 @@ const agentCoreCache = new Map();
 const CACHE_MS = 6 * 60 * 60 * 1000;
 
 // Without Finnhub, AgentCore Web Search finds reporting dated near the move.
-async function agentCoreNews({ symbol, name, date }) {
-  const key = `${symbol}:${name}:${date}`;
+// Only the validated symbol and date reach the search and cache key: the
+// browser's `name` could otherwise bust the cache or put its own words in front of everyone.
+async function agentCoreNews({ symbol, date }) {
+  const key = `${symbol}:${date}`;
   const hit = agentCoreCache.get(key);
   if (hit?.until > Date.now()) return hit.sources;
   if (!await reserveClassNewsSearch()) {
     throw Object.assign(new Error("The daily news search limit has been reached. Try again tomorrow UTC."), { status: 429 });
   }
   const day = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-  const company = name && name !== symbol ? `${name} ${symbol}` : symbol;
-  const results = await searchAgentCore(`${company} stock news ${day}`);
+  const results = await searchAgentCore(`${symbol} stock news ${day}`);
   const ranked = rankNews(stockNewsSources(results), {
     targetDate: date,
-    optionalTerms: [name, symbol, "earnings", "guidance", "analyst", "product", "regulation"],
+    optionalTerms: [symbol, "earnings", "guidance", "analyst", "product", "regulation"],
   });
   // Yahoo Finance often republishes other outlets, so the original publishers go first; for some tickers it is all the search finds.
   const yahoo = (source) => /(^|\.)yahoo\.com$/.test(source.domain);
@@ -106,7 +107,7 @@ export async function GET(request) {
 
   if (!process.env.FINNHUB_API_KEY) {
     try {
-      const sources = await agentCoreNews({ symbol, name, date });
+      const sources = await agentCoreNews({ symbol, date });
       return Response.json(researchPayload(sources, details), { headers: { "Cache-Control": "private, max-age=300" } });
     } catch (error) {
       if (error.status === 429) return Response.json({ error: error.message }, { status: 429 });
