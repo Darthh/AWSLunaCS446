@@ -49,15 +49,28 @@ export function pageImage(html, pageUrl) {
   return null;
 }
 
+// https only, no IP or localhost hosts. The Lambda has no VPC, so its one internal
+// service is the plain-http runtime API on 127.0.0.1, which an https request can't talk to.
+const publicHttps = (url) => url?.protocol === "https:" && !/^[\d.]+$|^\[|localhost$/i.test(url.hostname);
+
 // Reads only the page head, and gives up after 4 seconds; a blocked or slow site keeps image: null.
 async function previewImage(source) {
-  const url = URL.parse(source.url);
-  if (url?.protocol !== "https:" || /^[\d.]+$|^\[|localhost$/i.test(url.hostname)) return source;
+  let url = URL.parse(source.url);
+  const signal = AbortSignal.timeout(4000);
   try {
-    const response = await fetch(url, {
-      signal: AbortSignal.timeout(4000),
-      headers: { accept: "text/html", "user-agent": "Mozilla/5.0 (compatible; LunaTerminalClass/1.0)" },
-    });
+    let response;
+    // Redirects are followed by hand so every hop passes the same check.
+    for (let hop = 0; ; hop++) {
+      if (hop > 3 || !publicHttps(url)) return source;
+      response = await fetch(url, {
+        signal,
+        redirect: "manual",
+        headers: { accept: "text/html", "user-agent": "Mozilla/5.0 (compatible; LunaTerminalClass/1.0)" },
+      });
+      if (response.status < 300 || response.status > 399) break;
+      await response.body?.cancel();
+      url = URL.parse(response.headers.get("location") ?? "", url);
+    }
     if (!response.ok || !response.headers.get("content-type")?.includes("html")) return source;
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
@@ -68,7 +81,7 @@ async function previewImage(source) {
       html += decoder.decode(value, { stream: true });
     }
     reader.cancel().catch(() => {});
-    return { ...source, image: pageImage(html, response.url) };
+    return { ...source, image: pageImage(html, url) };
   } catch {
     return source;
   }
