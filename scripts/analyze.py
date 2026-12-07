@@ -65,7 +65,7 @@ def main():
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(10, 3.65), constrained_layout=True)
-    colors = {"cached": "#5a4899", "bypass": "#a85632"}
+    colors = {"cached": "#1b5faa", "bypass": "#a85632"}
     for index, mode in enumerate(MODES):
         color = colors[mode]
         for offset, values in enumerate(observations[mode]):
