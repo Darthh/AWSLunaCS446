@@ -1,5 +1,6 @@
 import { findCompany, researchEvidence, searchCompanies } from "./research.mjs";
 
+// A small error type that carries the HTTP status we want to send back
 class HttpError extends Error {
   constructor(status, message) {
     super(message);
@@ -7,6 +8,7 @@ class HttpError extends Error {
   }
 }
 
+// Reads the JSON body and turns bad or huge input into a clear 400 error
 function readBody(event) {
   if (event.isBase64Encoded || typeof event.body !== "string" || event.body.length > 4096) {
     throw new HttpError(400, "Submit a JSON request of up to 4 KB.");
@@ -18,6 +20,7 @@ function readBody(event) {
   }
 }
 
+// Builds a JSON response. We never want the browser or CloudFront caching these
 function respond(statusCode, value, headers = {}) {
   return {
     statusCode,
@@ -26,11 +29,15 @@ function respond(statusCode, value, headers = {}) {
   };
 }
 
+// CloudFront sends a longer path, so we trim it back to the plain /api routes below
 function researchPath(event) {
   return event.rawPath?.replace(/^\/api\/class-research\//, "/api/");
 }
 
+// Builds the Lambda handler. The store, SEC fetcher and AI model are passed in so tests can swap them out
 export function createHandler({ store, retrieve, generate, benchmarkEnabled = false, log = console.log }) {
+  // Look in the DynamoDB cache first and only go to the SEC when we miss
+  // Bypass skips the cache on purpose. The benchmark uses it to time the slow path
   async function research(company, bypass = false) {
     if (!bypass) {
       const cached = await store.getResearch(company.symbol);
@@ -48,20 +55,25 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
   }
 
   async function handle(event, record) {
+    // API Gateway already checked the Cognito token. We only accept access tokens, not ID tokens
     const claims = event.requestContext?.authorizer?.jwt?.claims;
     if (claims?.token_use !== "access" || !claims.sub) throw new HttpError(401, "Sign in to continue.");
+    // The user id comes from the token, so nobody can read or change someone else's watchlist
     const owner = claims.sub;
     const method = event.requestContext?.http?.method;
     const path = researchPath(event);
 
+    // Search the small demo catalog by ticker or name
     if (method === "GET" && path === "/api/search") {
       const term = String(event.queryStringParameters?.q ?? "").slice(0, 80);
       return respond(200, { companies: searchCompanies(term) });
     }
+    // Load the tickers this user saved
     if (method === "GET" && path === "/api/watchlist") {
       const saved = await store.getWatchlist(owner);
       return respond(200, { companies: saved.map(findCompany).filter(Boolean) });
     }
+    // Paths that end in a ticker, like /api/research/AAPL or /api/watchlist/AAPL
     const [, area, symbol] = /^\/api\/(research|watchlist)\/([A-Z]{1,10})$/.exec(path) ?? [];
     if (area) {
       const company = findCompany(symbol);
@@ -69,18 +81,21 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
       if (method === "GET" && area === "research") {
         record.route = "research";
         record.symbol = symbol;
+        // Skipping the cache is only allowed when benchmark mode is on for the stack
         const wantsBypass = event.queryStringParameters?.cache === "bypass";
         if (wantsBypass && !benchmarkEnabled) throw new HttpError(403, "Benchmarking is disabled.");
         const result = await research(company, wantsBypass);
         record.cache = result.cache;
         return respond(200, result.research, { "x-luna-cache": result.cache });
       }
+      // PUT saves a ticker and DELETE removes it. Saving twice still leaves just one entry
       if (area === "watchlist" && (method === "PUT" || method === "DELETE")) {
         record.route = "watchlist";
         await store.setWatchlist(owner, symbol, method === "PUT");
         return respond(200, { saved: method === "PUT", symbol });
       }
     }
+    // Ask Luna. Check the question, gather the SEC facts, use up one AI credit, then ask the model
     if (method === "POST" && path === "/api/ask") {
       const input = readBody(event);
       const company = findCompany(input.symbol);
@@ -92,6 +107,7 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
       record.cache = result.cache;
       const evidence = researchEvidence(result.research);
       if (!evidence.sources.length) throw new HttpError(503, "No filing evidence is available for this company.");
+      // Only spend the daily AI allowance once we know there is evidence to answer with
       if (!await store.reserveAnswer(owner)) throw new HttpError(429, "The daily AI limit has been reached. Try again tomorrow UTC.");
       const answer = await generate(question, evidence.data);
       record.inputTokens = answer.inputTokens;
@@ -101,6 +117,7 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
     throw new HttpError(404, "This route does not exist.");
   }
 
+  // The real entry point. Every request gets timed and logged to CloudWatch, even when it fails
   return async (event) => {
     const started = performance.now();
     const rawPath = researchPath(event);
@@ -113,6 +130,7 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
     try {
       response = await handle(event, record);
     } catch (error) {
+      // Errors we threw on purpose show their message. Anything else gets a plain 503 so no internals leak out
       if (!error.status) log(JSON.stringify({ event: "service_error", route: record.route, kind: error.name }));
       response = respond(error.status ?? 503, { error: error.status ? error.message : "The service is temporarily unavailable. Please try again." });
     } finally {

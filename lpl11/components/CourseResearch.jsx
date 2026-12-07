@@ -9,10 +9,12 @@ const defaultQuestion = "Summarize the latest reported annual results and how th
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2 });
 const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
+// A link that opens the SEC page in a new tab
 function Source({ children, href }) {
   return <a href={href} target="_blank" rel="noreferrer">{children} ↗</a>;
 }
 
+// The key wipes the whole workspace when someone logs in or out, so no old data hangs around
 export default function CourseResearch() {
   const { session, ready, invalidate } = useCourseAccount();
   return <ResearchWorkspace key={session ? "signed-in" : "signed-out"} session={session} ready={ready} invalidate={invalidate} />;
@@ -29,6 +31,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
   const [busy, setBusy] = useState(false);
   const currentSearch = useRef(null);
 
+  // Ignore cancelled requests. A 401 means the token is no good anymore, so log the user out
   const onError = useCallback((error) => {
     if (error.name === "AbortError") return;
     if (error.status === 401) {
@@ -38,6 +41,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
     }
   }, [invalidate]);
 
+  // Load this user's watchlist as soon as they are logged in
   useEffect(() => {
     if (!session) return;
     const controller = new AbortController();
@@ -46,6 +50,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
     return () => controller.abort();
   }, [session, onError]);
 
+  // Clear the old company and load the filings for the new one
   async function openCompany(company, signal) {
     setResearch(null);
     setAnswer(null);
@@ -58,6 +63,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
 
   async function search(event, company) {
     event?.preventDefault();
+    // Cancel any search still running so an old reply cannot overwrite a newer one
     currentSearch.current?.abort();
     const controller = new AbortController();
     currentSearch.current = controller;
@@ -69,6 +75,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
         setStatus("Searching…");
         const { companies } = await fetchCourse(`search?q=${encodeURIComponent(query.trim())}`, session.token, { signal: controller.signal });
         setMatches(companies);
+        // One match opens right away. More than one shows buttons to pick from
         if (companies.length === 1) await openCompany(companies[0], controller.signal);
         else setStatus(companies.length ? "Select a company." : "No matching issuers in the class catalog.");
       }
@@ -82,6 +89,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
   const company = research?.company;
   const saved = watchlist.some(({ symbol }) => symbol === company?.symbol);
 
+  // Save or remove on the server first, then update the list on screen
   async function changeWatchlist(entry, add) {
     setBusy(true);
     try {
@@ -98,6 +106,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
     }
   }
 
+  // Send the question to Ask Luna and show the answer with its numbered sources
   async function ask(event) {
     event.preventDefault();
     setAnswer(null);
@@ -145,6 +154,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
                   </button>
                 </div>
                 <h3>{research.metric}</h3>
+                {/* Each bar is sized against the biggest year so the years are easy to compare */}
                 <ul className={styles.list}>{research.series.map((row) => (
                   <li key={row.end} className={styles.bar}>
                     <span title={row.end}>{row.end.slice(0, 4)}</span>

@@ -1,6 +1,8 @@
+// The login lives in sessionStorage, so it is gone once the tab closes
 const sessionKey = "luna.cs446.terminal.session";
 const apiRoot = "/api/cs446";
 
+// Ask our own API which Cognito user pool and app client to use
 async function config() {
   const response = await fetch(apiRoot, { cache: "no-store" });
   if (!response.ok) throw new Error("Cognito configuration is unavailable.");
@@ -9,6 +11,7 @@ async function config() {
   return { clientId, region: new URL(cognitoHost).hostname.split(".")[2] };
 }
 
+// Friendly text for the Cognito errors people run into most
 const MESSAGES = {
   NotAuthorizedException: "Incorrect email or password.",
   UserNotFoundException: "Incorrect email or password.",
@@ -45,11 +48,13 @@ function read() {
   }
 }
 
+// Bring back the saved login if it has not expired
 export async function restoreCourseSession() {
   const previous = read();
   return previous?.expires > Date.now() ? previous : null;
 }
 
+// Log in with email and password. We only keep the access token because that is what the API checks
 export async function signInToCourse(email, password) {
   const { AuthenticationResult: tokens } = await cognito("InitiateAuth", {
     AuthFlow: "USER_PASSWORD_AUTH",
@@ -87,6 +92,7 @@ export function clearCourseSession() {
   sessionStorage.removeItem(sessionKey);
 }
 
+// Calls the class API with the user's token and turns failures into errors the page can show
 export async function fetchCourse(path, token, { method = "GET", body, signal } = {}) {
   const response = await fetch(`${apiRoot}/${path}`, {
     method, signal, cache: "no-store",
@@ -96,6 +102,7 @@ export async function fetchCourse(path, token, { method = "GET", body, signal } 
   const payload = await response.json().catch(() => ({}));
   if (response.ok) return payload;
   const error = new Error(payload.error || "The filings workspace could not complete that request.");
+  // Keep the status so the page knows when the user has to log in again
   error.status = response.status;
   throw error;
 }
