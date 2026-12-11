@@ -123,9 +123,9 @@ The saved dataset has **72 measured observations**, 36 per arm. All returned HTT
 | 3 | 12 | 275.94 | 426.58 | 926.54 | 1,007.38 | 57.65% |
 | **Pooled** | **36** | **275.94** | **378.49** | **940.99** | **1,181.45** | **67.96%** |
 
-![Individual cached and bypass response times alongside p50 and p95 for each run](docs/results/latency.png)
+![Individual cached and bypass response times, p50 and p95 for each run, and the paired saving for every pair](docs/results/latency.png)
 
-The analysis used the median, an inclusive linearly interpolated p95, and paired latency differences. **The hypothesis was supported under the measured conditions.** Pooled p95 fell by 67.96%, above the 35% threshold, and each run exceeded the threshold. The cached request was faster in **36 of 36 pairs**, with a median saving of **695.84 ms**. Avoiding the two upstream SEC calls is a plausible explanation. [Computed summary](docs/results/summary.json) · [Analysis script](scripts/analyze.py)
+The analysis used the median, an inclusive linearly interpolated p95, and paired latency differences. **The hypothesis was supported under the measured conditions.** Pooled p95 fell by 67.96%, above the 35% threshold, and each run exceeded the threshold. The cached request was faster in **36 of 36 pairs**, with a median saving of **695.84 ms** (exact sign test p ≈ 2.9 × 10⁻¹¹). A bootstrap of the pooled p95 reduction gives a 95% interval of **59.7% to 77.0%**, entirely above the threshold. Avoiding the two upstream SEC calls is a plausible explanation. [Computed summary](docs/results/summary.json) · [Analysis script](scripts/analyze.py)
 
 The experiment used one ticker, one region, one machine, and sequential requests. Each run had 12 measurements per arm, so individual p95 estimates are sensitive to unusually slow requests. The timings cover the research API and exclude the terminal proxy, rendering, and AI generation. More tickers, cold caches, concurrent clients, and additional regions would test how far the results generalize.
 
@@ -160,6 +160,7 @@ For an invited reviewer, run `node scripts/provision-user.mjs POOL_ID REVIEWER_E
 | Verify the deployed demo | `node scripts/verify-aws.mjs SITE_URL POOL_ID CLIENT_ID .build/smoke --smoke-only` |
 | Reproduce the benchmark | `./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID -Benchmark`, then `node scripts/verify-aws.mjs SITE_URL POOL_ID CLIENT_ID docs/results`. Requires permission to create temporary Cognito test users. The script removes them when it finishes. |
 | Regenerate the statistics and figure | Run `python scripts/analyze.py` with Matplotlib installed. It reads the saved JSON under `docs/results`. |
+| Rebuild the report PDF | Run `python scripts/build-report.py` with `markdown-it-py` installed. It prints `docs/REPORT.md` to `output/pdf` with headless Edge or Chrome. |
 | Restore demo settings after measuring | Run `./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID`. The normal configuration disables bypass mode. |
 
 After the demo, retain the report and results and run `./scripts/teardown.ps1 -AccountId YOUR_AWS_ACCOUNT_ID`. The script checks the selected account, empties the site bucket, waits for CloudFormation to delete the stack, and removes the separate artifact bucket. Teardown is pending while the class demo is available. The account’s existing AWS Budgets alerts sit outside the stack. [Teardown script](scripts/teardown.ps1)
@@ -183,4 +184,4 @@ The terminal was imported from [Darthh/Luna-LPL11-Hackathon](https://github.com/
 
 ## AI-use disclosure
 
-OpenAI Codex helped with debugging and guidance.
+OpenAI Codex and Anthropic Claude Code helped with debugging and guidance. Claude Code also helped format the final report and slides. See the [report's disclosure](docs/REPORT.md#7-ai-use-disclosure).

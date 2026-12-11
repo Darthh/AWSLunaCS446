@@ -6,60 +6,116 @@
       "cached": {
         "n": 12,
         "p50": 285.65,
-        "p95": 341.29
+        "p95": 341.29,
+        "min": 151.13,
+        "p25": 218.12,
+        "p75": 298.1,
+        "max": 371.4
       },
       "bypass": {
         "n": 12,
         "p50": 984.47,
-        "p95": 1316.95
+        "p95": 1316.95,
+        "min": 827.83,
+        "p25": 915.09,
+        "p75": 1093.68,
+        "max": 1488.67
       },
-      "reductionPercent": 74.08
+      "reductionPercent": 74.08,
+      "pairedSavingsMs": {
+        "p50": 723.5,
+        "min": 530.18,
+        "max": 1172.01
+      },
+      "cachedFasterPairs": 12
     },
     {
       "run": 2,
       "cached": {
         "n": 12,
         "p50": 242.91,
-        "p95": 313.81
+        "p95": 313.81,
+        "min": 108.24,
+        "p25": 209.41,
+        "p75": 281.81,
+        "max": 332.67
       },
       "bypass": {
         "n": 12,
         "p50": 973.48,
-        "p95": 1115.7
+        "p95": 1115.7,
+        "min": 793.45,
+        "p25": 898.64,
+        "p75": 981.72,
+        "max": 1196.44
       },
-      "reductionPercent": 71.87
+      "reductionPercent": 71.87,
+      "pairedSavingsMs": {
+        "p50": 733.59,
+        "min": 495.07,
+        "max": 967.69
+      },
+      "cachedFasterPairs": 12
     },
     {
       "run": 3,
       "cached": {
         "n": 12,
         "p50": 275.94,
-        "p95": 426.58
+        "p95": 426.58,
+        "min": 112.7,
+        "p25": 173.26,
+        "p75": 294.98,
+        "max": 459.37
       },
       "bypass": {
         "n": 12,
         "p50": 926.54,
-        "p95": 1007.38
+        "p95": 1007.38,
+        "min": 837.17,
+        "p25": 884.39,
+        "p75": 942.57,
+        "max": 1059.86
       },
-      "reductionPercent": 57.65
+      "reductionPercent": 57.65,
+      "pairedSavingsMs": {
+        "p50": 654.61,
+        "min": 377.8,
+        "max": 881.68
+      },
+      "cachedFasterPairs": 12
     }
   ],
   "pooled": {
     "cached": {
       "n": 36,
       "p50": 275.94,
-      "p95": 378.49
+      "p95": 378.49,
+      "min": 108.24,
+      "p25": 177.17,
+      "p75": 295.38,
+      "max": 459.37
     },
     "bypass": {
       "n": 36,
       "p50": 940.99,
-      "p95": 1181.45
+      "p95": 1181.45,
+      "min": 793.45,
+      "p25": 886.95,
+      "p75": 988.2,
+      "max": 1488.67
     }
   },
   "reductionPercent": 67.96,
+  "reductionBootstrap95": [
+    59.73,
+    77.0
+  ],
+  "bootstrapRounds": 10000,
   "medianPairedSavingsMs": 695.84,
   "cachedFasterPairs": 36,
   "totalPairs": 36,
+  "signTestPValue": 2.91e-11,
   "responseFailures": 0,
   "outcome": "Supported"
 }
