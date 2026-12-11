@@ -120,7 +120,7 @@ After the presentation, the class stack is removed with one command. The report,
 
 ```powershell
 aws login --profile aws-luna-cs446 --region us-east-1
-./scripts/teardown.ps1 -AccountId 244924578679
+./scripts/teardown.ps1 -AccountId <account-id>
 ```
 
 [scripts/teardown.ps1](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/teardown.ps1) checks that the profile points to the expected account and empties the site bucket. It then deletes the `aws-luna-cs446` CloudFormation stack, waits for AWS to confirm the deletion, and removes the separate artifact bucket. The stack holds every class resource: CloudFront, the site bucket, Cognito, API Gateway, both Lambda functions and their IAM roles, DynamoDB and the log groups. The script removes the artifact bucket separately. The stack is tagged `Project=AWSLunaCS446` and `Course=CS446`, so its costs can be filtered in Cost Explorer. To verify, `aws cloudformation describe-stacks --stack-name aws-luna-cs446` should report that the stack does not exist. The budgets are kept on purpose so the account stays monitored. **Status:** the stack stays up for the live demo, and teardown runs after the final presentation.
