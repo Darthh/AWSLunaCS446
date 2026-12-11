@@ -212,7 +212,7 @@ The job is skipped until it's set up:
        "Action": "sts:AssumeRoleWithWebIdentity",
        "Condition": {
          "StringEquals": { "token.actions.githubusercontent.com:aud": "sts.amazonaws.com" },
-         "StringLike":   { "token.actions.githubusercontent.com:sub": "repo:Darthh/Luna-LPL11:*" }
+         "StringLike":   { "token.actions.githubusercontent.com:sub": "repo:Darthh/AWSLunaCS446:*" }
        }
      }]
    }

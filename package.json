@@ -7,8 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "npm run dev --prefix lpl11 -- --hostname localhost --port 3000",
-    "setup:terminal": "npm ci --prefix lpl11",
+    "start": "npm run dev --prefix terminal -- --hostname localhost --port 3000",
+    "setup:terminal": "npm ci --prefix terminal",
     "test": "node --test test/*.test.mjs",
     "benchmark": "node scripts/benchmark.mjs"
   },

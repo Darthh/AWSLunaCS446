@@ -381,7 +381,7 @@ HTTP MCP and browser WebMCP are different interfaces. Public HTTP MCP exposes on
 
 ```mermaid
 flowchart LR
-  source["GitHub Darthh/Luna-LPL11<br/>main / pull requests"]
+  source["GitHub repository<br/>main / pull requests"]
   ci["Web CI - Node 22<br/>npm ci - lint - offline tests - Next build"]
   trigger["Deploy workflow<br/>successful main push CI / v tag / manual stage"]
   gate["Configuration gates<br/>AWS_DEPLOY_ROLE_ARN required<br/>data-test / production require LUNA_DATA=true"]

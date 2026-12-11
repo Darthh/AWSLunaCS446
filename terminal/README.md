@@ -148,8 +148,8 @@ The site also has an animated welcome experience at `/about`; its artwork and vi
 You need Node.js, npm, and a network connection for live market feeds. Start with the repository source:
 
 ```bash
-git clone https://github.com/Darthh/Luna-LPL11.git
-cd Luna-LPL11
+git clone https://github.com/Darthh/AWSLunaCS446.git
+cd AWSLunaCS446/terminal
 npm ci
 cp .env.local.example .env.local
 npm run dev

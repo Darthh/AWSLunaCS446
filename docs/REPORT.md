@@ -240,7 +240,7 @@ The [analysis script](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/a
 | Stock charts, sentiment, news, portfolio comparison and watchlists | One complete path: sign in, search, save and a cited answer, for eight companies. The imported terminal still has a chat page and some research pages, but they aren't part of the graded workflow. | The feedback on my proposal said to pick the demo path first. One path that fully works and can be measured beats many half-finished features. |
 | "Market data integrations," with no source named | SEC EDGAR filings and financial data | The feedback asked me to check data terms. The SEC's data is free, documented and allowed to be reused. |
 | Sign-in mentioned only in the demo | Amazon Cognito accounts with email verification, and token checks in both API Gateway and Lambda | The feedback asked for Cognito. It also gives each watchlist an owner the system can trust. |
-| S3, CloudFront, API Gateway, Lambda, DynamoDB, Bedrock, CloudWatch | All built as planned, in one CloudFormation template. A second Lambda serves the website's pages. | I reused the interface from my earlier [Luna-LPL11 project](https://github.com/Darthh/Luna-LPL11-Hackathon) (MIT license) instead of rebuilding it. |
+| S3, CloudFront, API Gateway, Lambda, DynamoDB, Bedrock, CloudWatch | All built as planned, in one CloudFormation template. A second Lambda serves the website's pages. | I reused the interface from my earlier Luna Terminal project (MIT license) instead of rebuilding it. |
 | Cache requests, limit AI calls, keep the budget alert, remove everything after the demo | All done, plus rate limits, web search caps, short log retention and a teardown script | The cache ended up being the subject of my experiment. |
 | A paid subscription with higher AI limits | Not built | Out of scope for the class. Limits are already stored per user, so a paid tier could raise them later. |
 | (not in the proposal) | AgentCore Web Search in the chat page, with up to six numbered sources | Gives chat answers current sources, within the free 5,000 searches a month. |
@@ -256,7 +256,7 @@ All the code is at [github.com/Darthh/AWSLunaCS446](https://github.com/Darthh/AW
 | `scripts/` | Deploy, teardown, test users, end-to-end test, benchmark and analysis |
 | `test/` | Unit tests for sign-in checks, separate watchlists, the cache and citations |
 | `docs/` | This report, the architecture diagram, and the raw and analyzed experiment data |
-| `lpl11/` | The Luna-LPL11 website I reused, with the class sign-in and research page added (MIT license) |
+| `terminal/` | The Luna Terminal website I reused from my earlier project, with the class sign-in and research page added (MIT license) |
 
 ## 7. AI-use disclosure
 

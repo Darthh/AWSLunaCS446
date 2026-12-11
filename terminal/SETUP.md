@@ -29,8 +29,8 @@ places they differ are marked.
 ## 1. Quick start (no keys, about 5 minutes)
 
 ```bash
-git clone https://github.com/Darthh/Luna-LPL11.git
-cd Luna-LPL11
+git clone https://github.com/Darthh/AWSLunaCS446.git
+cd AWSLunaCS446/terminal
 npm ci
 cp .env.local.example .env.local      # Windows PowerShell: Copy-Item .env.local.example .env.local
 npm run dev

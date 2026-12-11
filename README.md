@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="lpl11/public/brand/luna-icon-256.png" alt="Luna Terminal crescent moon logo" width="112">
+  <img src="terminal/public/brand/luna-icon-256.png" alt="Luna Terminal crescent moon logo" width="112">
 </p>
 
 <h1 align="center">Luna Terminal</h1>
@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446"><img src="https://img.shields.io/badge/AWS-Class_demo-1b5faa" alt="AWS class demo"></a>
   <a href="output/pdf/Patrick_Valdivia_CS446_Final_Project_Report.pdf"><img src="https://img.shields.io/badge/CS_446-Final_report-1b5faa" alt="CS 446 final report"></a>
-  <a href="lpl11/LICENSE"><img src="https://img.shields.io/badge/Luna--LPL11-MIT-1b5faa" alt="MIT license for the imported Luna-LPL11 terminal"></a>
+  <a href="terminal/LICENSE"><img src="https://img.shields.io/badge/Luna_Terminal-MIT-1b5faa" alt="MIT license for the imported Luna Terminal interface"></a>
 </p>
 
 Built for **CS 446 Cloud Computing, Fall 2026** by Patrick Valdivia. The class workflow runs on AWS in `us-east-1`. It uses SEC filings and reported financials to help students, individual investors, and independent advisors research a company in one place.
@@ -44,7 +44,7 @@ Company research often requires switching between filing databases, watchlists, 
 | Private watchlist | Add and remove saved companies. DynamoDB stores one entry per user and ticker so repeat saves are idempotent. |
 | Sourced research answers | **Ask Luna** uses Amazon Nova Micro with retrieved EDGAR facts and numbered SEC links. |
 | Terminal chat | GPT-OSS 120B and Claude Sonnet 4.6 run through Bedrock, with Ollama and compatible endpoints under **Local hosted**. Luna automatically sends each new question to Amazon Bedrock AgentCore Web Search and displays up to six numbered source links with site icons. [Open Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) |
-| Reproducible AWS deployment | One CloudFormation stack defines the class infrastructure. Scripts package the original Luna-LPL11 interface with OpenNext and deploy the separate research Lambda. |
+| Reproducible AWS deployment | One CloudFormation stack defines the class infrastructure. Scripts package the original Luna Terminal interface with OpenNext and deploy the separate research Lambda. |
 | Measured performance | A three-run AWS experiment compares warm DynamoDB cache hits with direct EDGAR retrieval. |
 
 ## Architecture and trust boundaries
@@ -173,14 +173,14 @@ The proposal covered charts, market sentiment, company news, portfolio compariso
 
 | Path | Purpose |
 | --- | --- |
-| [lpl11/](lpl11/) | Imported Next.js terminal, class demo UI, and OpenNext build. |
+| [terminal/](terminal/) | Imported Next.js terminal, class demo UI, and OpenNext build. |
 | [src/](src/) | Authenticated company search, SEC retrieval, watchlists, and sourced answers. |
 | [infra/template.yml](infra/template.yml) | CloudFormation template for the class AWS stack. |
 | [scripts/](scripts/) | Deployment, temporary test users, benchmark, analysis, and teardown. |
 | [test/](test/) | Class API tests for access control, watchlist isolation, cache behavior, and answer sources. |
 | [docs/](docs/) | Report source, architecture diagram, and raw and analyzed experiment data. |
 
-The terminal was imported from [Darthh/Luna-LPL11-Hackathon](https://github.com/Darthh/Luna-LPL11-Hackathon) at `80a6abdfbfd9172a62ff240fe9f92058ae49f8ed`. It retains its original [MIT license](lpl11/LICENSE).
+The terminal was imported from my earlier Luna Terminal project. It keeps its original [MIT license](terminal/LICENSE).
 
 ## AI-use disclosure
 
