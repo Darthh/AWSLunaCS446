@@ -1,180 +1,182 @@
 # Luna Terminal
 
-CS 446 Final Project Report · Patrick Valdivia (solo project) · Fall 2026
+CS 446 Final Project Report · Patrick Valdivia · Fall 2026
 
-[Live class deployment](https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446) · [Code repository and README](https://github.com/Darthh/AWSLunaCS446) · [Raw experiment data](https://github.com/Darthh/AWSLunaCS446/tree/main/docs/results) · [Inherited Luna-LPL11 source](https://github.com/Darthh/Luna-LPL11-Hackathon)
+[Live demo](https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446) · [Code and README](https://github.com/Darthh/AWSLunaCS446) · [Raw experiment data](https://github.com/Darthh/AWSLunaCS446/tree/main/docs/results)
 
-**Summary.** Luna Terminal is a serverless financial research workspace on AWS. A signed-in user searches for a company, reads its annual revenue and dated SEC filings, saves it to a private watchlist, and asks Luna a question. Luna answers with numbered links to the SEC source documents. The class stack uses one CloudFormation template in `us-east-1`. It combines CloudFront, private S3, Cognito, API Gateway, two Lambda functions, DynamoDB, Amazon Bedrock and CloudWatch. The experiment tested whether a warm DynamoDB research cache cuts pooled p95 client latency by at least 35% compared with fetching the same data directly from SEC EDGAR. Across 3 runs and 72 measured requests, pooled p95 fell by **67.96%** (bootstrap 95% interval 59.7% to 77.0%). The cached request was faster in **36 of 36** pairs. The hypothesis was supported under the measured conditions.
+## Summary
+
+Luna Terminal is a website for researching public companies. You sign in, look up a company like Apple, save it to your own watchlist, and ask a question about its results. The answer comes with numbered links to the SEC filings it was built from, so you can check every number yourself.
+
+I built it on AWS using only managed, pay-per-use services, so it costs almost nothing when nobody is using it. For my experiment, I tested whether caching SEC data in DynamoDB makes the slowest requests noticeably faster. It does. With the cache, the slow end of requests (p95) got **68% faster**, well past my 35% goal, and the cached request was faster in **all 36** head-to-head pairs.
 
 ## 1. System design
 
-### 1.1 Problem and users
+### 1.1 The problem
 
-Company research usually means moving between a filing database, a watchlist and a chat tool, and AI answers often come without the source behind them. Luna puts a small research workflow in one place for finance students, individual investors and independent advisors. Every answer about a company comes with the original filing. The class demo covers eight issuers so that the workflow and its data needs are easy to check.
+Researching a company usually means juggling several sites: one for filings, one for a watchlist, and a chatbot for questions. Chatbots often give confident answers with no source, which is a real problem when the answer is about money. Luna puts those steps in one place and ties every answer back to the original SEC filing.
 
-### 1.2 Demo workflow
+It is meant for finance students, individual investors and small independent advisors. For the class demo I limited it to eight companies so the whole workflow is easy to test.
 
-1. Open the [class deployment](https://d2i8setpdv1n1q.cloudfront.net/dashboard/cs446) and choose **Login** at the lower left. Create an account with an email address, or sign in. Cognito emails a 6-digit code to verify a new account.
-2. Search for **AAPL**. The page shows fiscal-year revenue and dated links to Apple's 10-K filings on EDGAR.
-3. Choose **Save to watchlist**. Saving it again still leaves one entry. Sign out and back in, and the ticker is still there. A second account cannot see it.
-4. Choose **Ask Luna** with the suggested question about the latest annual results. Nova Micro answers in a few sentences with numbered citations. Each number links to the filing it came from.
+### 1.2 What the demo shows
 
-### 1.3 Architecture
+1. **Sign in.** Choose **Login** in the lower left and create an account with your email. Amazon Cognito emails a 6-digit code to confirm the address is yours.
+2. **Search.** Look up **AAPL**. You see Apple's yearly revenue and dated links to its 10-K annual reports on the SEC's EDGAR site.
+3. **Save.** Add Apple to your watchlist. Saving it twice still leaves one entry. It is still there after you sign out and back in, and another account can't see it.
+4. **Ask.** Choose **Ask Luna** and use the suggested question about the latest annual results. A short answer comes back with numbered citations, and each number links to the filing it came from.
 
-![Architecture: the browser reaches CloudFront, which serves private S3 assets and forwards API calls to API Gateway. API Gateway validates the Cognito JWT and invokes the research Lambda, which uses DynamoDB, SEC EDGAR, Bedrock and CloudWatch. A second Lambda runs the Next.js terminal through OpenNext.](architecture.png)
+### 1.3 How it works
 
-**Request path for one research question.**
+![Architecture: the browser reaches CloudFront, which serves files from a private S3 bucket and forwards API calls to API Gateway. API Gateway checks the Cognito token and calls the research Lambda, which uses DynamoDB, SEC EDGAR, Bedrock and CloudWatch. A second Lambda serves the website's pages.](architecture.png)
 
-1. The browser loads the terminal from CloudFront. Static assets come from a private S3 bucket through origin access control. Page requests go to the terminal Lambda (Next.js packaged with OpenNext).
-2. The sign-in dialog calls the Cognito user pool API and receives a one-hour access token.
-3. The browser calls `/api/class-research/...` through CloudFront with `Authorization: Bearer <access token>`. CloudFront does not cache API responses.
-4. API Gateway's JWT authorizer checks the token's issuer and audience. The research Lambda then also requires `token_use = access` and takes the user ID from the token's `sub` claim, never from the request body.
-5. Lambda reads DynamoDB first. On a hit, it returns the stored research (`HIT`). On a miss, it fetches the issuer's submissions and XBRL company facts from SEC EDGAR, normalizes them, writes a six-hour cache entry and returns them (`MISS`).
-6. For **Ask Luna**, Lambda reserves one unit of the per-user and stack-wide daily AI allowance in DynamoDB, sends the retrieved SEC facts to Nova Micro, and attaches the source links itself.
-7. Each request writes one structured CloudWatch log line with request ID, route, status, latency, cache outcome and AI token counts.
+Here is what happens when you search for a company:
 
-### 1.4 Why each AWS service
+1. Your browser loads the site from **CloudFront**, AWS's content delivery network. The files sit in a private **S3** bucket that only CloudFront can read.
+2. When you sign in, **Cognito** gives your browser an access token that expires after one hour. It works like a temporary ID badge.
+3. Your search goes to **API Gateway** along with that token. API Gateway checks the token before any code runs, and the **Lambda** function checks it a second time. Lambda takes your user ID from the token itself, so nobody can pretend to be someone else by editing a request.
+4. Lambda looks in **DynamoDB** first. If the company's data is already cached, it returns it right away. If not, it downloads the company's filing list and financial data from **SEC EDGAR**, cleans it up, saves it for six hours, and returns it.
+5. When you ask a question, Lambda first checks that you haven't used up your daily AI allowance. Then it sends the SEC facts to **Amazon Nova Micro** on Bedrock. Lambda adds the source links itself, so every link points to a real filing.
+6. Every request leaves one log line in **CloudWatch** with its status, timing and whether the cache was used. That made debugging much easier.
 
-| Service | Role in Luna | Why it was chosen | Alternative considered |
-| --- | --- | --- | --- |
-| Amazon S3 | Private bucket for built web assets. Separate bucket for deployment packages. | Durable, pay-per-GB storage with no server to run. | Amplify Hosting. It would duplicate the CloudFront setup that the terminal already needs. |
-| Amazon CloudFront | One HTTPS entry point. Caches static assets and forwards `/api/*` uncached. | Free TLS and edge caching, with origin access control that keeps S3 private. `PriceClass_100` limits it to the lowest-cost edge locations. | Serving straight from S3 website hosting. That would need a public bucket and has no HTTPS. |
-| Amazon Cognito (Lite tier) | Email sign-up with code verification, sign-in and password reset. | Managed users and JWTs, free for the first 10,000 monthly active users. | Custom auth in Lambda. That means storing password hashes ourselves, which is riskier and more code. |
-| Amazon API Gateway (HTTP API) | Routes terminal and research traffic. Validates JWTs and throttles requests. | Built-in JWT authorizer and per-route throttling at $1.00 per million requests. | REST API. Its extra features are not needed here and it costs about 3.5 times more. |
-| AWS Lambda | Research API (Node.js 22, arm64, 256 MB, 25 s timeout). Terminal SSR through OpenNext (1,024 MB). | The demo has short, irregular traffic. Lambda bills per request and per millisecond, and arm64 is cheaper per GB-second. | EC2 or Fargate. Either would bill around the clock even when nobody is using the demo. |
-| Amazon DynamoDB (on-demand) | Watchlists keyed by Cognito `sub`. Six-hour research cache with TTL. Atomic daily AI counters. | Single-digit-millisecond key lookups, TTL that deletes stale cache entries for free, and conditional writes for exact quotas. | RDS or ElastiCache. Both bill per hour and need a VPC. |
-| Amazon Bedrock (Nova Micro) | Short answers grounded in the retrieved SEC facts. | Managed inference at $0.035 per million input and $0.14 per million output tokens, called through IAM with no API key to store. | Self-hosting a model on a GPU instance. Far more expensive for a few calls a day. |
-| Amazon CloudWatch Logs | Structured request logs and AI token usage, kept for seven days. | Built into Lambda. Short retention keeps storage cost near zero. | A third-party logging service. That adds another account and data leaving AWS. |
-| AWS CloudFormation | One template ([infra/template.yml](https://github.com/Darthh/AWSLunaCS446/blob/main/infra/template.yml)) defines every class resource. | Repeatable deploys and a single command that deletes everything after the demo. | Console click-ops. It cannot be reviewed, repeated or cleanly torn down. |
-| AWS Budgets | $1 monthly budget and a separate $5 class-lab budget, with email alerts. | Early warning before spend grows. Kept outside the stack so the alerts survive teardown. | No alert. Spend would only show up on the monthly bill. |
+### 1.4 Why I chose each AWS service
 
-The terminal chat, which is outside the graded workflow, also calls Claude Sonnet 4.6 and GPT-OSS 120B through Bedrock. It uses Bedrock AgentCore Web Search for current news. Both share the same daily AI allowance described in Section 2.
-
-### 1.5 Security and access control
-
-- **Identity.** API Gateway rejects requests without a valid Cognito JWT. Lambda also rejects ID tokens, so only access tokens work. Access tokens expire after one hour. The app client has no secret, and `PreventUserExistenceErrors` hides whether an email is registered.
-- **Data isolation.** Every watchlist key starts with the caller's Cognito `sub`. The smoke test confirmed that a second account could not read the first account's watchlist.
-- **Least privilege.** The research Lambda role can write only to its own log group, use five DynamoDB actions on its one table, and invoke only the Nova Micro model ARN. The terminal role can invoke only its listed GPT-OSS and Claude Sonnet ARNs and the one AgentCore `web-search.v1` tool. It can use only its S3 cache prefix, and in DynamoDB it can update only the three global counter keys (`AI#GLOBAL`, `WEB_SEARCH#GLOBAL`, `NEWS#GLOBAL`).
-- **Private storage.** The site bucket blocks public access. Only the CloudFront distribution can read it, through origin access control.
-- **Abuse limits.** Research routes are throttled to 2 requests per second with a burst of 2. The API's default route allows 10 per second with a burst of 20.
-
-### 1.6 Data source and terms
-
-The research API uses the SEC's public EDGAR submissions and XBRL company-facts endpoints, which need no API key. The SEC permits reuse of this public information and asks automated clients for at most 10 requests per second and a descriptive user agent. Luna sends its application name and a contact address in the user agent. It makes at most two SEC requests on a cache miss, and the six-hour cache absorbs repeat lookups. [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC fair access](https://www.sec.gov/about/webmaster-frequently-asked-questions) · [SEC reuse policy](https://www.sec.gov/about/privacy-information)
-
-## 2. Cost and teardown
-
-### 2.1 Cost controls built into the stack
-
-| Control | Setting | What it protects against |
+| Service | What it does in Luna | Why I picked it |
 | --- | --- | --- |
-| Research cache | DynamoDB entry per ticker, TTL six hours | Repeated SEC calls and Lambda time on popular tickers |
-| Research throttling | 2 requests/s, burst 2, on the research routes | Request floods and SEC fair-access violations |
-| Per-user AI quota | 5 Ask Luna answers per user per UTC day | One account running up model costs |
-| Stack-wide AI quota | 30 AI calls per UTC day across Ask Luna and terminal chat | Total model spend, however many accounts exist |
-| Model limits | Nova Micro: 360 output tokens, 12-second deadline | Long, expensive generations |
-| Web search caps | 30 chat searches and 100 Recent News searches per UTC day, six-hour news cache | AgentCore charges past the 5,000 free monthly searches |
-| Log retention | 7 days on every class log group | Growing CloudWatch storage |
-| Budget alerts | $1 monthly budget (two actual-spend alerts and one forecast alert) and a $5 class-lab budget | Unnoticed spend |
+| CloudFront and S3 | Serves the website over HTTPS from one address | S3 stores files cheaply, and CloudFront adds HTTPS and speed. The bucket stays private, so the files can only be reached through CloudFront. |
+| Cognito | Accounts, sign-in, email codes and password reset | Free for the first 10,000 users a month. Writing my own login system would mean storing passwords myself, which is risky. |
+| API Gateway (HTTP API) | The API's front door: checks tokens and limits request rate | It checks the sign-in token for me and costs $1 per million requests, less than a third of the older REST API option. |
+| Lambda | Runs the research code and the website's pages | It only runs, and only bills, when someone uses it. A server (EC2) would bill every hour, even though a class demo sits idle most of the time. |
+| DynamoDB (on-demand) | Watchlists, the six-hour cache and daily AI counters | Fast lookups by key, automatic deletion of old cache entries, and no hourly charge. A regular database (RDS) would bill by the hour. |
+| Bedrock (Nova Micro) | Writes the short answer from SEC facts | A very cheap model ($0.035 per million input tokens) with no API key to manage. Hosting my own model on a GPU would cost far more. |
+| CloudWatch | A log line for every request, kept 7 days | Built into Lambda. Keeping logs only a week makes them nearly free. |
+| CloudFormation | One file ([infra/template.yml](https://github.com/Darthh/AWSLunaCS446/blob/main/infra/template.yml)) that creates every resource | I can rebuild the whole system with one command and delete it with one command. |
+| Budgets | Email alerts on a $1 monthly budget and a $5 class budget | They warn me early if something starts costing money. They sit outside the stack, so they keep working after teardown. |
 
-### 2.2 Unit prices used (us-east-1)
+The chat page that came with the original terminal also uses Claude Sonnet 4.6 and GPT-OSS 120B through Bedrock, plus AgentCore Web Search for current news. It isn't part of the graded workflow, but it shares the same daily AI limits.
 
-| Service | Price |
-| --- | --- |
-| Cognito Lite | First 10,000 monthly active users free |
-| API Gateway HTTP API | $1.00 per million requests |
-| Lambda (arm64) | $0.20 per million requests and $0.0000133334 per GB-second. Free tier: 1 million requests and 400,000 GB-seconds per month |
-| DynamoDB on-demand | $0.125 per million read request units and $0.625 per million write request units |
-| Bedrock Nova Micro | $0.035 per million input tokens and $0.14 per million output tokens |
-| AgentCore Web Search | First 5,000 queries per month free, then $7.00 per 1,000 |
-| S3 Standard | $0.023 per GB-month |
-| CloudFront | Always-free tier of 1 TB and 10 million requests per month |
-| CloudWatch Logs | $0.50 per GB ingested |
+### 1.5 Keeping it secure
 
-[Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) · [Lambda pricing](https://aws.amazon.com/lambda/pricing/) · [Cognito pricing](https://aws.amazon.com/cognito/pricing/) · [AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/) · [API Gateway pricing](https://aws.amazon.com/api-gateway/pricing/) · [DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/on-demand/)
+I designed security by asking what the worst thing someone could do with the site is, and closing each door:
 
-### 2.3 Monthly workload estimate
+- **Use the API without signing in.** API Gateway rejects any request without a valid token. Lambda only accepts access tokens, which expire after an hour.
+- **Read someone else's watchlist.** Each watchlist entry is stored under its owner's user ID, taken from their token. My end-to-end test confirmed that a second account couldn't see the first account's list.
+- **Misuse the code's permissions.** Each Lambda function can only touch what it needs. The research function can use one DynamoDB table, write to its own logs, and call one AI model. Nothing else.
+- **Download files straight from S3.** The bucket is private. Only CloudFront can read it.
+- **Flood the API.** Research requests are limited to 2 per second.
 
-**Measured unit cost.** One recorded Ask Luna answer used 508 input tokens and 183 output tokens. That is about **$0.000043** per answer.
+### 1.6 Where the data comes from
 
-**Class deployment as configured.** The stack-wide cap allows at most 30 AI calls per day, about 930 per month. If every capped call went to Nova Micro, model cost would be about **$0.04 per month**. The same calls on Claude Sonnet 4.6 in the terminal chat (about $3.30 and $16.50 per million input and output tokens with US cross-region routing, and about 4,000 input and 600 output tokens per call) would be about **$21 per month**. That is the worst case, reached only if the cap is hit every day. The $1 budget alert would fire within the first days of such use. The capped web searches (at most 130 a day, about 4,030 a month) stay inside the free 5,000. Request-based services stay within their free tiers at class traffic levels.
+All company data comes from the SEC's free EDGAR API. I chose it because the SEC allows reuse of this public data and spells out its rules: at most 10 requests per second, and identify yourself in each request. Luna sends its name and a contact email with every request, makes at most two SEC calls per lookup, and caches results for six hours so the same company isn't downloaded over and over. [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC fair access](https://www.sec.gov/about/webmaster-frequently-asked-questions) · [SEC reuse policy](https://www.sec.gov/about/privacy-information)
 
-**Scenario: 10,000 monthly users with the AI caps raised.** Each user makes 20 company searches, 4 watchlist calls and 5 Ask Luna answers, and loads 10 terminal pages per month. The scenario assumes a 90% research cache hit rate (there are 8 issuers and a six-hour cache) and these Lambda durations: 0.2 s on a hit, 1.0 s on a miss, 3 s for an answer and 0.8 s for a terminal page.
+## 2. Keeping the cost low
 
-| Item | Volume per month | Cost per month |
-| --- | ---: | ---: |
-| Cognito | 10,000 monthly active users | $0.00 (free tier) |
+### 2.1 Built-in limits
+
+Pay-per-use is only cheap if usage can't run away, so these limits are built into the stack:
+
+| Limit | Setting | Why it matters |
+| --- | --- | --- |
+| Research cache | Each company cached for 6 hours | Repeat lookups skip the SEC and finish faster |
+| Rate limit | 2 research requests per second | Stops floods and keeps Luna within the SEC's rules |
+| AI per user | 5 answers per user per day | One account can't run up the bill |
+| AI overall | 30 AI calls per day for the whole site | Caps total model cost, however many accounts exist |
+| Answer length | 360 output tokens at most, 12-second timeout | Stops long, expensive answers |
+| Web search | 130 searches per day, news cached for 6 hours | Stays inside AWS's 5,000 free searches a month |
+| Logs | Deleted after 7 days | Log storage doesn't pile up |
+| Budget alerts | $1 monthly budget and $5 class budget | I get an email before spending becomes a surprise |
+
+### 2.2 What it actually costs
+
+**One answer.** A recorded Ask Luna answer used 508 input tokens and 183 output tokens. That costs about **$0.000043**, less than a hundredth of a cent.
+
+**The class site as it runs today.** The site allows at most 30 AI calls a day. If they all went to Nova Micro, that would be about **4 cents a month**. The worst case is the chat page using Claude Sonnet 4.6 at the cap every single day. At roughly $3.30 and $16.50 per million input and output tokens, and about 4,000 input and 600 output tokens per call, that would be about **$21 a month**. It would trip my $1 budget alert within the first few days, so I would know right away. Web search at its cap is about 4,030 searches a month, under the free 5,000. Everything else stays inside the free tiers at class traffic levels.
+
+**If 10,000 people used it.** I estimated a month in which each person makes 20 searches and 4 watchlist changes, asks 5 questions and loads 10 pages, with 90% of lookups served from the cache. I assumed Lambda takes 0.2 seconds on a cache hit, 1 second on a miss, 3 seconds for an answer and 0.8 seconds for a page.
+
+| Service | Usage per month | Cost per month |
+| --- | --- | ---: |
+| Cognito | 10,000 users | $0.00 (free tier) |
 | API Gateway | 390,000 requests | $0.39 |
 | Lambda | 390,000 requests, 132,500 GB-seconds | $1.85 ($0.00 within the free tier) |
-| DynamoDB | 320,000 read and 240,000 write request units | $0.19 |
+| DynamoDB | 320,000 reads and 240,000 writes | $0.19 |
 | Bedrock Nova Micro | 50,000 answers | $2.17 |
 | CloudWatch Logs | about 0.8 GB | $0.39 |
-| S3 and CloudFront | under 1 GB stored, under 1 TB transferred | $0.02 |
-| **Total** | | **about $5.00 (about $3.16 with the Lambda free tier)** |
+| S3 and CloudFront | under 1 GB stored, under 1 TB sent | $0.02 |
+| **Total** | | **about $5.00 (about $3.16 with Lambda's free tier)** |
 
-The scenario shows that the AI and search caps matter most. If each of the 10,000 users ran 5 chat web searches, 45,000 of those searches would exceed the free 5,000 and cost about **$315 per month**. That single line would be larger than everything else combined. This is why the class stack caps web search and caches Recent News.
+The estimate showed me where the real risk is. Web search is the expensive part: if each of those 10,000 users ran 5 searches, the 45,000 searches beyond the free 5,000 would cost about **$315 a month**. That is more than everything else combined, and it's why web search is capped in the class version.
 
-### 2.4 Teardown
+**Prices I used (us-east-1).** API Gateway HTTP API, $1.00 per million requests. Lambda (arm64), $0.20 per million requests plus $0.0000133334 per GB-second, with 1 million requests and 400,000 GB-seconds free each month. DynamoDB on-demand, $0.125 per million reads and $0.625 per million writes. Nova Micro, $0.035 per million input tokens and $0.14 per million output tokens. AgentCore Web Search, 5,000 free queries a month, then $7 per 1,000. Cognito Lite, free for the first 10,000 monthly users. S3, $0.023 per GB-month. CloudFront, 1 TB and 10 million requests free each month. CloudWatch Logs, $0.50 per GB. [Bedrock](https://aws.amazon.com/bedrock/pricing/) · [Lambda](https://aws.amazon.com/lambda/pricing/) · [Cognito](https://aws.amazon.com/cognito/pricing/) · [AgentCore](https://aws.amazon.com/bedrock/agentcore/pricing/) · [API Gateway](https://aws.amazon.com/api-gateway/pricing/) · [DynamoDB](https://aws.amazon.com/dynamodb/pricing/on-demand/)
 
-After the presentation, the class stack is removed with one command. The report, raw data and code stay in the repository.
+### 2.3 Tearing it down
+
+The project has to be removed after the demo, so I planned for that from the start: every class resource lives in one CloudFormation stack. After my presentation video is recorded, I will run:
 
 ```powershell
 aws login --profile aws-luna-cs446 --region us-east-1
 ./scripts/teardown.ps1 -AccountId <account-id>
 ```
 
-[scripts/teardown.ps1](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/teardown.ps1) checks that the profile points to the expected account and empties the site bucket. It then deletes the `aws-luna-cs446` CloudFormation stack, waits for AWS to confirm the deletion, and removes the separate artifact bucket. The stack holds every class resource: CloudFront, the site bucket, Cognito, API Gateway, both Lambda functions and their IAM roles, DynamoDB and the log groups. The script removes the artifact bucket separately. The stack is tagged `Project=AWSLunaCS446` and `Course=CS446`, so its costs can be filtered in Cost Explorer. To verify, `aws cloudformation describe-stacks --stack-name aws-luna-cs446` should report that the stack does not exist. The budgets are kept on purpose so the account stays monitored. **Status:** the stack stays up for the live demo, and teardown runs after the final presentation.
+The [teardown script](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/teardown.ps1) checks that it is pointed at the right AWS account and empties the website bucket. It deletes the `aws-luna-cs446` stack, waits until AWS confirms it is gone, and deletes the separate bucket that held deployment files. To double-check, `aws cloudformation describe-stacks --stack-name aws-luna-cs446` should say the stack doesn't exist. I am keeping the budget alerts on so the account stays watched, and the report, data and code stay on GitHub.
 
-## 3. Working demo evidence
+**Status:** the site stays up for the demo video, and teardown happens right after it is recorded.
 
-| Check | Result | Evidence |
-| --- | --- | --- |
-| End-to-end AWS smoke test (Nov 28, 2026) | All 8 checks passed: CloudFront delivery, unauthenticated request denied, ID token rejected, access tokens for two users, AAPL search, live EDGAR retrieval, idempotent and private watchlist, Bedrock answer with SEC citations | [terminal-smoke.json](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/terminal-smoke.json) |
-| Recorded answer | Apple revenue of about $478.8 billion for the year ended Sep 26, 2026, versus $416.2 billion the year before, citing the Form 10-K filed Nov 3, 2026 | [Apple fiscal 2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm) |
-| Unit tests (Dec 11, 2026) | 4 of 4 pass: access-token requirement, per-user watchlists, cache and bypass return identical research, citations and quota denial | `npm test`, [test/handler.test.mjs](https://github.com/Darthh/AWSLunaCS446/blob/main/test/handler.test.mjs) |
-| Live endpoint check (Dec 11, 2026) | Class dashboard and chat return HTTP 200. An unauthenticated research request returns HTTP 401 | `curl` against the CloudFront URL |
-| Demo configuration | The deployed stack has benchmark bypass disabled, so users cannot skip the cache | Normal `deploy.ps1` run without `-Benchmark` |
+## 3. Proof that the demo works
+
+| Check | Result |
+| --- | --- |
+| Full AWS test (Nov 28, 2026) | All 8 checks passed. The site loads, requests without sign-in are blocked, the wrong kind of token is rejected, two separate users can sign in, AAPL search works with live SEC data, saving twice makes one private watchlist entry, and Ask Luna answers with SEC citations. [Results file](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/terminal-smoke.json) |
+| Sample answer | Apple's revenue was about $478.8 billion for fiscal 2026, up from $416.2 billion the year before, citing the [10-K filed Nov 3, 2026](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm) |
+| Unit tests (Dec 11, 2026) | 4 of 4 pass: sign-in required, watchlists kept separate, cached and fresh data identical, answers carry citations |
+| Live check (Dec 11, 2026) | The site and chat pages load. A request without sign-in is blocked (HTTP 401). |
+| Demo settings | The cache-skipping test mode is off, so normal users can't bypass the cache |
 
 ## 4. Experiment
 
 ### 4.1 Hypothesis
 
-**For repeated AAPL research requests through the deployed AWS endpoint, a warm DynamoDB research cache reduces pooled client-side p95 latency by at least 35% compared with fetching the same data directly from SEC EDGAR.**
+The whole point of the cache is speed, so I wanted to know whether it helps the requests people notice most: the slow ones.
 
-The reduction is computed as `100 × (1 − cached p95 / bypass p95)` over all 36 requests per arm. The hypothesis is false if the pooled reduction is below 35%. That could happen if DynamoDB reads, Lambda overhead or the network path dominated the response time, so that skipping the SEC calls saved little. The 35% threshold was set before measuring. It means removing two upstream HTTPS calls should save at least a third of the tail latency to be worth the cache's extra complexity.
+**Hypothesis: for repeated AAPL lookups on the live site, using the DynamoDB cache makes the p95 response time at least 35% faster than fetching the same data straight from the SEC.**
 
-### 4.2 Experiment design
+p95 is the time that 95% of requests beat, so it measures the slow end. I picked 35% before measuring. Skipping two SEC downloads should save at least a third of the slow-request time. If it didn't, the cache wouldn't be worth the extra code. The hypothesis fails if the reduction comes in under 35%, which could happen if most of the time were spent somewhere else, such as the network or Lambda itself.
 
-| Variable | Definition |
+I calculated the reduction as 100 × (1 − cached p95 ÷ bypass p95), using all 36 requests in each group.
+
+### 4.2 Design
+
+I compared two versions of the same request:
+
+| Variable | What it was |
 | --- | --- |
-| Independent variable | **Cache mode**, two arms. **Cached** reads a warm DynamoDB entry (`HIT`). **Bypass** (the comparison arm) skips the cache read and write and fetches the same two EDGAR resources on every request (`BYPASS`). |
-| Dependent variable | Client elapsed time in milliseconds, from just before `fetch` is called until the full response body has been read. Summarized as p50 and p95 for each run and pooled. |
-| Controlled variables | Ticker (AAPL), CloudFront URL and region (`us-east-1`), deployed stack version, Lambda configuration (256 MB, arm64, Node.js 22), one client machine and one Node.js v24.16.0 process, one authenticated test account, sequential requests, 550 ms pacing, a 28 s client timeout, `no-store` requests, CloudFront API caching disabled, the same response schema. |
-| Secondary observations | HTTP status, cache marker, API Gateway request ID, SHA-256 of the canonical payload. |
+| Independent (what I changed) | **Cache mode.** *Cached* reads the saved copy from DynamoDB. *Bypass* skips the cache and downloads from the SEC every time. Bypass is the comparison group. |
+| Dependent (what I measured) | Time in milliseconds from sending the request until the whole response arrived, reported as p50 (the median) and p95. |
+| Controlled (kept the same) | Same company (AAPL), website address and region (us-east-1). Same deployed code and Lambda settings (256 MB, arm64, Node.js 22). Same laptop, Node.js v24.16.0 process and test account. One request at a time, a 550 ms pause between requests, a 28-second timeout, and caching turned off in the client and in CloudFront for API calls. |
 
-**Pairing and order.** Each run has 12 pairs. Each pair is one cached and one bypass request sent back to back, so both arms see the same network conditions. The arm that goes first alternates within a run. The first pair's order also flips between runs (Run 1 starts bypass-first, Run 2 cached-first, Run 3 bypass-first). This balances any order or warm-connection effect across the arms (Appendix A shows the order of every pair).
+**A fair comparison.** I sent requests in pairs, one cached and one bypass, back to back, so both saw the same network conditions. I alternated which one went first, and flipped the starting order between runs, so neither group got a head start. Appendix A lists the order of every pair.
 
-**Runs.** There are three independent runs. Each starts with its own warm-up and its own HIT check, which shows whether the result repeats rather than coming from a single burst.
+**Three runs.** I repeated the test three times, each with its own warm-up, to make sure the result wasn't a one-time fluke. That makes 3 runs × 12 pairs × 2 requests = 72 timed requests.
 
-**Why p95.** Users notice slow requests, and the rubric asks for tail latency. With 12 values per arm, p95 by inclusive linear interpolation lies between the two largest observations, so the pooled p95 over 36 values is the primary metric. The per-run p95 values show the spread between runs.
+### 4.3 How I collected the data
 
-### 4.3 Data collection procedure
+Anyone with access to the repository can repeat this with its scripts:
 
-1. **Deploy the measurement configuration.** `./scripts/deploy.ps1 -AccountId <id> -Benchmark` sets `BenchmarkEnabled=true`. Only in this mode does the research route accept `?cache=bypass` from an authenticated caller.
-2. **Create the client identity.** `node scripts/verify-aws.mjs <site> <pool> <client> docs/results` creates a temporary Cognito test user and obtains an access token. It then runs [scripts/benchmark.mjs](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/benchmark.mjs) and deletes the test users at the end.
-3. **Generate the workload.** For each of three runs, the script first sends two unmeasured requests to `GET /api/class-research/research/AAPL`. The first fills the cache if needed, and the second must return `HIT`, otherwise the run stops. It then sends 12 pairs, one cached and one `?cache=bypass` request each, alternating which goes first. It waits 550 ms after each response before the next request, which keeps the load under the 2 requests per second route limit.
-4. **Measure.** The timer starts (`performance.now()`) immediately before `fetch` and stops after `await response.text()`. Each request carries `Authorization: Bearer <access token>` and `cache-control: no-store`, with a 28-second abort. Timeouts and HTTP errors are recorded in the same dataset instead of being dropped.
-5. **Validate every observation.** Status must be 200 and the marker must be `HIT` or `BYPASS` as expected. The JSON body is canonicalized (keys sorted, retrieval timestamp removed) and hashed with SHA-256. All 72 hashes must match, which shows both arms returned the same filing data. A pilot run showed that DynamoDB and the upstream path return keys in different orders, which is why the final runs use the canonical hash.
-6. **Save and analyze.** The script writes [latency.json](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/latency.json) (configuration plus all requests) and [latency.csv](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/latency.csv). `python scripts/analyze.py` refuses to proceed if any request failed, any hash differs, or any run or arm is incomplete. It then writes [summary.json](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/summary.json) and the figure.
-7. **Restore the demo configuration.** Run `./scripts/deploy.ps1 -AccountId <id>` without `-Benchmark`, which disables bypass again.
+1. **Turn on test mode.** `./scripts/deploy.ps1 -AccountId <id> -Benchmark` deploys the stack with a switch that lets a signed-in tester add `?cache=bypass` to a request. Normal users never have this.
+2. **Create a test user.** `node scripts/verify-aws.mjs <site> <pool> <client> docs/results` creates a temporary Cognito user, signs in, runs the [benchmark script](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/benchmark.mjs), and deletes the user at the end.
+3. **Warm up.** Before each run, the script sends two untimed requests. The second must come back as a cache hit, or the run stops. This guarantees the "cached" group really is cached.
+4. **Send the pairs.** The script sends 12 pairs per run to `GET /api/class-research/research/AAPL`, one normal and one with `?cache=bypass`, alternating which goes first. It pauses 550 ms after each response, which keeps the load under the 2-per-second limit.
+5. **Time each request.** The timer (`performance.now()`) starts right before the request is sent and stops after the full response has been read. Every request carries the sign-in token and a no-cache header, and gives up after 28 seconds. Any failure would be recorded, not thrown away.
+6. **Check every response.** Each one must be HTTP 200 with the right label, HIT or BYPASS. I also fingerprinted each response with a SHA-256 hash, after sorting its fields and removing the timestamp, to prove both groups returned exactly the same data. A practice run showed that the two paths list fields in a different order, which is why the fields are sorted first.
+7. **Save and analyze.** Results go to [latency.json](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/latency.json) and [latency.csv](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/latency.csv). `python scripts/analyze.py` stops with an error if any request failed, any response differed or any run is incomplete. Otherwise it writes [summary.json](https://github.com/Darthh/AWSLunaCS446/blob/main/docs/results/summary.json) and the chart.
+8. **Turn test mode off.** Redeploy without `-Benchmark`.
 
-**Measurement configuration.** The run started on 2026-11-28 at 02:48 UTC from a single Windows client, using Node.js v24.16.0 over the public internet to CloudFront. The path was CloudFront, then the API Gateway HTTP API, then the research Lambda (256 MB, arm64), then DynamoDB on-demand and, for bypass, SEC EDGAR.
+The measurement started on Nov 28, 2026 at 02:48 UTC, from my Windows laptop over the public internet. Each request went through CloudFront, API Gateway and the research Lambda to DynamoDB, and bypass requests also went on to SEC EDGAR.
 
-### 4.4 Data collected
+### 4.4 The data
 
-The dataset has **72 measured observations**: 3 runs × 12 pairs × 2 arms. All 72 returned HTTP 200 with the expected marker and the same canonical payload hash. There were no failures or timeouts. Every observation is listed in Appendix A and in the raw CSV.
+All 72 requests succeeded, with the right label and identical data. There were no failures and no timeouts. The table summarizes each group in each run, and Appendix A lists every request.
 
-| Run | Arm | n | min | p25 | p50 | p75 | p95 | max |
+| Run | Group | n | min | p25 | p50 | p75 | p95 | max |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | Cached | 12 | 151.13 | 218.12 | 285.65 | 298.10 | 341.29 | 371.40 |
 | 1 | Bypass | 12 | 827.83 | 915.09 | 984.47 | 1,093.68 | 1,316.95 | 1,488.67 |
@@ -185,84 +187,86 @@ The dataset has **72 measured observations**: 3 runs × 12 pairs × 2 arms. All 
 | All | Cached | 36 | 108.24 | 177.17 | 275.94 | 295.38 | 378.49 | 459.37 |
 | All | Bypass | 36 | 793.45 | 886.95 | 940.99 | 988.20 | 1,181.45 | 1,488.67 |
 
-All values are client latency in milliseconds. Percentiles use inclusive linear interpolation.
+All times are in milliseconds. Percentiles use inclusive linear interpolation.
 
-### 4.5 Data analysis
+### 4.5 Analysis
 
-Four analyses were used. Each one compares both arms in every run.
+I looked at the results four ways, because a single number can be misleading.
 
-**(a) Percentiles per run and pooled (primary test).**
+**1. Percentiles (the main test).**
 
 | Run | Cached p50 | Cached p95 | Bypass p50 | Bypass p95 | p95 reduction | Meets 35%? |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: |
 | 1 | 285.65 | 341.29 | 984.47 | 1,316.95 | 74.08% | Yes |
 | 2 | 242.91 | 313.81 | 973.48 | 1,115.70 | 71.87% | Yes |
 | 3 | 275.94 | 426.58 | 926.54 | 1,007.38 | 57.65% | Yes |
-| **Pooled** | **275.94** | **378.49** | **940.99** | **1,181.45** | **67.96%** | **Yes** |
+| **All runs** | **275.94** | **378.49** | **940.99** | **1,181.45** | **67.96%** | **Yes** |
 
-The median (p50) fell by 70.7% pooled, from 940.99 ms to 275.94 ms. The tail result holds for the median as well.
+The cache cut p95 by 67.96% overall and passed 35% in every run. The median fell by 70.7%, from 941 ms to 276 ms, so typical requests got faster too, not only the slow ones.
 
-![Panel A plots every request by run and arm with its median. Panel B plots p50 and p95 by run for each arm. Panel C plots the paired saving (bypass minus cached) for every pair with the run median.](results/latency.png)
+![Panel A shows every request by run and group, with its median. Panel B shows p50 and p95 for each run. Panel C shows the saving in each pair (bypass minus cached), with the run median.](results/latency.png)
 
-**(b) Distribution and run-to-run spread (Figure, panels A and B).** The two arms do not overlap anywhere. The slowest cached request (459.37 ms) is faster than the fastest bypass request (793.45 ms). Cached p95 varied from 313.81 to 426.58 ms across runs, and bypass p95 from 1,007.38 to 1,316.95 ms. The bypass arm has the wider overall range (793 to 1,489 ms, against 108 to 459 ms for cached), which is expected because it depends on SEC response times. Per-run interquartile ranges were 58 to 179 ms for bypass and 72 to 122 ms for cached.
+**2. The spread (panels A and B).** The two groups don't overlap at all: the slowest cached request (459 ms) was still faster than the fastest bypass request (793 ms). Bypass times varied more, from 793 to 1,489 ms against 108 to 459 ms for cached. That makes sense, because bypass depends on how fast the SEC responds at that moment.
 
-**(c) Paired differences (panel C).** Within each pair, saving = bypass − cached. The cached request was faster in **12 of 12 pairs in every run (36 of 36)**. The median saving was 723.50 ms in Run 1, 733.59 ms in Run 2 and 654.61 ms in Run 3, or 695.84 ms pooled. The smallest saving in any pair was 377.80 ms. An exact two-sided sign test against a 50/50 chance gives **p ≈ 2.9 × 10⁻¹¹**.
+**3. Head-to-head pairs (panel C).** In all 36 pairs, the cached request was faster. The median saving was 696 ms (724, 734 and 655 ms in runs 1 to 3), and the smallest saving in any pair was 378 ms. If the cache made no difference, winning 36 out of 36 would be like flipping heads 36 times in a row. A sign test puts the chance of that at about 3 in 100 billion (p ≈ 2.9 × 10⁻¹¹).
 
-**(d) Uncertainty of the pooled p95 reduction.** A bootstrap with 10,000 resamples, drawing with replacement within each run and arm (seed 446), gives a **95% interval of 59.73% to 77.00%**. The whole interval is above the 35% threshold, so the conclusion does not depend on a lucky draw of tail values.
+**4. How sure am I about 68%?** A bootstrap re-samples my own data 10,000 times to see how much the result could move. It puts the reduction between **59.7% and 77.0%** with 95% confidence. Even the low end is far above 35%.
 
-The analysis is fully scripted in [scripts/analyze.py](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/analyze.py). It uses no means, only medians, percentiles and paired differences.
+The [analysis script](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/analyze.py) uses medians, percentiles and paired differences rather than averages, because a few slow requests can pull an average around.
 
-### 4.6 Interpretation and conclusion
+### 4.6 What it means
 
-**Conclusion: supported, under the measured conditions.** Pooled p95 fell by 67.96%, almost twice the 35% threshold. Each run passed the threshold on its own (74.08%, 71.87%, 57.65%), and the bootstrap interval sits entirely above it.
+**Conclusion: supported.** The cache cut p95 latency by 67.96%, nearly double my 35% target, and every run passed on its own (74.08%, 71.87% and 57.65%).
 
-**Why the data supports it.** Both arms share the same client, CloudFront, API Gateway, Lambda and response size. The only difference is two HTTPS requests from Lambda to `data.sec.gov` (the submissions index and the XBRL company-facts file) plus normalizing the facts, against one DynamoDB `GetItem`. The paired savings of roughly 650 to 730 ms per run match the cost of those two upstream calls. Apple's company-facts file is large, so the facts call is the bigger of the two. The cached arm's absolute latency (p50 around 276 ms) is mostly the shared path of client network, CloudFront, API Gateway and Lambda. That shared floor is why the reduction is about 68% rather than close to 100%.
+**Why it worked.** Both groups took exactly the same path: my laptop, CloudFront, API Gateway and Lambda. The only difference was inside Lambda, which did either one quick DynamoDB read or two downloads from the SEC. Those are the filing list and the financial data, and the financial data is a large file for a company Apple's size. The savings of about 650 to 730 ms per run match the time those two downloads take. Cached requests still took about 276 ms, which is the shared trip through the internet and AWS. That shared part is why the improvement is 68% and not close to 100%.
 
-**Run-to-run differences.** Run 3 had the smallest reduction (57.65%), for two reasons. Its cached arm had two slower requests (459.37 and 399.75 ms) that pushed the cached p95 up, and its bypass arm happened to be the fastest of the three runs (p95 1,007.38 ms). Bypass p95 fell steadily from Run 1 to Run 3, which points to SEC-side or network variation during the measurement window rather than a change in Luna. Even in the least favorable run, the reduction cleared the threshold by about 23 percentage points.
+**Why it matters.** Users wait about 0.7 seconds less on every repeat lookup, and Luna sends the SEC far fewer requests, which keeps it well within the SEC's fair-use rules.
 
-**Limits and threats to validity.**
+**Why run 3 was lower.** Run 3 improved by "only" 57.65%. Two of its cached requests happened to be slower (459 and 400 ms), and the SEC happened to be fastest during that run. The SEC's p95 dropped from run to run, which points to changing conditions at the SEC or on the network, not a change in Luna. Even this run beat the target by about 23 points.
 
-- *Internal validity.* The runs were sequential, from one client, within a few minutes on one evening. Time-of-day drift was handled by pairing requests and alternating their order, but not removed. Lambda stayed warm, so cold starts are not included. The pacing kept requests from overlapping.
-- *Construct validity.* Client latency includes the public internet path to CloudFront. That adds noise but is what a user experiences. The benchmark targets the research API directly and leaves out page rendering, the terminal proxy and AI generation time.
-- *External validity.* The test used one ticker (AAPL, a large XBRL file), one region and a warm cache only. A real workload mixes hits and misses. With hit rate *h*, expected latency falls roughly in proportion to *h*, so a low-traffic ticker that is rarely cached would see little benefit. Results could differ for small issuers with smaller filings, for concurrent clients (where SEC rate limits and Lambda concurrency matter), and from other regions.
-- *Statistical.* With 12 values per arm, each run's p95 depends on the two slowest requests, so per-run p95 values are noisy. Pooling, the bootstrap interval and the paired sign test reduce that dependence on a single run.
+**Limits.** This test shows a lot, but not everything:
 
-**What would change the conclusion.** The bootstrap lower bound (59.73%) is about 25 percentage points above the threshold. The conclusion would flip only if the SEC served responses much faster, or if the shared path (network, CloudFront, Lambda) became much slower, so that the cache saved a smaller share of the total. A follow-up study could add cold-cache requests, several tickers of different filing sizes, concurrent clients and a second region.
+- *Conditions.* I ran everything from one laptop, one request at a time, within a few minutes on one evening. Pairing and alternating the order help with this but don't remove it. Lambda was already warm, so cold starts aren't included.
+- *What I measured.* The times include the internet trip to AWS. That adds noise, but it is what a real user feels. I measured the research API only, not page loading or how long AI answers take.
+- *Real-world use.* I tested one company with a large filing, one AWS region and a warm cache. Real traffic mixes cache hits and misses, so the real speed-up depends on how often a company is already cached. A rarely viewed company would benefit less. Smaller companies, many users at once, or other regions could all give different results.
+- *Small samples.* With 12 requests per group in each run, a run's p95 depends on its two slowest requests. That's why I also combined the runs and used the paired comparison and the bootstrap.
 
-## 5. Changes from the proposal
+**What would change my mind.** The low end of the bootstrap range (59.7%) is still about 25 points above the target. The result would flip only if the SEC became much faster, or the shared part of the trip became much slower. Next I would test cold caches, more companies of different sizes, several users at once, and a second region.
 
-| Proposal | What was delivered | Reason |
+## 5. What changed from my proposal
+
+| Proposal | What I built | Why |
 | --- | --- | --- |
-| Stock charts, market sentiment, company news, portfolio comparisons and watchlists in the first version | The graded workflow is search, watchlist and one cited AI answer for eight SEC issuers. The imported terminal keeps chat and some research pages, but charts, sentiment, news and portfolio comparison are outside the evaluated workflow. | The proposal feedback asked to pick the demo path first. A complete, measurable path beat many partial features. |
-| "Market data integrations" with no named provider | SEC EDGAR filings and XBRL company facts | The feedback asked to check the data terms. EDGAR is public, free, documented and allows reuse within fair-access limits. |
-| Sign-in mentioned only in the demo | Amazon Cognito user pool with email verification, one-hour access tokens, JWT validation in API Gateway and an access-token check in Lambda | The feedback asked to add Cognito. It also gives each watchlist a trusted owner ID. |
-| S3, CloudFront, API Gateway, Lambda, DynamoDB, Bedrock, CloudWatch | All delivered as proposed, defined in one CloudFormation template. A second Lambda serves the Next.js terminal through OpenNext. | The terminal UI was reused from the earlier Luna-LPL11 project (MIT license) instead of being rebuilt. |
-| Cache repeated requests, limit AI calls, keep the Lab 3 budget alert, remove the deployment after the demo | All kept. Added the six-hour TTL cache, per-user and stack-wide AI quotas, route throttling, web search caps, seven-day log retention and a teardown script. | The cache also became the subject of the experiment. |
-| A future subscription with higher AI limits | Not built | Out of scope for the class. Quotas are already stored per user, so a paid tier could raise them later. |
-| (not in proposal) | Bedrock AgentCore Web Search in the terminal chat, with up to six numbered sources | Gives chat answers current sources, within the free 5,000 searches per month. |
+| Stock charts, sentiment, news, portfolio comparison and watchlists | One complete path: sign in, search, save and a cited answer, for eight companies. The imported terminal still has a chat page and some research pages, but they aren't part of the graded workflow. | The feedback on my proposal said to pick the demo path first. One path that fully works and can be measured beats many half-finished features. |
+| "Market data integrations," with no source named | SEC EDGAR filings and financial data | The feedback asked me to check data terms. The SEC's data is free, documented and allowed to be reused. |
+| Sign-in mentioned only in the demo | Amazon Cognito accounts with email verification, and token checks in both API Gateway and Lambda | The feedback asked for Cognito. It also gives each watchlist an owner the system can trust. |
+| S3, CloudFront, API Gateway, Lambda, DynamoDB, Bedrock, CloudWatch | All built as planned, in one CloudFormation template. A second Lambda serves the website's pages. | I reused the interface from my earlier [Luna-LPL11 project](https://github.com/Darthh/Luna-LPL11-Hackathon) (MIT license) instead of rebuilding it. |
+| Cache requests, limit AI calls, keep the budget alert, remove everything after the demo | All done, plus rate limits, web search caps, short log retention and a teardown script | The cache ended up being the subject of my experiment. |
+| A paid subscription with higher AI limits | Not built | Out of scope for the class. Limits are already stored per user, so a paid tier could raise them later. |
+| (not in the proposal) | AgentCore Web Search in the chat page, with up to six numbered sources | Gives chat answers current sources, within the free 5,000 searches a month. |
 
-## 6. Code repository and README
+## 6. Code and README
 
-The code is at [github.com/Darthh/AWSLunaCS446](https://github.com/Darthh/AWSLunaCS446). The repository is private, so reviewers need GitHub access. Its [README](https://github.com/Darthh/AWSLunaCS446#readme) covers the purpose, architecture, a demo walkthrough, the data sources and cost controls, the experiment, local setup (`npm ci`, `npm test`, `npm start`), deployment, reproduction and teardown.
+All the code is at [github.com/Darthh/AWSLunaCS446](https://github.com/Darthh/AWSLunaCS446). The repository is private, so reviewers need GitHub access. The [README](https://github.com/Darthh/AWSLunaCS446#readme) explains what Luna does, the architecture, a demo walkthrough, the data sources and cost limits, the experiment, and how to run, deploy, reproduce and tear down the project.
 
-| Path | Contents |
+| Folder | What's in it |
 | --- | --- |
-| `src/` | Research Lambda: auth checks, SEC retrieval and normalization, cache, watchlists, quotas, Bedrock answers |
-| `infra/template.yml` | CloudFormation template for every class AWS resource |
-| `scripts/` | Deploy, teardown, test-user provisioning, smoke test, benchmark, analysis |
-| `test/` | Unit tests for access control, watchlist isolation, cache equivalence and citations |
-| `docs/` | This report, the architecture diagram, raw and analyzed experiment data |
-| `lpl11/` | Imported Luna-LPL11 Next.js terminal with the class sign-in dialog and research page (MIT license) |
+| `src/` | The research Lambda: sign-in checks, SEC downloads, the cache, watchlists, AI limits and answers |
+| `infra/template.yml` | The CloudFormation template for every class AWS resource |
+| `scripts/` | Deploy, teardown, test users, end-to-end test, benchmark and analysis |
+| `test/` | Unit tests for sign-in checks, separate watchlists, the cache and citations |
+| `docs/` | This report, the architecture diagram, and the raw and analyzed experiment data |
+| `lpl11/` | The Luna-LPL11 website I reused, with the class sign-in and research page added (MIT license) |
 
 ## 7. AI-use disclosure
 
-OpenAI Codex helped with debugging and guidance while the system was built. Anthropic Claude Code helped organize and format this report and the presentation slides, and added the spread table, sign test and bootstrap interval to the existing analysis script. All measurements come from the deployed AWS stack and are reproducible from the saved raw data. Inside the application, Amazon Bedrock Nova Micro writes each research answer from retrieved SEC evidence, and the interface shows the source links next to it.
+OpenAI Codex helped with debugging and guidance while I built the system. Anthropic Claude Code helped organize, word and format this report and the presentation slides, and added the spread table, sign test and bootstrap to my analysis script. All measurements come from the deployed AWS stack and can be reproduced from the saved raw data. Inside the app, Amazon Nova Micro writes each answer from the SEC data the backend retrieved, and the page shows the source links next to it.
 
 <!-- pagebreak -->
 
-## Appendix A. Raw latency for every pair
+## Appendix A. Every timed request
 
-Client latency in milliseconds. "Order" shows which arm was sent first in the pair (C = cached, B = bypass). Every request returned HTTP 200 with the expected `HIT` or `BYPASS` marker and the same canonical payload hash (`942ddcd4…c54702`).
+Times are in milliseconds. "Order" shows which request in the pair went first (C = cached, B = bypass). Every request returned HTTP 200 with the expected HIT or BYPASS label and the same data fingerprint (`942ddcd4…c54702`).
 
 <div class="raw">
 
@@ -291,6 +295,6 @@ aws login --profile aws-luna-cs446 --region us-east-1
 ./scripts/deploy.ps1 -AccountId <account-id> -Benchmark
 node scripts/verify-aws.mjs <site-url> <pool-id> <client-id> docs/results
 python scripts/analyze.py          # summary.json and latency.png from the saved raw data
-./scripts/deploy.ps1 -AccountId <account-id>    # disable bypass again for the demo
+./scripts/deploy.ps1 -AccountId <account-id>    # turn test mode off again
 ./scripts/teardown.ps1 -AccountId <account-id>  # after the presentation
 ```

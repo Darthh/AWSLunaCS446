@@ -17,27 +17,23 @@ BROWSERS = [
 ]
 
 CSS = """
-@page { size: letter; margin: 0.7in 0.7in 0.75in;
-  @top-left { content: "CS 446 / FINAL PROJECT REPORT"; font: 600 7.5pt 'Segoe UI', Arial, sans-serif; color: #1b5faa; letter-spacing: .06em; }
-  @bottom-left { content: "Luna Terminal · Patrick Valdivia"; font: 7.5pt 'Segoe UI', Arial, sans-serif; color: #6b7280; }
-  @bottom-right { content: counter(page); font: 7.5pt 'Segoe UI', Arial, sans-serif; color: #6b7280; } }
-body { font: 9.6pt/1.45 'Segoe UI', Arial, sans-serif; color: #1f2937; }
-h1 { font-size: 22pt; margin: 0 0 2pt; color: #111827; }
-h1 + p { color: #4b5563; margin-top: 0; }
-h2 { font-size: 13.5pt; color: #111827; margin: 16pt 0 6pt; break-after: avoid; }
-h3 { font-size: 10.8pt; color: #1b5faa; margin: 12pt 0 4pt; break-after: avoid; }
-p, li { margin: 0 0 6pt; }
-a { color: #1b5faa; }
-code { font: 8.6pt Consolas, monospace; background: #f1f5f9; padding: 0 2pt; border-radius: 2pt; }
-pre { background: #f1f5f9; padding: 6pt 8pt; border-radius: 4pt; break-inside: avoid; }
-pre code { background: none; padding: 0; }
-table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 8.3pt; break-inside: auto; }
+@page { size: letter; margin: 0.8in 0.85in;
+  @bottom-center { content: counter(page); font: 9pt 'Segoe UI', Arial, sans-serif; color: #777; } }
+body { font: 10.5pt/1.55 'Segoe UI', Arial, sans-serif; color: #222; }
+h1 { font-size: 22pt; margin: 0 0 2pt; color: #111; }
+h1 + p { color: #555; margin-top: 0; }
+h2 { font-size: 14pt; color: #111; margin: 20pt 0 6pt; break-after: avoid; }
+h3 { font-size: 11.5pt; color: #111; margin: 14pt 0 4pt; break-after: avoid; }
+p, li { margin: 0 0 7pt; }
+a { color: #1a4f8b; }
+code { font: 9pt Consolas, monospace; }
+pre { background: #f5f5f5; padding: 6pt 8pt; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; break-inside: auto; }
 tr { break-inside: avoid; }
-th { background: #1b5faa; color: white; text-align: left; padding: 3.5pt 5pt; font-weight: 600; }
-td { padding: 3.5pt 5pt; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-tbody tr:nth-child(even) td { background: #f5f8fc; }
-img { display: block; max-width: 100%; margin: 6pt auto 10pt; break-inside: avoid; }
-.raw table { font-size: 7.6pt; }
+th { text-align: left; font-weight: 600; padding: 4pt 6pt; border-bottom: 1.2px solid #333; }
+td { padding: 4pt 6pt; border-bottom: 1px solid #ddd; vertical-align: top; }
+img { display: block; max-width: 100%; margin: 8pt auto 12pt; break-inside: avoid; }
+.raw table { font-size: 8pt; }
 .pb { break-after: page; }
 """
 
