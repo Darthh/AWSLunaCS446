@@ -32,7 +32,7 @@ async function forward(request, { params }) {
   const authorization = request.headers.get("authorization");
   if (resource && authorization) headers.set("authorization", authorization);
   // Questions (POST ask) and the saved watchlists (PUT watchlists) carry a JSON body
-  const body = request.method === "POST" || resource === "watchlists" ? await request.text() : undefined;
+  const body = request.method === "POST" || request.method === "PUT" ? (await request.text()) || undefined : undefined;
   if (body) {
     // Same caps as the Lambda, checked here so big bodies never leave this server
     if (body.length > (resource === "watchlists" ? 131072 : 4096)) return Response.json({ error: "That request is too large." }, { status: 413 });
