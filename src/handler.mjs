@@ -9,9 +9,9 @@ class HttpError extends Error {
 }
 
 // Reads the JSON body and turns bad or huge input into a clear 400 error
-function readBody(event) {
-  if (event.isBase64Encoded || typeof event.body !== "string" || event.body.length > 4096) {
-    throw new HttpError(400, "Submit a JSON request of up to 4 KB.");
+function readBody(event, limit = 4096) {
+  if (event.isBase64Encoded || typeof event.body !== "string" || event.body.length > limit) {
+    throw new HttpError(400, `Submit a JSON request of up to ${limit / 1024} KB.`);
   }
   try {
     return JSON.parse(event.body) ?? {};
@@ -27,6 +27,46 @@ function respond(statusCode, value, headers = {}) {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
     body: JSON.stringify(value),
   };
+}
+
+// The site's watchlist page: up to 10 named lists of up to 60 tickers, each with an optional share count.
+// The limits and the ticker pattern match terminal/lib/watchlist.js
+const SYMBOL = /^\^?[A-Z0-9][A-Z0-9.\-=^]{0,14}$/;
+function cleanLists(raw) {
+  const bad = () => new HttpError(400, "That watchlist could not be saved.");
+  if (!Array.isArray(raw) || raw.length < 1 || raw.length > 10) throw bad();
+  const ids = new Set();
+  const lists = raw.map((list) => {
+    const name = typeof list?.name === "string" ? list.name.trim().replace(/\s+/g, " ").slice(0, 40) : "";
+    const { id, items } = list ?? {};
+    if (!Number.isInteger(id) || id < 0 || id > 9 || ids.has(id) || !name || !Array.isArray(items) || items.length > 60) throw bad();
+    ids.add(id);
+    const symbols = new Set();
+    return {
+      id, name,
+      items: items.map((item) => {
+        const shares = item?.shares ?? null;
+        if (!SYMBOL.test(item?.symbol) || symbols.has(item.symbol)) throw bad();
+        if (shares !== null && !(typeof shares === "number" && shares > 0 && shares <= 1e12)) throw bad();
+        symbols.add(item.symbol);
+        return { symbol: item.symbol, name: typeof item.name === "string" ? item.name.slice(0, 120) : null, shares };
+      }),
+    };
+  });
+  // List 0 is "My watchlist". It always exists and comes first
+  if (lists[0].id !== 0) throw bad();
+  return lists;
+}
+
+// The research page saves tickers one at a time (the WATCH# rows), and those rows are the first list.
+// So the first list keeps its saved order and shares for tickers still saved, and gains any added since
+function withSavedTickers(lists, tickers) {
+  const [first, ...rest] = lists ?? [{ id: 0, name: "My watchlist", items: [] }];
+  const kept = first.items.filter(({ symbol }) => tickers.includes(symbol));
+  const added = tickers
+    .filter((symbol) => !kept.some((item) => item.symbol === symbol))
+    .map((symbol) => ({ symbol, name: findCompany(symbol)?.name ?? null, shares: null }));
+  return [{ ...first, items: [...kept, ...added] }, ...rest];
 }
 
 // CloudFront sends a longer path, so we trim it back to the plain /api routes below
@@ -73,6 +113,21 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
     if (method === "GET" && path === "/api/watchlist") {
       const saved = await store.getWatchlist(owner);
       return respond(200, { companies: saved.map((symbol) => findCompany(symbol) ?? { symbol }) });
+    }
+    // Every list on the watchlist page, in order, with shares. PUT replaces them all
+    if (path === "/api/watchlists" && (method === "GET" || method === "PUT")) {
+      record.route = "watchlists";
+      const tickers = await store.getWatchlist(owner);
+      if (method === "GET") return respond(200, { lists: withSavedTickers(await store.getWatchlists(owner), tickers) });
+      const lists = cleanLists(readBody(event, 131072).lists);
+      await store.putWatchlists(owner, lists);
+      // Keep the research page's rows in step with the first list
+      const first = lists[0].items.map(({ symbol }) => symbol);
+      await Promise.all([
+        ...first.filter((symbol) => !tickers.includes(symbol)).map((symbol) => store.setWatchlist(owner, symbol, true)),
+        ...tickers.filter((symbol) => !first.includes(symbol)).map((symbol) => store.setWatchlist(owner, symbol, false)),
+      ]);
+      return respond(200, { lists });
     }
     // Paths that end in a ticker, like /api/research/AAPL or /api/watchlist/BRK-B
     const [, area, symbol] = /^\/api\/(research|watchlist)\/([A-Z0-9][A-Z0-9.=-]{0,14})$/.exec(path) ?? [];

@@ -6,6 +6,24 @@
 // into hundreds of upstream quote requests per refresh.
 export const MAX_WATCHLIST_ITEMS = 60;
 
+// Named lists per account. List 0 is the original watchlist every account
+// has; it can be renamed but not deleted, so there is always one to show.
+// The class API (src/handler.mjs) checks the same limits.
+export const MAX_WATCHLISTS = 10;
+export const DEFAULT_WATCHLIST_NAME = "My watchlist";
+const MAX_LIST_NAME = 40;
+
+export function normalizeListId(raw) {
+  if (raw == null || raw === "") return 0;
+  const id = Number(raw);
+  return Number.isInteger(id) && id >= 0 && id < MAX_WATCHLISTS ? id : null;
+}
+
+export function normalizeListName(raw) {
+  const name = String(raw ?? "").trim().replace(/\s+/g, " ");
+  return name ? name.slice(0, MAX_LIST_NAME) : null;
+}
+
 // Yahoo symbols aren't always plain letters: share classes (BRK-B), foreign
 // listings (0700.HK) and futures (GC=F) all show up in search results.
 // A leading caret marks an index (^VIX, ^GSPC) - the same notation the ticker

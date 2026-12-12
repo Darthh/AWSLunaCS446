@@ -4334,6 +4334,78 @@ html[data-theme="sepia"] .cwm-shell { --cwm-tile-filter: grayscale(.55) sepia(.2
   line-height: 1.5;
   margin: 14px 0 0;
 }
+/* The switcher between an account's watchlists. The chips and buttons are the
+   site's own (.chip, .settings-btn), so only the layout lives here. */
+.watchlist-lists {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--panel);
+}
+.watchlist-lists-label {
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.watchlist-lists-label small {
+  margin-left: 8px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.watchlist-lists-tabs {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.watchlist-lists-tabs .chip {
+  max-width: 220px;
+  overflow: hidden;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* An outline rather than a border: the site's chip reset clears borders, and
+   the dashed edge is what marks this one as "add" rather than another list. */
+.watchlist-lists-tabs .watchlist-list-new {
+  outline: 1px dashed color-mix(in srgb, var(--text) 28%, transparent);
+  outline-offset: -1px;
+  background: transparent;
+  color: var(--text-soft);
+}
+.watchlist-lists-tabs .watchlist-list-new:hover { color: var(--text); }
+.watchlist-lists-actions,
+.watchlist-list-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.watchlist-list-form input {
+  width: 220px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+}
+.watchlist-lists .ticker-error { flex-basis: 100%; margin: 0; }
+.saved-error { margin-top: 16px; }
+
 /* The add box is the home page's compare card (.whatif-card /
    .home-compare-*), so it needs no styling of its own - only placing, directly
    under the Portfolio value card and matching its width. */

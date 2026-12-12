@@ -8,8 +8,8 @@ async function forward(request, { params }) {
   const base = process.env.LUNA_CLASS_API_ORIGIN || defaultOrigin;
   // Only these method and path pairs get through. Everything else is a 404
   const valid = {
-    GET: /^(?:|search|watchlist|research\/[A-Z]{1,10})$/,
-    PUT: /^watchlist\/[A-Z0-9][A-Z0-9.=-]{0,14}$/,
+    GET: /^(?:|search|watchlist|watchlists|research\/[A-Z]{1,10})$/,
+    PUT: /^(?:watchlists|watchlist\/[A-Z0-9][A-Z0-9.=-]{0,14})$/,
     DELETE: /^watchlist\/[A-Z0-9][A-Z0-9.=-]{0,14}$/,
     POST: /^ask$/,
   };
@@ -31,10 +31,11 @@ async function forward(request, { params }) {
   // Only pass the user's token along on real API calls
   const authorization = request.headers.get("authorization");
   if (resource && authorization) headers.set("authorization", authorization);
-  const body = request.method === "POST" ? await request.text() : undefined;
+  // Questions (POST ask) and the saved watchlists (PUT watchlists) carry a JSON body
+  const body = request.method === "POST" || resource === "watchlists" ? await request.text() : undefined;
   if (body) {
-    // Same 4 KB cap as the Lambda, checked here so big bodies never leave this server
-    if (body.length > 4096) return Response.json({ error: "Questions must fit in 4 KB." }, { status: 413 });
+    // Same caps as the Lambda, checked here so big bodies never leave this server
+    if (body.length > (resource === "watchlists" ? 131072 : 4096)) return Response.json({ error: "That request is too large." }, { status: 413 });
     headers.set("content-type", "application/json");
   }
   // Stream the reply straight back to the browser and never cache it

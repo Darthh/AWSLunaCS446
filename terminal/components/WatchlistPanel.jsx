@@ -13,6 +13,7 @@ import PortfolioWheel from "./PortfolioWheel";
 import PortfolioMap from "./PortfolioMap";
 import { useWatchlist } from "./WatchlistProvider";
 import { money } from "@/lib/num";
+import { MAX_WATCHLISTS } from "@/lib/watchlist";
 
 const REFRESH_MS = 60_000;
 const SORT_KEY = "watchlistSort";
@@ -53,6 +54,99 @@ function moved(order, symbol, to) {
   return next;
 }
 
+// The account's watchlists: a chip per list (the active one lifted), a chip
+// to start another up to the cap, and rename / delete for the active list.
+// Creating and renaming share one inline name box.
+function WatchlistLists({ itemCount }) {
+  const { lists, activeList, selectList, createList, renameList, deleteList } = useWatchlist();
+  const [editing, setEditing] = useState(null);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const active = lists.find((list) => list.id === activeList) ?? lists[0];
+
+  function open(mode) {
+    setEditing(mode);
+    setName(mode === "rename" ? active.name : "");
+    setError(null);
+  }
+
+  async function run(action) {
+    setBusy(true);
+    const result = await action();
+    setBusy(false);
+    setError(result.error ?? null);
+    return !result.error;
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    const ok = await run(() => (editing === "rename" ? renameList(active.id, trimmed) : createList(trimmed)));
+    if (ok) setEditing(null);
+  }
+
+  async function removeList() {
+    const what = itemCount === 1 ? "its 1 ticker" : `its ${itemCount} tickers`;
+    if (!window.confirm(`Delete "${active.name}" and ${what}? This can't be undone.`)) return;
+    await run(() => deleteList(active.id));
+  }
+
+  return (
+    <section className="watchlist-lists" aria-label="Your watchlists">
+      <span className="watchlist-lists-label">
+        Watchlists<small>{lists.length} of {MAX_WATCHLISTS}</small>
+      </span>
+      <div className="watchlist-lists-tabs" role="group" aria-label="Choose a watchlist">
+        {lists.map((list) => (
+          <button
+            key={list.id}
+            type="button"
+            className={`chip${list.id === activeList ? " active" : ""}`}
+            aria-pressed={list.id === activeList}
+            onClick={() => { selectList(list.id); setEditing(null); setError(null); }}
+            title={list.name}
+          >
+            {list.name}
+          </button>
+        ))}
+        {lists.length < MAX_WATCHLISTS && editing !== "create" && (
+          <button type="button" className="chip watchlist-list-new" onClick={() => open("create")}>
+            + New watchlist
+          </button>
+        )}
+      </div>
+      {editing ? (
+        <form className="watchlist-list-form" onSubmit={submit}>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={40}
+            autoFocus
+            placeholder={editing === "create" ? "Name, e.g. Tech or Dividends" : "Watchlist name"}
+            aria-label={editing === "create" ? "New watchlist name" : `Rename ${active.name}`}
+          />
+          <button type="submit" className="settings-btn primary" disabled={busy || !name.trim()}>
+            {editing === "create" ? "Create" : "Save"}
+          </button>
+          <button type="button" className="settings-btn" onClick={() => { setEditing(null); setError(null); }}>
+            Cancel
+          </button>
+        </form>
+      ) : (
+        <div className="watchlist-lists-actions">
+          <button type="button" className="settings-btn" onClick={() => open("rename")}>Rename</button>
+          {active.id !== 0 && (
+            <button type="button" className="settings-btn" disabled={busy} onClick={removeList}>Delete</button>
+          )}
+        </div>
+      )}
+      {error && <p className="ticker-error" role="alert">{error}</p>}
+    </section>
+  );
+}
+
 export default function WatchlistPanel() {
   const {
     items,
@@ -60,12 +154,17 @@ export default function WatchlistPanel() {
     signedIn,
     authLoading,
     tapeEnabled,
+    loadError,
+    retry,
     add,
     remove,
     reorder,
     setShares,
     setTape,
+    lists,
+    activeList,
   } = useWatchlist();
+  const activeName = lists.find((list) => list.id === activeList)?.name ?? "watchlist";
   const [query, setQuery] = useState("");
   const [error, setError] = useState(null);
   const [quotes, setQuotes] = useState({});
@@ -363,6 +462,13 @@ export default function WatchlistPanel() {
           : "Turn this on to replace the default instruments (S&P 500, FTSE 100, Gold, KOSPI, Crude Oil) in the Watchlist bar at the top of the site with your own tickers."}
       </p>
 
+      <WatchlistLists itemCount={items.length} />
+
+      {loadError && <div role="alert" className="saved-error">
+        <p>{loadError}</p>
+        <button type="button" className="settings-btn" onClick={retry}>Reload watchlist</button>
+      </div>}
+
       {/* List on the left, the pictures it feeds on the right, so a change to
           the shares column is seen in the wheel and the chart without
           scrolling between them. Collapses to one column on narrow screens. */}
@@ -390,7 +496,7 @@ export default function WatchlistPanel() {
           same Add button, so both searches on the site look and behave alike. */}
       <section className="whatif-card home-compare-card watchlist-add" aria-labelledby="watchlist-add-title">
         <div className="whatif-card-head">
-          <h2 id="watchlist-add-title">Add to watchlist</h2>
+          <h2 id="watchlist-add-title">Add to {activeName}</h2>
         </div>
         <form className="whatif-custom home-compare-form" onSubmit={submit}>
           <TickerInput

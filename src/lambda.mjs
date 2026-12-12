@@ -47,6 +47,16 @@ const store = {
     const command = saved ? new PutCommand({ TableName, Item: key }) : new DeleteCommand({ TableName, Key: key });
     await db.send(command);
   },
+  // The watchlist page's lists (names, order and shares) are one row per user
+  async getWatchlists(owner) {
+    const { Item } = await db.send(new GetCommand({
+      TableName, Key: { pk: `USER#${owner}`, sk: "LISTS" }, ConsistentRead: true,
+    }));
+    return Item?.lists ?? null;
+  },
+  async putWatchlists(owner, lists) {
+    await db.send(new PutCommand({ TableName, Item: { pk: `USER#${owner}`, sk: "LISTS", lists } }));
+  },
   // Counts one AI answer against two daily limits. Each user gets 5 and the whole class shares 30
   // Both counters update in one transaction, so we never charge one without the other
   // The counter rows expire on their own two days later

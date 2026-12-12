@@ -17,6 +17,7 @@ const snapshot = normalizeResearch(company, {
 function harness({ benchmarkEnabled = false, retrieve, reserveAnswer = () => true } = {}) {
   const saved = new Map();
   const cache = new Map();
+  const lists = new Map();
   return createHandler({
     benchmarkEnabled, log: () => {},
     retrieve: retrieve ?? (async () => snapshot),
@@ -32,6 +33,8 @@ function harness({ benchmarkEnabled = false, retrieve, reserveAnswer = () => tru
         if (!saved.has(owner)) saved.set(owner, new Set());
         return value ? saved.get(owner).add(symbol) : saved.get(owner).delete(symbol);
       },
+      getWatchlists: (owner) => structuredClone(lists.get(owner) ?? null),
+      putWatchlists: (owner, value) => lists.set(owner, structuredClone(value)),
       reserveAnswer,
     },
   });
@@ -72,6 +75,31 @@ test("any ticker can be watchlisted while research stays inside the demo catalog
   assert.deepEqual(JSON.parse((await handler(event("watchlist"))).body).companies, [{ symbol: "BRK-B" }]);
   assert.equal((await handler(event("research/BRK-B"))).statusCode, 404);
   assert.equal((await handler(event("watchlist/bad^sym", { method: "PUT" }))).statusCode, 404);
+});
+
+// The watchlist page saves named lists with order and shares, and its first list stays the research page's watchlist
+test("watchlist lists keep order and shares, and the first list follows the saved tickers", async () => {
+  const handler = harness();
+  const read = async (sub) => JSON.parse((await handler(event("watchlists", { sub }))).body).lists;
+  await handler(event("watchlist/AAPL", { method: "PUT" }));
+  assert.deepEqual(await read(), [{ id: 0, name: "My watchlist", items: [{ symbol: "AAPL", name: "Apple", shares: null }] }]);
+  const lists = [
+    { id: 0, name: "Core", items: [{ symbol: "NVDA", name: null, shares: 2.5 }, { symbol: "AAPL", name: null, shares: null }] },
+    { id: 3, name: "Tech", items: [{ symbol: "BRK-B", name: null, shares: 1 }] },
+  ];
+  assert.equal((await handler(event("watchlists", { method: "PUT", body: { lists } }))).statusCode, 200);
+  assert.deepEqual(await read(), lists);
+  // The first list is the research page's watchlist, both ways
+  assert.deepEqual(JSON.parse((await handler(event("watchlist"))).body).companies.map(({ symbol }) => symbol).sort(), ["AAPL", "NVDA"]);
+  await handler(event("watchlist/NVDA", { method: "DELETE" }));
+  await handler(event("watchlist/MSFT", { method: "PUT" }));
+  assert.deepEqual((await read())[0].items.map(({ symbol }) => symbol), ["AAPL", "MSFT"]);
+  assert.deepEqual(await read("second"), [{ id: 0, name: "My watchlist", items: [] }]);
+  // Bad shapes are refused and change nothing
+  for (const bad of [[], [{ ...lists[1] }], [{ ...lists[0], items: [{ symbol: "x y" }] }], [{ ...lists[0], items: [{ symbol: "A", shares: -1 }] }]]) {
+    assert.equal((await handler(event("watchlists", { method: "PUT", body: { lists: bad } }))).statusCode, 400);
+  }
+  assert.equal((await read())[1].name, "Tech");
 });
 
 // The cache and the bypass return the same data, and bypass is blocked unless benchmark mode is on
