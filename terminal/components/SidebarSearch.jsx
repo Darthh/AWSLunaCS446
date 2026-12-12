@@ -47,7 +47,7 @@ export default function SidebarSearch() {
 
   function openStock(ticker) {
     if (!ticker) return;
-    window.open(`/stock/${encodeURIComponent(ticker)}`, "_blank", "noopener");
+    window.location.assign(`/stock/${encodeURIComponent(ticker)}`);
     setSearch("");
     setSuggestions([]);
     setOpen(false);

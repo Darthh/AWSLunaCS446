@@ -222,7 +222,7 @@ export default function StockMap() {
       const logoStyle = override?.wide
         ? { height: logoSize, width: "auto", maxWidth: w * 0.82 }
         : { width: logoSize, height: logoSize };
-      const open = () => window.open(`/stock/${encodeURIComponent(stock.symbol)}`, "_blank", "noopener");
+      const open = () => window.location.assign(`/stock/${encodeURIComponent(stock.symbol)}`);
       return (
         <div
           key={stock.symbol}

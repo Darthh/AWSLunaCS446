@@ -62,7 +62,7 @@ export default function MarketNewsPanel() {
         <ul className="ov-news-list">
           {items.map((n) => (
             <li key={n.id}>
-              <a href={n.link} target="_blank" rel="noopener noreferrer">
+              <a href={n.link}>
                 {n.title}
               </a>
               <span className="ov-news-meta">

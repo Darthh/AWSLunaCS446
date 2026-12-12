@@ -12,7 +12,7 @@ const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "
 
 // A link that opens the SEC page in a new tab
 function Source({ children, href }) {
-  return <a href={href} target="_blank" rel="noreferrer">{children} ↗</a>;
+  return <a href={href}>{children} ↗</a>;
 }
 
 // The key wipes the whole workspace when someone logs in or out, so no old data hangs around

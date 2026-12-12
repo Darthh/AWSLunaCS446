@@ -123,8 +123,6 @@ export default function TickerTape() {
         className="ticker-item"
         key={q.key}
         href={symbol ? `/stock/${encodeURIComponent(symbol)}` : "#"}
-        target="_blank"
-        rel="noopener noreferrer"
       >
         <TickerIcon quote={q} />
         <b>{q.label}</b>

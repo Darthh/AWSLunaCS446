@@ -108,8 +108,6 @@ export default function PopularStocksCard() {
             className="stock-row stock-row-link"
             key={s.ticker}
             href={`/stock/${encodeURIComponent(s.ticker)}`}
-            target="_blank"
-            rel="noopener noreferrer"
           >
             <span className="stock-rank">#{s.rank}</span>
             {/* Not every ticker resolves on the logo CDN, so a miss drops the

@@ -32,7 +32,7 @@ function Rich({ text }) {
       if (match[1] && match[2].startsWith("/") && !match[2].includes("{")) {
         parts.push(<Link key={parts.length} href={match[2]}>{match[1]}</Link>);
       } else if (match[1] && /^https?:\/\//i.test(match[2])) {
-        parts.push(<a key={parts.length} href={match[2]} target="_blank" rel="noopener noreferrer">{match[1]}</a>);
+        parts.push(<a key={parts.length} href={match[2]}>{match[1]}</a>);
       } else if (match[1]) {
         parts.push(match[1]);
       } else {
@@ -55,7 +55,7 @@ function ChatSources({ sources }) {
       {links.map((source, index) => {
         const host = new URL(source.url).hostname;
         return (
-          <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+          <a key={source.url} href={source.url}>
             <span className="ai-source-icon" aria-hidden="true">
               {host[0].toUpperCase()}
               {/* eslint-disable-next-line @next/next/no-img-element */}

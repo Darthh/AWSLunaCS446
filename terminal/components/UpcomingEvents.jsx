@@ -94,8 +94,6 @@ export default function UpcomingEvents() {
                 <a
                   className={`event-article${showImage ? "" : " event-article-textonly"}`}
                   href={article.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   title={`${article.title} (${source})`}
                   aria-label={`${article.title} - ${source}`}
                 >

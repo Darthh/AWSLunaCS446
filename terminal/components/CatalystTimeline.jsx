@@ -82,7 +82,7 @@ export default function CatalystTimeline({ symbol, name, points, fallback }) {
       {sources.length > 0 && (
         <div className="catalyst-news-grid">
           {sources.map((source, index) => (
-            <a className="catalyst-news-card" href={source.url} target="_blank" rel="noopener noreferrer" key={source.url}>
+            <a className="catalyst-news-card" href={source.url} key={source.url}>
               <div className="catalyst-news-image">
                 {/* The publisher's icon sits underneath; the article picture covers it when there is one and it loads. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}

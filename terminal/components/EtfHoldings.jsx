@@ -12,7 +12,7 @@ import { blankBrokenLogo, hideBrokenLogo, logoUrl } from "@/lib/companyLogo";
 
 function openStock(symbol) {
   if (!symbol) return;
-  window.open(`/stock/${encodeURIComponent(symbol)}`, "_blank", "noopener");
+  window.location.assign(`/stock/${encodeURIComponent(symbol)}`);
 }
 
 const fmtPct = (v) => (v == null ? "n/a" : `${v.toFixed(v >= 10 ? 1 : 2)}%`);

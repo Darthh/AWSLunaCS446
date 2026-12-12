@@ -690,7 +690,7 @@ export default function SupplyChain() {
                 <b>{graph.edges.length}</b> links
               </span>
               {rootNode.ticker && (
-                <a className="sc-root-link" href={`/stock/${rootNode.ticker}`} target="_blank" rel="noopener">
+                <a className="sc-root-link" href={`/stock/${rootNode.ticker}`}>
                   Open quote ↗
                 </a>
               )}
@@ -753,7 +753,7 @@ export default function SupplyChain() {
               <div className="sc-detail-actions">
                 <button onClick={() => pick(detail.id)}>Centre map here</button>
                 {detail.ticker ? (
-                  <a href={`/stock/${detail.ticker}`} target="_blank" rel="noopener">
+                  <a href={`/stock/${detail.ticker}`}>
                     Quote ↗
                   </a>
                 ) : (
@@ -836,10 +836,7 @@ const relationshipSourceHref = ({ from, to, fromName, toName, note, type }) => {
 };
 
 const openExternalRelationshipSource = async (evidenceHref) => {
-  // Open synchronously so browsers treat this as the user's click, then send
-  // that tab directly to the external article returned by the evidence API.
-  const articleTab = window.open("about:blank", "_blank");
-  if (articleTab) articleTab.opener = null;
+  // Go to the external article in this tab; a new tab would lose the class sign-in (sessionStorage).
   try {
     const response = await fetch(evidenceHref);
     const data = await response.json();
@@ -853,13 +850,9 @@ const openExternalRelationshipSource = async (evidenceHref) => {
       }
     });
     if (!source?.url) throw new Error("No external supporting article was found");
-    if (articleTab) articleTab.location.replace(source.url);
-    else window.location.assign(source.url);
+    window.location.assign(source.url);
   } catch (error) {
-    if (articleTab) {
-      articleTab.document.title = "Source unavailable";
-      articleTab.document.body.textContent = error.message;
-    }
+    window.alert(error.message);
   }
 };
 
@@ -1516,7 +1509,7 @@ function SupplyEvidencePanel({ evidence }) {
       {sources.length ? (
         <div className="sc-evidence-sources">
           {sources.map((source, index) => (
-            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="sc-evidence-card">
+            <a key={source.url} href={source.url} className="sc-evidence-card">
               <div className={`sc-evidence-image${source.image ? "" : " fallback"}`}>
                 {source.image ? (
                   // Article imagery comes from the news feed. A broken

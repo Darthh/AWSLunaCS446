@@ -360,14 +360,14 @@ export default function CompanyWorldMap() {
 
       {selected && <aside className="cwm-dossier" aria-live="polite">
         <button type="button" className="cwm-dossier-close" onClick={() => setSelected(null)} aria-label="Close company details">×</button>
-        <header className={hqImage ? "has-hq-image" : ""} style={hqImage ? { "--cwm-hq-image": `url("${hqImage.replace(/["\\]/g, "")}")` } : undefined}><span>{selected.o}</span><h2>{selected.n}</h2><strong>{formatValue(selected.v)}</strong><small>{selected.o === "Public" ? "Market cap" : "Company value"}{details?.as ? ` · ${details.as}` : ""}</small>{hqPhotoSource && <a className="cwm-hq-photo-source" href={hqPhotoSource} target="_blank" rel="noreferrer">Photo source ↗</a>}</header>
+        <header className={hqImage ? "has-hq-image" : ""} style={hqImage ? { "--cwm-hq-image": `url("${hqImage.replace(/["\\]/g, "")}")` } : undefined}><span>{selected.o}</span><h2>{selected.n}</h2><strong>{formatValue(selected.v)}</strong><small>{selected.o === "Public" ? "Market cap" : "Company value"}{details?.as ? ` · ${details.as}` : ""}</small>{hqPhotoSource && <a className="cwm-hq-photo-source" href={hqPhotoSource}>Photo source ↗</a>}</header>
         {detailsLoading && <div className="cwm-dossier-loading"><i /><i /><i /><i /></div>}{detailsError && <p className="cwm-dossier-error">{detailsError}</p>}
         {details && <>
           <section className="cwm-dossier-section">
             <h3>What it does and sells</h3><div className="cwm-company-meta"><i style={{ background: INDUSTRY_COLORS[selected.i] || INDUSTRY_COLORS.Other }} /><strong>{selected.i}</strong>{details.si && <span>{details.si}</span>}{details.f && <span>Founded {details.f}</span>}</div>
             <p>{details.d || "Business description is not available for this company."}</p>
             {details.of?.length > 1 && <div className="cwm-offerings"><h4>Core offerings</h4><ul>{details.of.slice(1, 5).map((offering) => <li key={offering}>{offering}</li>)}</ul></div>}
-            <nav className="cwm-company-links" aria-label={`${selected.n} links`}>{details.w && <a href={details.w} target="_blank" rel="noreferrer">Website ↗</a>}{details.ps && <a href={details.ps} target="_blank" rel="noreferrer">Company profile ↗</a>}{details.ar && <a href={details.ar} target="_blank" rel="noreferrer">Annual reports ↗</a>}</nav>
+            <nav className="cwm-company-links" aria-label={`${selected.n} links`}>{details.w && <a href={details.w}>Website ↗</a>}{details.ps && <a href={details.ps}>Company profile ↗</a>}{details.ar && <a href={details.ar}>Annual reports ↗</a>}</nav>
           </section>
           <section className="cwm-dossier-section cwm-chart-section">
             <div className="cwm-chart-heading"><div><h3>{chartIsStock ? "Stock price" : "Value history"}</h3><strong>{chartIsStock ? formatPrice(stockChart.price, stockChart.currency) : formatValue(selected.v)}</strong></div>{isPublicStock && <div className="cwm-chart-ranges">{CHART_RANGES.map((range) => <button type="button" key={range} className={chartRange === range ? "active" : ""} onClick={() => setChartRange(range)}>{range.toUpperCase()}</button>)}</div>}</div>
@@ -376,7 +376,7 @@ export default function CompanyWorldMap() {
             {chartRows.length > 1 && <p className="cwm-chart-hint">Hover for price and date · drag to measure a move</p>}
             {isPublicStock && <a className="cwm-stock-link" href={`/stock/${encodeURIComponent(selected.t)}`}>Open full {selected.t} stock analysis →</a>}
           </section>
-          <section className="cwm-dossier-section cwm-hq-section"><h3>Operational headquarters</h3><strong>{details.a || `${selected.c} headquarters`}</strong><span>{details.p ? `Pin: ${details.p}` : "Mapped headquarters"}</span>{details.ps && <a href={details.ps} target="_blank" rel="noreferrer">Address source ↗</a>}</section>
+          <section className="cwm-dossier-section cwm-hq-section"><h3>Operational headquarters</h3><strong>{details.a || `${selected.c} headquarters`}</strong><span>{details.p ? `Pin: ${details.p}` : "Mapped headquarters"}</span>{details.ps && <a href={details.ps}>Address source ↗</a>}</section>
         </>}
       </aside>}
 

@@ -349,7 +349,7 @@ export default function MetricScatter() {
         },
         onClick: (_e, elements) => {
           const row = elements.length ? points[elements[0].index] : null;
-          if (row) window.open(`/stock/${encodeURIComponent(row.symbol)}`, "_blank", "noopener");
+          if (row) window.location.assign(`/stock/${encodeURIComponent(row.symbol)}`);
         },
       },
     };

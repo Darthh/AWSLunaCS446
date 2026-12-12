@@ -138,7 +138,7 @@ export default function WelcomeHome() {
               themes, and chat privately with models installed through Ollama.
             </p>
           </div>
-          <a href="https://ollama.com/download" target="_blank" rel="noreferrer" className="intro-text-link">
+          <a href="https://ollama.com/download" className="intro-text-link">
             Install Ollama first →
           </a>
         </div>

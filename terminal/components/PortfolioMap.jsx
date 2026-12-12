@@ -110,7 +110,7 @@ export default function PortfolioMap({ holdings, total }) {
       const { fontSize, showSymbol, perfFont, showPerf } = tileText(stock.symbol, w, h, perfText);
       const share = total ? (stock.value / total) * 100 : 0;
       const open = () =>
-        window.open(`/stock/${encodeURIComponent(stock.symbol)}`, "_blank", "noopener");
+        window.location.assign(`/stock/${encodeURIComponent(stock.symbol)}`);
       return (
         <div
           key={stock.symbol}
