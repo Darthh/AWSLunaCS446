@@ -27,7 +27,7 @@ h3 { font-size: 11.5pt; color: #111; margin: 14pt 0 4pt; break-after: avoid; }
 p, li { margin: 0 0 7pt; }
 a { color: #1a4f8b; }
 code { font: 9pt Consolas, monospace; }
-pre { background: #f5f5f5; padding: 6pt 8pt; break-inside: avoid; }
+pre { background: #f5f5f5; padding: 6pt 8pt; break-inside: avoid; white-space: pre-wrap; }
 table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; break-inside: auto; }
 tr { break-inside: avoid; }
 th { text-align: left; font-weight: 600; padding: 4pt 6pt; border-bottom: 1.2px solid #333; }
