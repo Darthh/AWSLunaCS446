@@ -504,8 +504,13 @@ html[data-theme="christmas"][data-pattern="snow"] body {
   background-position: right bottom;
   background-repeat: no-repeat;
 }
-html[data-theme="christmas"][data-pattern="snow"] body::before,
-html[data-theme="christmas"][data-pattern="snow"] body::after {
+/* The falling snow belongs to the Christmas theme itself, whatever background
+   is picked, and it keeps falling under reduced motion by the owner's choice. */
+html[data-theme="christmas"] body {
+  isolation: isolate;
+}
+html[data-theme="christmas"] body::before,
+html[data-theme="christmas"] body::after {
   content: "";
   position: fixed;
   inset: -192px 0 0 var(--christmas-rail-width, 0px);
@@ -513,14 +518,14 @@ html[data-theme="christmas"][data-pattern="snow"] body::after {
   pointer-events: none;
   animation: christmas-snowfall 10s linear infinite;
 }
-html[data-theme="christmas"][data-pattern="snow"] body::before {
+html[data-theme="christmas"] body::before {
   background-image:
     radial-gradient(circle at 21px 46px, #fffc 1px, transparent 1.8px),
     radial-gradient(circle at 57px 118px, #fff9 1px, transparent 1.7px),
     radial-gradient(circle at 37px 174px, #e4eeffb3 0.8px, transparent 1.5px);
   background-size: 97px 192px, 131px 192px, 83px 192px;
 }
-html[data-theme="christmas"][data-pattern="snow"] body::after {
+html[data-theme="christmas"] body::after {
   background-image:
     radial-gradient(circle at 68px 19px, #fff 1.6px, transparent 2.6px),
     radial-gradient(circle at 102px 143px, #f4f7ffdc 1.2px, transparent 2.4px);
@@ -529,12 +534,6 @@ html[data-theme="christmas"][data-pattern="snow"] body::after {
 }
 @keyframes christmas-snowfall {
   to { transform: translateY(192px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-theme="christmas"][data-pattern="snow"] body::before,
-  html[data-theme="christmas"][data-pattern="snow"] body::after {
-    animation: none;
-  }
 }
 html[data-theme="christmas"] body:has(.tnav) {
   --christmas-rail-width: var(--tnav-w);
@@ -17752,3 +17751,34 @@ html[data-layout="terminal"] #content.intro-page .intro-downloads h2 {
 .rle-select-menu b { font: 680 .75rem var(--font-ui), sans-serif; }
 .rle-select-menu small { font: 500 .64rem var(--font-ui), sans-serif; }
 .rle-select-button:focus-visible, .rle-select-menu > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Spring dropdown ----------
+   The same motion as feargreedflow.com (sentiment-lab app/refresh.css): the
+   menu drops out from under its trigger on a spring with one small overshoot,
+   and its rows fall in 45ms apart. --spring-drop is that spring (stiffness 300,
+   damping 23) sampled into linear(). The menus mount when they open, so the
+   animation replays on every open. Plays under reduced motion too, by the
+   owner's choice. */
+:root {
+  --spring-drop: linear(0, .081, .261, .464, .657, .814, .928, 1.002, 1.042, 1.059, 1.059, 1.051, 1.039, 1.027, 1.016, 1.008, 1.002, .999, .997, .996, .997, .997, .998, .999, 1);
+}
+/* The clip grows the menu downward; its side and end insets leave room for the shadow. */
+@keyframes spring-drop {
+  from { opacity: 0; scale: .9 1; clip-path: inset(0 -100px 100% -100px); }
+  to { clip-path: inset(-100px); }
+}
+@keyframes spring-row {
+  from { opacity: 0; translate: 0 -14px; }
+}
+:is(.stock-cmp-menu, .fga-panel, .rle-alertmenu-panel, .rle-select-menu, .rle-technical-menu, .settings-panel, .language-options, .auth-menu, .ai-settings, .rp-export-menu,
+  .tnav-stock-menu, .sc-search-menu) {
+  transform-origin: 50% 0;
+  animation: spring-drop .61s var(--spring-drop);
+}
+/* Search suggestions skip the row stagger: they re-render on every keystroke. */
+:is(.stock-cmp-menu, .fga-panel, .rle-alertmenu-panel, .rle-select-menu, .rle-technical-menu, .settings-panel, .language-options, .auth-menu, .ai-settings, .rp-export-menu) > * { animation: spring-row .5s var(--spring-drop) 50ms backwards; }
+:is(.stock-cmp-menu, .fga-panel, .rle-alertmenu-panel, .rle-select-menu, .rle-technical-menu, .settings-panel, .language-options, .auth-menu, .ai-settings, .rp-export-menu) > :nth-child(2) { animation-delay: 95ms; }
+:is(.stock-cmp-menu, .fga-panel, .rle-alertmenu-panel, .rle-select-menu, .rle-technical-menu, .settings-panel, .language-options, .auth-menu, .ai-settings, .rp-export-menu) > :nth-child(3) { animation-delay: 140ms; }
+:is(.stock-cmp-menu, .fga-panel, .rle-alertmenu-panel, .rle-select-menu, .rle-technical-menu, .settings-panel, .language-options, .auth-menu, .ai-settings, .rp-export-menu) > :nth-child(4) { animation-delay: 185ms; }
+:is(.stock-cmp-menu, .fga-panel, .rle-alertmenu-panel, .rle-select-menu, .rle-technical-menu, .settings-panel, .language-options, .auth-menu, .ai-settings, .rp-export-menu) > :nth-child(5) { animation-delay: 230ms; }
+:is(.stock-cmp-menu, .fga-panel, .rle-alertmenu-panel, .rle-select-menu, .rle-technical-menu, .settings-panel, .language-options, .auth-menu, .ai-settings, .rp-export-menu) > :nth-child(n + 6) { animation-delay: 275ms; }

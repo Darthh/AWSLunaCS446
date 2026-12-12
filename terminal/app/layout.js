@@ -19,6 +19,7 @@ import {
 } from "@/lib/appearance";
 import JsonLd from "@/components/JsonLd";
 import WebMcpTools from "@/components/WebMcpTools";
+import HoverMenus from "@/components/HoverMenus";
 import { organizationLd, websiteLd, SITE_NAME, SITE_URL } from "@/lib/structuredData";
 
 const SITE_DESCRIPTION =
@@ -142,6 +143,7 @@ export default function RootLayout({ children }) {
           </WatchlistProvider>
         </AuthSessionProvider>
         <WebMcpTools />
+        <HoverMenus />
         <JsonLd data={organizationLd()} />
         <JsonLd data={websiteLd()} />
       </body>
