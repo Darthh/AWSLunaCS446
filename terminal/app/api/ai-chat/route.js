@@ -6,6 +6,7 @@ import { awsChatError } from "@/lib/awsAuth.mjs";
 import { planAws, answerAws } from "@/lib/awsChat.mjs";
 import { classifyAwsError, logAwsFailure, withFailover } from "@/lib/awsErrors.mjs";
 import { reserveClassChat } from "@/lib/classChatBudget.mjs";
+import { OFF_TOPIC_REPLY, isOffTopic } from "@/lib/topicGate.mjs";
 import { invokeAgent } from "@/lib/agentCoreClient.mjs";
 import { researchIdentity, sessionId } from "@/lib/agentIdentity.mjs";
 import { objectKey, readJson } from "@/lib/agentResearch.mjs";
@@ -42,6 +43,12 @@ export async function POST(request) {
     .map((m) => ({ role: m.role, content: m.content.slice(0, 16000) }));
   if (messages.at(-1)?.role !== "user") {
     return Response.json({ error: "Send a user message." }, { status: 400 });
+  }
+  // Off topic questions get one fixed reply, with no AI call and no daily AI budget used
+  if (isOffTopic(messages.at(-1).content)) {
+    return new Response(line("text", OFF_TOPIC_REPLY), {
+      headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
+    });
   }
 
   const requestedModel = typeof body?.model === "string" ? body.model : DEFAULT_HOSTED_MODEL;

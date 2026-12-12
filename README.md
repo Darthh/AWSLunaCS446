@@ -43,7 +43,7 @@ Company research often requires switching between filing databases, watchlists, 
 | Company search | Look up an issuer by ticker or name, compare fiscal-year revenue, and open dated SEC filings. |
 | Private watchlist | Add and remove saved companies. DynamoDB stores one entry per user and ticker so repeat saves are idempotent. |
 | Sourced research answers | **Ask Luna** uses Amazon Nova Micro with retrieved EDGAR facts and numbered SEC links. |
-| Terminal chat | GPT-OSS 120B and Claude Sonnet 4.6 run through Bedrock, with Ollama and compatible endpoints under **Local hosted**. Luna automatically sends each new question to Amazon Bedrock AgentCore Web Search and displays up to six numbered source links with site icons. [Open Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) |
+| Terminal chat | GPT-OSS 120B and Claude Sonnet 4.6 run through Bedrock, with Ollama and compatible endpoints under **Local hosted**. Luna automatically sends each new question to Amazon Bedrock AgentCore Web Search and displays up to four numbered source links with site icons. Questions about unrelated topics, such as coding or restaurants, get one fixed reply: "I only answer questions about stocks, finance or economy." [Open Luna chat](https://d2i8setpdv1n1q.cloudfront.net/dashboard/chat) |
 | Reproducible AWS deployment | One CloudFormation stack defines the class infrastructure. Scripts package the original Luna Terminal interface with OpenNext and deploy the separate research Lambda. |
 | Measured performance | A three-run AWS experiment compares warm DynamoDB cache hits with direct EDGAR retrieval. |
 

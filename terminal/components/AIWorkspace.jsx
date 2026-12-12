@@ -564,7 +564,8 @@ export default function AIWorkspace({ chatId = null }) {
         } else {
           sources = selectChatSources(result.sources);
           if (sources.length) outgoing = researchMessages(outgoing, sources, result.retrievedAt);
-          else searchNotice = "No web sources were found.";
+          // An off topic question gets no search, so there is nothing to warn about
+          else if (!result.offTopic) searchNotice = "No web sources were found.";
         }
       } catch {
         searchNotice = "Web search is temporarily unavailable.";

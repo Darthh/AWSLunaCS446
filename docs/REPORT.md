@@ -243,7 +243,7 @@ The [analysis script](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/a
 | S3, CloudFront, API Gateway, Lambda, DynamoDB, Bedrock, CloudWatch | All built as planned, in one CloudFormation template. A second Lambda serves the website's pages. | I reused the interface from my earlier Luna Terminal project (MIT license) instead of rebuilding it. |
 | Cache requests, limit AI calls, keep the budget alert, remove everything after the demo | All done, plus rate limits, web search caps, short log retention and a teardown script | The cache ended up being the subject of my experiment. |
 | A paid subscription with higher AI limits | Not built | Out of scope for the class. Limits are already stored per user, so a paid tier could raise them later. |
-| (not in the proposal) | AgentCore Web Search in the chat page, with up to six numbered sources | Gives chat answers current sources, within the free 5,000 searches a month. |
+| (not in the proposal) | AgentCore Web Search in the chat page, with up to four numbered sources, and a topic check that answers off topic questions with "I only answer questions about stocks, finance or economy." | Gives chat answers current sources, within the free 5,000 searches a month, and keeps the AI budget for market questions. |
 
 ## 6. Code and README
 

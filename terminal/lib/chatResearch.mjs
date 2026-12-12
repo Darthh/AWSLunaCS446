@@ -1,3 +1,7 @@
+// The chat shows and cites at most this many web sources
+export const MAX_CHAT_SOURCES = 4;
+
+// Keeps the first few distinct, safe web links and fills in a title when one is missing
 export function selectChatSources(sources) {
   const byUrl = new Map();
   for (const source of Array.isArray(sources) ? sources : []) {
@@ -14,7 +18,7 @@ export function selectChatSources(sources) {
       url: url.href,
       title: typeof source.title === "string" && source.title.trim() ? source.title.trim() : url.hostname,
     });
-    if (byUrl.size === 6) break;
+    if (byUrl.size === MAX_CHAT_SOURCES) break;
   }
   return [...byUrl.values()];
 }

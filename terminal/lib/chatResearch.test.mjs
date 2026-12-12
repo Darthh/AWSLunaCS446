@@ -16,14 +16,14 @@ test("grounds the current question without changing visible history or granting 
   assert.match(result.at(-1).content, /2026-09-18/);
 });
 
-test("caps evidence at six sources", () => {
+test("caps evidence at four sources", () => {
   const sources = Array.from({ length: 9 }, (_, i) => ({ title: `source-${i}`, url: `https://example.com/${i}`, excerpt: "Evidence" }));
   const result = researchMessages([{ role: "user", content: "Research" }], sources, "today");
-  assert.match(result[0].content, /source-5/);
-  assert.doesNotMatch(result[0].content, /source-6/);
+  assert.match(result[0].content, /source-3/);
+  assert.doesNotMatch(result[0].content, /source-4/);
 });
 
-test("keeps the first six distinct web sources and supplies missing legacy titles", () => {
+test("keeps the first four distinct web sources and supplies missing legacy titles", () => {
   const sources = selectChatSources([
     null,
     { url: "javascript:alert(1)" },
@@ -31,6 +31,6 @@ test("keeps the first six distinct web sources and supplies missing legacy title
     { url: "https://example.com/", title: "Duplicate" },
     ...Array.from({ length: 6 }, (_, i) => ({ title: `Source ${i + 2}`, url: `https://example.org/${i}` })),
   ]);
-  assert.equal(sources.length, 6);
-  assert.deepEqual(sources.map(({ title }) => title), ["example.com", "Source 2", "Source 3", "Source 4", "Source 5", "Source 6"]);
+  assert.equal(sources.length, 4);
+  assert.deepEqual(sources.map(({ title }) => title), ["example.com", "Source 2", "Source 3", "Source 4"]);
 });
