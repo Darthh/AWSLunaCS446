@@ -177,7 +177,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
               <div className="whatif-card-head"><h2>Watchlist</h2></div>
               {watchlist.length ? <ul className={styles.list}>{watchlist.map((entry) => (
                 <li className={styles.row} key={entry.symbol}>
-                  <button className="watchlist-tape-btn" onClick={() => search(null, entry)} disabled={busy}>{entry.symbol} · {entry.name}</button>
+                  <button className="watchlist-tape-btn" onClick={() => search(null, entry)} disabled={busy}>{entry.symbol}{entry.name ? ` · ${entry.name}` : ""}</button>
                   <button className="watchlist-tape-btn" aria-label={`Remove ${entry.symbol}`} disabled={busy} onClick={() => changeWatchlist(entry, false)}>Remove</button>
                 </li>
               ))}</ul> : <p className="watchlist-sub">Your watchlist is empty.</p>}

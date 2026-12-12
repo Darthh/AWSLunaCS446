@@ -327,7 +327,6 @@ export default function WatchlistPanel() {
           autoPrompt
           title="Your watchlist needs an account"
           message="Watchlists are saved to your account, so you need one to use this feature. It takes a moment, and it also raises your API quota."
-          reason="Create an account to create a watchlist. It's how your tickers are saved, put on the Watchlist bar, and drawn as your own stock map."
         />
       </div>
     );

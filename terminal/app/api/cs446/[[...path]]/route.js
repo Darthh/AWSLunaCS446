@@ -9,8 +9,8 @@ async function forward(request, { params }) {
   // Only these method and path pairs get through. Everything else is a 404
   const valid = {
     GET: /^(?:|search|watchlist|research\/[A-Z]{1,10})$/,
-    PUT: /^watchlist\/[A-Z]{1,10}$/,
-    DELETE: /^watchlist\/[A-Z]{1,10}$/,
+    PUT: /^watchlist\/[A-Z0-9][A-Z0-9.=-]{0,14}$/,
+    DELETE: /^watchlist\/[A-Z0-9][A-Z0-9.=-]{0,14}$/,
     POST: /^ask$/,
   };
   if (!valid[request.method]?.test(resource)) {

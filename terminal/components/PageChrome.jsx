@@ -4,7 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { usePathname } from "next/navigation";
 import DashboardProvider from "@/components/DashboardProvider";
 import TerminalNav from "@/components/TerminalNav";
-import { CourseAccountProvider } from "@/components/CourseAccount";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import RsiLeNotifier from "@/components/RsiLeNotifier";
 import { DEFAULTS, FONTS, KEYS, THEME_PATTERN } from "@/lib/appearance";
@@ -74,12 +73,10 @@ export default function PageChrome({ children }) {
       <BackgroundEffects pattern={appearance.pattern} />
       <ThemeContext.Provider value={appearance.theme}>
         <DashboardProvider>
-          <CourseAccountProvider>
-            <div className="terminal-shell">
-              <TerminalNav appearance={appearance} onAppearanceChange={change} />
-              <div id="content">{children}</div>
-            </div>
-          </CourseAccountProvider>
+          <div className="terminal-shell">
+            <TerminalNav appearance={appearance} onAppearanceChange={change} />
+            <div id="content">{children}</div>
+          </div>
           <RsiLeNotifier />
         </DashboardProvider>
       </ThemeContext.Provider>

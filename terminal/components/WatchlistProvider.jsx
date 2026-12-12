@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
+import { useCourseAccount } from "./CourseAccount";
+import { fetchCourse } from "./courseSession.mjs";
 import {
   MAX_WATCHLIST_ITEMS,
   isValidSymbol,
@@ -53,8 +55,12 @@ function readLegacyLocal() {
 
 export function WatchlistProvider({ children }) {
   const { status } = useSession();
-  const signedIn = status === "authenticated";
-  const authLoading = status === "loading";
+  // The AWS class build signs in with Cognito, and that watchlist lives in the class API (DynamoDB).
+  const course = useCourseAccount();
+  const courseToken = status === "authenticated" ? null : course?.session?.token ?? null;
+  const invalidateCourse = course?.invalidate;
+  const signedIn = status === "authenticated" || Boolean(courseToken);
+  const authLoading = status === "loading" || (course ? !course.ready : false);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [tapeEnabled, setTapeEnabled] = useState(false);
@@ -79,6 +85,14 @@ export function WatchlistProvider({ children }) {
       setItems([]);
       setLoading(false);
       return;
+    }
+
+    if (courseToken) {
+      fetchCourse("watchlist", courseToken)
+        .then(({ companies }) => { if (!cancelled) setItems(sanitize(companies)); })
+        .catch((error) => { if (error.status === 401) invalidateCourse?.(); })
+        .finally(() => { if (!cancelled) setLoading(false); });
+      return () => { cancelled = true; };
     }
 
     (async () => {
@@ -112,14 +126,28 @@ export function WatchlistProvider({ children }) {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, signedIn]);
+  }, [authLoading, signedIn, courseToken, invalidateCourse]);
 
   // Every mutation applies locally first so the UI responds immediately, and
-  // rolls back if the server rejects the change.
+  // rolls back if the server rejects the change. `courseRequest` is the same
+  // change against the class API, used when signed in with Cognito.
   const persist = useCallback(
-    async (next, request) => {
+    async (next, request, courseRequest) => {
       if (!signedIn) return { error: "Create an account to save a watchlist." };
       const previous = items;
+      if (courseToken) {
+        // shortcut: the class API saves which tickers are on the list, not shares or order; add those to it if needed.
+        if (!courseRequest) return { error: "Shares and order aren't saved on the class site yet." };
+        setItems(next);
+        try {
+          await courseRequest(courseToken);
+          return {};
+        } catch (error) {
+          setItems(previous);
+          if (error.status === 401) invalidateCourse?.();
+          return { error: error.message };
+        }
+      }
       setItems(next);
       const res = await request().catch(() => null);
       const data = await res?.json().catch(() => null);
@@ -130,7 +158,7 @@ export function WatchlistProvider({ children }) {
       if (data?.items) setItems(sanitize(data.items));
       return {};
     },
-    [items, signedIn]
+    [items, signedIn, courseToken, invalidateCourse]
   );
 
   const add = useCallback(
@@ -148,12 +176,15 @@ export function WatchlistProvider({ children }) {
         });
       }
       const item = { symbol, name: normalizeName(entry?.name) };
-      return persist([...items, item], () =>
-        fetch("/api/watchlist", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(item),
-        })
+      return persist(
+        [...items, item],
+        () =>
+          fetch("/api/watchlist", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(item),
+          }),
+        (token) => fetchCourse(`watchlist/${encodeURIComponent(symbol)}`, token, { method: "PUT" })
       );
     },
     [items, persist]
@@ -164,7 +195,8 @@ export function WatchlistProvider({ children }) {
       const symbol = normalizeSymbol(raw);
       return persist(
         items.filter((i) => i.symbol !== symbol),
-        () => fetch(`/api/watchlist?symbol=${encodeURIComponent(symbol)}`, { method: "DELETE" })
+        () => fetch(`/api/watchlist?symbol=${encodeURIComponent(symbol)}`, { method: "DELETE" }),
+        (token) => fetchCourse(`watchlist/${encodeURIComponent(symbol)}`, token, { method: "DELETE" })
       );
     },
     [items, persist]

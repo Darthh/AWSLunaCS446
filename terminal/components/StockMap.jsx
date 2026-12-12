@@ -327,7 +327,6 @@ export default function StockMap() {
                 compact
                 title="Your watchlist needs an account"
                 message="This map is built from your own watchlist, which is saved to your account. Create one to pick the stocks and ETFs it shows."
-                reason="Create an account to create a watchlist. It's how your tickers are saved, put on the Watchlist bar, and drawn as this map."
               />
             </div>
           )}

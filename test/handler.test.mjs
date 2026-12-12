@@ -65,6 +65,15 @@ test("the backend requires an access token and isolates idempotent watchlists by
   assert.deepEqual(JSON.parse((await handler(event("watchlist"))).body).companies, []);
 });
 
+// The site's watchlist saves tickers outside the demo catalog, but research on them stays a 404
+test("any ticker can be watchlisted while research stays inside the demo catalog", async () => {
+  const handler = harness();
+  assert.equal((await handler(event("watchlist/BRK-B", { method: "PUT" }))).statusCode, 200);
+  assert.deepEqual(JSON.parse((await handler(event("watchlist"))).body).companies, [{ symbol: "BRK-B" }]);
+  assert.equal((await handler(event("research/BRK-B"))).statusCode, 404);
+  assert.equal((await handler(event("watchlist/bad^sym", { method: "PUT" }))).statusCode, 404);
+});
+
 // The cache and the bypass return the same data, and bypass is blocked unless benchmark mode is on
 test("cache and authorized benchmark return the same research, with independent upstream calls", async () => {
   let lookups = 0;

@@ -69,32 +69,32 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
       const term = String(event.queryStringParameters?.q ?? "").slice(0, 80);
       return respond(200, { companies: searchCompanies(term) });
     }
-    // Load the tickers this user saved
+    // Load the tickers this user saved. Tickers outside the demo catalog come back without a name
     if (method === "GET" && path === "/api/watchlist") {
       const saved = await store.getWatchlist(owner);
-      return respond(200, { companies: saved.map(findCompany).filter(Boolean) });
+      return respond(200, { companies: saved.map((symbol) => findCompany(symbol) ?? { symbol }) });
     }
-    // Paths that end in a ticker, like /api/research/AAPL or /api/watchlist/AAPL
-    const [, area, symbol] = /^\/api\/(research|watchlist)\/([A-Z]{1,10})$/.exec(path) ?? [];
-    if (area) {
+    // Paths that end in a ticker, like /api/research/AAPL or /api/watchlist/BRK-B
+    const [, area, symbol] = /^\/api\/(research|watchlist)\/([A-Z0-9][A-Z0-9.=-]{0,14})$/.exec(path) ?? [];
+    // PUT saves a ticker and DELETE removes it. Saving twice still leaves just one entry.
+    // The site's "Add to watchlist" works on every stock page, so any ticker can be saved
+    if (area === "watchlist" && (method === "PUT" || method === "DELETE")) {
+      record.route = "watchlist";
+      await store.setWatchlist(owner, symbol, method === "PUT");
+      return respond(200, { saved: method === "PUT", symbol });
+    }
+    // Research stays limited to the demo catalog
+    if (area === "research" && method === "GET") {
       const company = findCompany(symbol);
       if (!company) throw new HttpError(404, "This company is outside the demo catalog.");
-      if (method === "GET" && area === "research") {
-        record.route = "research";
-        record.symbol = symbol;
-        // Skipping the cache is only allowed when benchmark mode is on for the stack
-        const wantsBypass = event.queryStringParameters?.cache === "bypass";
-        if (wantsBypass && !benchmarkEnabled) throw new HttpError(403, "Benchmarking is disabled.");
-        const result = await research(company, wantsBypass);
-        record.cache = result.cache;
-        return respond(200, result.research, { "x-luna-cache": result.cache });
-      }
-      // PUT saves a ticker and DELETE removes it. Saving twice still leaves just one entry
-      if (area === "watchlist" && (method === "PUT" || method === "DELETE")) {
-        record.route = "watchlist";
-        await store.setWatchlist(owner, symbol, method === "PUT");
-        return respond(200, { saved: method === "PUT", symbol });
-      }
+      record.route = "research";
+      record.symbol = symbol;
+      // Skipping the cache is only allowed when benchmark mode is on for the stack
+      const wantsBypass = event.queryStringParameters?.cache === "bypass";
+      if (wantsBypass && !benchmarkEnabled) throw new HttpError(403, "Benchmarking is disabled.");
+      const result = await research(company, wantsBypass);
+      record.cache = result.cache;
+      return respond(200, result.research, { "x-luna-cache": result.cache });
     }
     // Ask Luna. Check the question, gather the SEC facts, use up one AI credit, then ask the model
     if (method === "POST" && path === "/api/ask") {

@@ -55,7 +55,7 @@ export function CourseAccountProvider({ children }) {
   }
 
   return (
-    <CourseAccountContext.Provider value={{ session, ready, error, invalidate, authenticate }}>
+    <CourseAccountContext.Provider value={{ session, ready, error, invalidate, authenticate, openAuth: setModal }}>
       {children}
       {modal && <CourseAuthModal mode={modal} onSignedIn={signedIn} onClose={() => setModal(null)} />}
     </CourseAccountContext.Provider>

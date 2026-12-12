@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import AuthSessionProvider from "@/components/AuthSessionProvider";
 import { WatchlistProvider } from "@/components/WatchlistProvider";
 import PageChrome from "@/components/PageChrome";
+import { CourseAccountProvider } from "@/components/CourseAccount";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import {
@@ -135,12 +136,15 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         <AuthSessionProvider enabled={Boolean(process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET)}>
-          <WatchlistProvider>
-            <LanguageProvider>
-              <PageChrome>{children}</PageChrome>
-              <Footer />
-            </LanguageProvider>
-          </WatchlistProvider>
+          {/* The Cognito sign-in sits above the watchlist, which saves to that account */}
+          <CourseAccountProvider>
+            <WatchlistProvider>
+              <LanguageProvider>
+                <PageChrome>{children}</PageChrome>
+                <Footer />
+              </LanguageProvider>
+            </WatchlistProvider>
+          </CourseAccountProvider>
         </AuthSessionProvider>
         <WebMcpTools />
         <HoverMenus />
