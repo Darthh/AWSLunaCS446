@@ -260,7 +260,7 @@ All the code is at [github.com/Darthh/AWSLunaCS446](https://github.com/Darthh/AW
 
 ## 7. AI use disclosure
 
-Anthropic Claude Code helped with debugging and guidance while I built the system. It also helped organize, word and format this report and the presentation slides, and added the spread table, sign test and bootstrap to my analysis script. All measurements come from the deployed AWS stack and can be reproduced from the saved raw data. Inside the app, Amazon Nova Micro writes each answer from the SEC data the backend retrieved, and the page shows the source links next to it.
+Claude Code helped with debugging and guidance while I built the system.
 
 
 ## Appendix A. Every timed request

@@ -13,6 +13,7 @@ const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const model = new BedrockRuntimeClient({ maxAttempts: 1 });
 // SEC research stays in the cache for six hours
 const ttl = 6 * 60 * 60;
+// The current time in whole seconds, the format DynamoDB uses for expiry times
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 
 // Everything lives in one DynamoDB table. The pk and sk keys tell each kind of row apart
@@ -24,6 +25,7 @@ const store = {
     }));
     return Item?.expiresAt > nowSeconds() ? Item.value : null;
   },
+  // Saves fresh SEC research and marks it to expire in six hours
   async putResearch(symbol, value) {
     await db.send(new PutCommand({
       TableName, Item: { pk: "RESEARCH", sk: symbol, value, expiresAt: nowSeconds() + ttl },

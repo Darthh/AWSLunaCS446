@@ -1,6 +1,7 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Luna Terminal class research demo for CS 446
 
+# Values deploy.ps1 passes in: where the code zips are and whether benchmark mode is on
 Parameters:
   CodeBucket:
     Type: String
@@ -16,6 +17,7 @@ Parameters:
     Default: 'false'
 
 Resources:
+  # Private S3 bucket for the website files. Nothing in it is public
   Site:
     Type: AWS::S3::Bucket
     Properties:
@@ -32,6 +34,7 @@ Resources:
         IgnorePublicAcls: true
         RestrictPublicBuckets: true
 
+  # Lets CloudFront sign its requests to the private bucket
   SiteAccess:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
@@ -41,6 +44,7 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
+  # Only this CloudFront distribution may read files from the bucket
   SitePolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
@@ -56,6 +60,7 @@ Resources:
               StringEquals:
                 AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
 
+  # CloudFront serves everything over HTTPS. Files come from S3 and API calls go to API Gateway
   Distribution:
     Type: AWS::CloudFront::Distribution
     Properties:
@@ -74,6 +79,7 @@ Resources:
             CustomOriginConfig:
               OriginProtocolPolicy: https-only
               OriginSSLProtocols: [TLSv1.2]
+        # Try S3 first. If the file is not there, the website Lambda renders the page
         OriginGroups:
           Quantity: 1
           Items:
@@ -91,6 +97,7 @@ Resources:
           CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
           OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
           ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        # Static build files are cached. API calls are never cached
         CacheBehaviors:
           - PathPattern: /_next/static/*
             TargetOriginId: web
@@ -114,13 +121,14 @@ Resources:
             OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
             ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
 
+  # Cognito user pool: accounts, email codes and password reset
   UserPool:
     Type: AWS::Cognito::UserPool
     Properties:
       UserPoolTier: LITE
       UsernameAttributes: [email]
       AutoVerifiedAttributes: [email]
-      # Anyone can create an account from the sign-in dialog; Cognito emails a code to verify it.
+      # Anyone can create an account from the sign in dialog. Cognito emails a code to verify it.
       AdminCreateUserConfig:
         AllowAdminCreateUserOnly: false
       VerificationMessageTemplate:
@@ -139,6 +147,7 @@ Resources:
         RecoveryMechanisms:
           - { Name: verified_email, Priority: 1 }
 
+  # The app the browser signs in through. Tokens last one hour
   UserPoolClient:
     Type: AWS::Cognito::UserPoolClient
     Properties:
@@ -164,12 +173,14 @@ Resources:
       RefreshTokenValidity: 1
       TokenValidityUnits: { AccessToken: hours, IdToken: hours, RefreshToken: days }
 
+  # The Cognito web address used for sign in
   UserPoolDomain:
     Type: AWS::Cognito::UserPoolDomain
     Properties:
       Domain: !Sub 'luna-cs446-${AWS::AccountId}'
       UserPoolId: !Ref UserPool
 
+  # One DynamoDB table for watchlists, the SEC cache and AI counters. Old rows expire on their own
   Data:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -184,18 +195,21 @@ Resources:
         AttributeName: expiresAt
         Enabled: true
 
+  # Logs are kept for 7 days only so they stay cheap
   LambdaLogs:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub '/aws/lambda/${AWS::StackName}'
       RetentionInDays: 7
 
+  # API Gateway access logs, also kept 7 days
   ApiLogs:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub '/aws/apigateway/${AWS::StackName}'
       RetentionInDays: 7
 
+  # What the research Lambda may do: write its logs, use the one table and call Nova Micro. Nothing else
   FunctionRole:
     Type: AWS::IAM::Role
     Properties:
@@ -220,6 +234,7 @@ Resources:
                 Action: bedrock:InvokeModel
                 Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-micro-v1:0'
 
+  # The research Lambda from src. Small and cheap: 256 MB on arm64
   Function:
     Type: AWS::Lambda::Function
     Properties:
@@ -239,12 +254,14 @@ Resources:
           MODEL_ID: amazon.nova-micro-v1:0
           BENCHMARK_ENABLED: !Ref BenchmarkEnabled
 
+  # Logs for the website Lambda, also kept 7 days
   TerminalLogs:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-terminal'
       RetentionInDays: 7
 
+  # What the website Lambda may do: its logs, its page cache, the chat models, web search and the shared AI counters
   TerminalRole:
     Type: AWS::IAM::Role
     Properties:
@@ -290,6 +307,7 @@ Resources:
                   ForAllValues:StringEquals:
                     dynamodb:LeadingKeys: ['AI#GLOBAL', 'WEB_SEARCH#GLOBAL', 'NEWS#GLOBAL']
 
+  # The website Lambda that renders the terminal pages with OpenNext
   TerminalFunction:
     Type: AWS::Lambda::Function
     Properties:
@@ -314,12 +332,14 @@ Resources:
           LUNA_CLASS_COGNITO_HOST: !Sub 'https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com'
           LUNA_CLASS_COGNITO_CLIENT_ID: !Ref UserPoolClient
 
+  # HTTP API Gateway, the front door for every API call
   Api:
     Type: AWS::ApiGatewayV2::Api
     Properties:
       Name: !Ref AWS::StackName
       ProtocolType: HTTP
 
+  # Checks the Cognito token before any code runs
   Jwt:
     Type: AWS::ApiGatewayV2::Authorizer
     Properties:
@@ -331,6 +351,7 @@ Resources:
         Audience: [!Ref UserPoolClient]
         Issuer: !Sub 'https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${UserPool}'
 
+  # Sends research calls to the research Lambda
   ApiIntegration:
     Type: AWS::ApiGatewayV2::Integration
     Properties:
@@ -340,6 +361,7 @@ Resources:
       PayloadFormatVersion: '2.0'
       TimeoutInMillis: 28000
 
+  # The research route only works with a valid sign in token
   ResearchRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
@@ -349,6 +371,7 @@ Resources:
       AuthorizationType: JWT
       AuthorizerId: !Ref Jwt
 
+  # Every other path goes to the website Lambda
   TerminalIntegration:
     Type: AWS::ApiGatewayV2::Integration
     Properties:
@@ -366,6 +389,7 @@ Resources:
       Target: !Sub 'integrations/${TerminalIntegration}'
       AuthorizationType: NONE
 
+  # Rate limits: at most 2 research requests per second. Also turns on API access logs
   ApiStage:
     Type: AWS::ApiGatewayV2::Stage
     DependsOn: ResearchRoute
@@ -384,6 +408,7 @@ Resources:
         DestinationArn: !GetAtt ApiLogs.Arn
         Format: '{"requestId":"$context.requestId","route":"$context.routeKey","status":"$context.status","latencyMs":"$context.responseLatency"}'
 
+  # Allow API Gateway to call each Lambda
   ApiPermission:
     Type: AWS::Lambda::Permission
     Properties:
@@ -400,6 +425,7 @@ Resources:
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*'
 
+# Values the scripts read after deploying
 Outputs:
   Website:
     Value: !Sub 'https://${Distribution.DomainName}/'

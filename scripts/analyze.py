@@ -9,16 +9,19 @@ from statistics import median, quantiles
 import matplotlib.pyplot as plt
 
 
+# Where the raw data lives, the two arms, the 35% goal and how many bootstrap rounds to run
 RESULTS = Path(__file__).resolve().parents[1] / "docs" / "results"
 MODES = ("cached", "bypass")
 THRESHOLD = 35
 BOOTSTRAP_ROUNDS = 10_000
 
 
+# The time that 95% of requests beat
 def p95(values):
     return quantiles(values, n=100, method="inclusive")[94]
 
 
+# Count, median, p95, min, quartiles and max for one group of times
 def stats(values):
     quartiles = quantiles(values, n=4, method="inclusive")
     return {"n": len(values), "p50": round(median(values), 2), "p95": round(p95(values), 2),
@@ -26,12 +29,13 @@ def stats(values):
             "p75": round(quartiles[2], 2), "max": round(max(values), 2)}
 
 
+# How much faster the cached p95 is than the bypass p95, as a percent
 def reduction(cached, bypass):
     return round(100 * (1 - p95(cached) / p95(bypass)), 2)
 
 
 def sign_test(wins, total):
-    """Exact two-sided binomial sign test against a 50/50 chance of either arm being faster."""
+    """Exact two sided sign test. If the cache did nothing, each arm would win half the pairs."""
     tail = sum(comb(total, k) for k in range(max(wins, total - wins), total + 1)) / 2 ** total
     return min(1.0, 2 * tail)
 
@@ -48,6 +52,7 @@ def bootstrap_reduction(observations, runs):
 
 
 def main():
+    # Load the raw data and refuse to continue if any request failed or the data changed
     data = json.loads((RESULTS / "latency.json").read_text(encoding="utf-8"))
     rows = data["requests"]
     valid = [
@@ -58,6 +63,7 @@ def main():
         raise ValueError("Retain the raw failures and investigate before comparing latencies.")
     if len({row["dataHash"] for row in valid}) != 1:
         raise ValueError("The returned filing data changed between requests.")
+    # Group the times by arm and by run, and make sure every run is complete
     runs = list(range(1, data["runs"] + 1))
     observations = {
         mode: [[row["latencyMs"] for row in valid if row["mode"] == mode and row["run"] == run] for run in runs]
@@ -65,6 +71,7 @@ def main():
     }
     if any(len(values) != data["pairs"] for groups in observations.values() for values in groups):
         raise ValueError("At least one run or arm has an incomplete set of observations.")
+    # Pool all runs together and pair each cached request with its bypass partner
     pooled = {mode: [value for group in observations[mode] for value in group] for mode in MODES}
     paired = {}
     for row in valid:
@@ -73,6 +80,7 @@ def main():
     run_deltas = [[arms["bypass"] - arms["cached"] for (r, _), arms in sorted(paired.items()) if r == run]
                   for run in runs]
     wins = sum(value > 0 for value in deltas)
+    # Build the summary that gets saved to summary.json
     summary = {
         "thresholdPercent": THRESHOLD,
         "runResults": [
@@ -94,10 +102,12 @@ def main():
         "responseFailures": len(rows) - len(valid),
         "outcome": "Supported" if reduction(pooled["cached"], pooled["bypass"]) >= THRESHOLD else "Refuted",
     }
+    # Quick checks that the math behaves as expected
     assert summary["reductionBootstrap95"][0] <= summary["reductionPercent"] <= summary["reductionBootstrap95"][1]
     assert abs(sign_test(18, 36) - 1.0) < 1e-9 and sign_test(36, 36) == 2 / 2 ** 36
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
+    # Draw the chart: panel A shows every request, B the percentiles by run and C the paired savings
     fig, (left, right, third) = plt.subplots(1, 3, figsize=(13, 3.65), constrained_layout=True)
     for offset, values in enumerate(run_deltas):
         third.scatter([runs[offset]] * len(values), values, color="#1b5faa", s=11, alpha=0.35)

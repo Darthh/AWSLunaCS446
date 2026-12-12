@@ -17,7 +17,7 @@ const COPY = {
   newPassword: { title: "Choose a new password", submit: "Save and sign in" },
 };
 
-// The class build's sign-in, laid out like lunaterminal.com's: email and password against the Cognito user pool,
+// The class build's sign in dialog, laid out like lunaterminal.com's: email and password against the Cognito user pool,
 // an emailed code to verify a new account, and a password reset by code.
 export default function CourseAuthModal({ mode: initialMode = "signin", onSignedIn, onClose }) {
   const dialog = useRef(null);
@@ -38,6 +38,7 @@ export default function CourseAuthModal({ mode: initialMode = "signin", onSigned
     if (!dialog.current.open) dialog.current.showModal();
   }, []);
 
+  // Switch the dialog to another step and clear what was typed
   function go(next, message = "") {
     setMode(next);
     setError("");
@@ -47,6 +48,7 @@ export default function CourseAuthModal({ mode: initialMode = "signin", onSigned
     setReveal(false);
   }
 
+  // Runs the current step: sign in, sign up, verify the email code or reset the password
   async function submit(event) {
     event.preventDefault();
     if (choosingPassword && !strength.ok) return setError("Use at least 8 characters with a number and a symbol.");
@@ -80,6 +82,7 @@ export default function CourseAuthModal({ mode: initialMode = "signin", onSigned
     }
   }
 
+  // Email a fresh verification code
   async function resend() {
     setError("");
     try {

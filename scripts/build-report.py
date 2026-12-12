@@ -39,10 +39,12 @@ img { display: block; max-width: 100%; margin: 8pt auto 12pt; break-inside: avoi
 
 
 def main():
+    # Turn the Markdown report into an HTML page with the print styles above
     markdown = MarkdownIt("commonmark", {"html": True}).enable("table")
     body = markdown.render(SOURCE.read_text(encoding="utf-8")).replace("<!-- pagebreak -->", '<div class="pb"></div>')
     html = (f'<!doctype html><html><head><meta charset="utf-8"><base href="{SOURCE.parent.as_uri()}/">'
             f"<title>Luna Terminal: CS 446 Final Project Report</title><style>{CSS}</style></head><body>{body}</body></html>")
+    # Find Edge or Chrome and use it to print the page to PDF
     browser = next((b for b in BROWSERS if Path(b).exists() or shutil.which(b)), None)
     if not browser:
         raise SystemExit("Install Microsoft Edge or Google Chrome to print the PDF.")

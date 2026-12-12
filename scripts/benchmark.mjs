@@ -68,6 +68,7 @@ export async function benchmark(site, accessToken, outputDirectory) {
     console.log(`Run ${run}: ${usable}/${pairs * 2} requests returned 200.`);
   }
 
+  // Save every timed request as JSON and as a CSV spreadsheet
   await mkdir(outputDirectory, { recursive: true });
   const result = { site: url.origin, startedAt, node: process.version, symbol, runs, pairs, spacingMs, requests };
   await writeFile(new URL("latency.json", pathToFileURL(outputDirectory + "/")), JSON.stringify(result, null, 2) + "\n");

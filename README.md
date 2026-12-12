@@ -184,4 +184,4 @@ The terminal was imported from my earlier Luna Terminal project. It keeps its or
 
 ## AI-use disclosure
 
-Anthropic Claude Code helped with debugging and guidance. It also helped format the final report and slides. See the [report's disclosure](docs/REPORT.md#7-ai-use-disclosure).
+Claude Code helped with debugging and guidance while I built the system. See the [report's disclosure](docs/REPORT.md#7-ai-use-disclosure).

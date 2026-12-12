@@ -5,6 +5,7 @@ import { useCourseAccount } from "./CourseAccount";
 import { fetchCourse } from "./courseSession.mjs";
 import styles from "./CourseResearch.module.css";
 
+// The suggested question, plus the money and date formats used on the page
 const defaultQuestion = "Summarize the latest reported annual results and how they changed from the prior year.";
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2 });
 const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -20,6 +21,7 @@ export default function CourseResearch() {
   return <ResearchWorkspace key={session ? "signed-in" : "signed-out"} session={session} ready={ready} invalidate={invalidate} />;
 }
 
+// The whole research page: search, company data, watchlist and Ask Luna
 function ResearchWorkspace({ session, ready, invalidate }) {
   const [query, setQuery] = useState("");
   const [matches, setMatches] = useState([]);
@@ -61,6 +63,7 @@ function ResearchWorkspace({ session, ready, invalidate }) {
     setStatus("");
   }
 
+  // Search the catalog, or open a company right away when one is passed in
   async function search(event, company) {
     event?.preventDefault();
     // Cancel any search still running so an old reply cannot overwrite a newer one

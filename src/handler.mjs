@@ -54,6 +54,7 @@ export function createHandler({ store, retrieve, generate, benchmarkEnabled = fa
     return { research: value, cache: bypass ? "BYPASS" : "MISS" };
   }
 
+  // Checks who is calling, then sends the request to the matching route below
   async function handle(event, record) {
     // API Gateway already checked the Cognito token. We only accept access tokens, not ID tokens
     const claims = event.requestContext?.authorizer?.jwt?.claims;

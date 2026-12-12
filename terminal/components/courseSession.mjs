@@ -23,7 +23,7 @@ const MESSAGES = {
   TooManyFailedAttemptsException: "Too many attempts. Wait a few minutes and try again.",
 };
 
-// Cognito's public user-pool API. The app client has no secret, so the browser calls it directly.
+// Cognito's public user pool API. The app client has no secret, so the browser calls it directly.
 async function cognito(action, body) {
   const { clientId, region } = await config();
   const response = await fetch(`https://cognito-idp.${region}.amazonaws.com/`, {
@@ -40,6 +40,7 @@ async function cognito(action, body) {
   throw error;
 }
 
+// Read the saved login, or null if there is none or it is broken
 function read() {
   try {
     return JSON.parse(sessionStorage.getItem(sessionKey) || "null");
@@ -66,6 +67,7 @@ export async function signInToCourse(email, password) {
   return session;
 }
 
+// Small helpers for sign up, email codes and password reset. Each one is a single Cognito call
 export const signUpForCourse = (email, password) =>
   cognito("SignUp", { Username: email, Password: password, UserAttributes: [{ Name: "email", Value: email }] });
 export const confirmCourseSignUp = (email, code) => cognito("ConfirmSignUp", { Username: email, ConfirmationCode: code });
@@ -75,8 +77,9 @@ export const finishCoursePasswordReset = (email, code, password) =>
   cognito("ConfirmForgotPassword", { Username: email, ConfirmationCode: code, Password: password });
 
 // The same rule as the user pool (infra/template.yml): 8+ characters, a number and one of Cognito's symbols.
-// The fourth bar is for a long or mixed-case password, as on lunaterminal.com.
+// The fourth bar is for a long or mixed case password, as on lunaterminal.com.
 const SYMBOL = /[\^$*.[\]{}()?"!@#%&/\\,><':;|_~`=+-]/;
+// Scores a password from 0 to 4 and says what it still needs
 export function passwordStrength(password) {
   const has = [password.length >= 8, /\d/.test(password), SYMBOL.test(password),
     password.length >= 12 || (/\p{Ll}/u.test(password) && /\p{Lu}/u.test(password))];
@@ -88,6 +91,7 @@ export function passwordStrength(password) {
   };
 }
 
+// Forget the saved login
 export function clearCourseSession() {
   sessionStorage.removeItem(sessionKey);
 }

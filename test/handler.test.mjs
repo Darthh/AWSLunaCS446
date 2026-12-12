@@ -3,6 +3,7 @@ import test from "node:test";
 import { createHandler } from "../src/handler.mjs";
 import { findCompany, normalizeResearch } from "../src/research.mjs";
 
+// Sample SEC data for AAPL. It includes a quarterly row and an older duplicate that should both be filtered out
 const company = findCompany("AAPL");
 const filing = { start: "2024-09-29", end: "2025-09-27", val: 400, form: "10-K", filed: "2025-10-31", accn: "0000320193-25-000001" };
 const snapshot = normalizeResearch(company, {
@@ -12,6 +13,7 @@ const snapshot = normalizeResearch(company, {
   ] } } } },
 }, { filings: { recent: { form: ["8-K", "4"], accessionNumber: [filing.accn, filing.accn], filingDate: [filing.filed, filing.filed] } } }, "2026-11-27T19:00:00Z");
 
+// Builds a handler with fake storage and a fake AI so the tests never touch AWS
 function harness({ benchmarkEnabled = false, retrieve, reserveAnswer = () => true } = {}) {
   const saved = new Map();
   const cache = new Map();
@@ -35,6 +37,7 @@ function harness({ benchmarkEnabled = false, retrieve, reserveAnswer = () => tru
   });
 }
 
+// Builds a fake API Gateway request from a signed in user
 function event(path, { method = "GET", sub = "first", tokenType = "access", query, body } = {}) {
   return {
     rawPath: `/api/${path}`, queryStringParameters: query, body: body && JSON.stringify(body),
@@ -42,6 +45,7 @@ function event(path, { method = "GET", sub = "first", tokenType = "access", quer
   };
 }
 
+// Only full year annual report rows count, and the newest filing wins
 test("normalized fiscal-year and source data excludes quarterly flows and keeps latest filings", () => {
   assert.equal(snapshot.series.length, 1);
   assert.equal(snapshot.series[0].amount, 420);
@@ -49,6 +53,7 @@ test("normalized fiscal-year and source data excludes quarterly flows and keeps 
   assert.deepEqual(snapshot.filings.map((record) => record.form), ["8-K"]);
 });
 
+// A request needs an access token, saving twice keeps one entry, and users never see each other's lists
 test("the backend requires an access token and isolates idempotent watchlists by user", async () => {
   const handler = harness();
   assert.equal((await handler(event("watchlist", { tokenType: "id" }))).statusCode, 401);
@@ -60,6 +65,7 @@ test("the backend requires an access token and isolates idempotent watchlists by
   assert.deepEqual(JSON.parse((await handler(event("watchlist"))).body).companies, []);
 });
 
+// The cache and the bypass return the same data, and bypass is blocked unless benchmark mode is on
 test("cache and authorized benchmark return the same research, with independent upstream calls", async () => {
   let lookups = 0;
   const handler = harness({ benchmarkEnabled: true, retrieve: () => { lookups++; return snapshot; } });
@@ -72,6 +78,7 @@ test("cache and authorized benchmark return the same research, with independent 
   assert.equal((await harness()(event("research/AAPL", { query: { cache: "bypass" } }))).statusCode, 403);
 });
 
+// Answers come with SEC source links, and no answer is made once the daily limit is used up
 test("answer responses carry retrieved citations and a denied quota prevents generation", async () => {
   const ask = event("ask", { method: "POST", body: { symbol: "AAPL", question: "What was annual revenue?" } });
   const result = JSON.parse((await harness()(ask)).body);
