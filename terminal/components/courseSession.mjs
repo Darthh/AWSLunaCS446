@@ -1,4 +1,4 @@
-// The login lives in sessionStorage, so it is gone once the tab closes
+// The login lives in localStorage, so every tab shares it until the token expires
 const sessionKey = "luna.cs446.terminal.session";
 const apiRoot = "/api/cs446";
 
@@ -43,7 +43,7 @@ async function cognito(action, body) {
 // Read the saved login, or null if there is none or it is broken
 function read() {
   try {
-    return JSON.parse(sessionStorage.getItem(sessionKey) || "null");
+    return JSON.parse(localStorage.getItem(sessionKey) || "null");
   } catch {
     return null;
   }
@@ -63,7 +63,7 @@ export async function signInToCourse(email, password) {
   });
   if (!tokens?.AccessToken) throw new Error("Cognito could not complete sign-in.");
   const session = { token: tokens.AccessToken, expires: Date.now() + Number(tokens.ExpiresIn) * 1000 };
-  sessionStorage.setItem(sessionKey, JSON.stringify(session));
+  localStorage.setItem(sessionKey, JSON.stringify(session));
   return session;
 }
 
@@ -93,7 +93,7 @@ export function passwordStrength(password) {
 
 // Forget the saved login
 export function clearCourseSession() {
-  sessionStorage.removeItem(sessionKey);
+  localStorage.removeItem(sessionKey);
 }
 
 // Calls the class API with the user's token and turns failures into errors the page can show

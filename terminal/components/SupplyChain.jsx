@@ -836,7 +836,7 @@ const relationshipSourceHref = ({ from, to, fromName, toName, note, type }) => {
 };
 
 const openExternalRelationshipSource = async (evidenceHref) => {
-  // Go to the external article in this tab; a new tab would lose the class sign-in (sessionStorage).
+  // Go to the external article in this tab rather than opening a new one.
   try {
     const response = await fetch(evidenceHref);
     const data = await response.json();
