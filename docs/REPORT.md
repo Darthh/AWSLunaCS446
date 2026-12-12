@@ -224,7 +224,7 @@ The [analysis script](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/a
 
 **Why run 3 was lower.** Run 3 improved by "only" 57.65%. Two of its cached requests happened to be slower (459 and 400 ms), and the SEC happened to be fastest during that run. The SEC's p95 dropped from run to run, which points to changing conditions at the SEC or on the network, not a change in Luna. Even this run beat the target by about 23 points.
 
-**Limits.** This test shows a lot, but not everything:
+**Limits and threats to validity.** This test shows a lot, but not everything:
 
 - *Conditions.* I ran everything from one laptop, one request at a time, within a few minutes on one evening. Pairing and alternating the order help with this but don't remove it. Lambda was already warm, so cold starts aren't included.
 - *What I measured.* The times include the internet trip to AWS. That adds noise, but it is what a real user feels. I measured the research API only, not page loading or how long AI answers take.
@@ -247,7 +247,7 @@ The [analysis script](https://github.com/Darthh/AWSLunaCS446/blob/main/scripts/a
 
 ## 6. Code and README
 
-All the code is at [github.com/Darthh/AWSLunaCS446](https://github.com/Darthh/AWSLunaCS446). The repository is private, so reviewers need GitHub access. The [README](https://github.com/Darthh/AWSLunaCS446#readme) explains what Luna does, the architecture, a demo walkthrough, the data sources and cost limits, the experiment, and how to run, deploy, reproduce and tear down the project.
+All the code is at [github.com/Darthh/AWSLunaCS446](https://github.com/Darthh/AWSLunaCS446). The repository is public, so anyone can read the code, data and README without signing in. The [README](https://github.com/Darthh/AWSLunaCS446#readme) explains what Luna does, the architecture, a demo walkthrough, the data sources and cost limits, the experiment, and how to run, deploy, reproduce and tear down the project.
 
 | Folder | What's in it |
 | --- | --- |

@@ -153,7 +153,7 @@ $env:AWS_REGION = "us-east-1"
 ./scripts/deploy.ps1 -AccountId YOUR_AWS_ACCOUNT_ID
 ```
 
-For an invited reviewer, run `node scripts/provision-user.mjs POOL_ID REVIEWER_EMAIL` with the class profile active. The script generates the initial password in memory. The reviewer sets a password with **Forgot password?** in the sign-in dialog, or creates an account there. The code repository is private and requires GitHub access for the reviewer.
+For an invited reviewer, run `node scripts/provision-user.mjs POOL_ID REVIEWER_EMAIL` with the class profile active. The script generates the initial password in memory. The reviewer sets a password with **Forgot password?** in the sign-in dialog, or creates an account there. The code repository is public, so reviewers need no GitHub access to read it.
 
 | Task | Command |
 | --- | --- |
