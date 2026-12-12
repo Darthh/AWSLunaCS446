@@ -1,6 +1,7 @@
 import { invalidateYahooSession, yahooSession } from "@/lib/symbolProfile";
 import { YAHOO_USER_AGENT } from "@/lib/userAgent";
 import { memo } from "@/lib/memo";
+import { timeseriesResults, withRevenue } from "@/lib/timeseriesRevenue.mjs";
 
 // Valuation multiples through time, for the Graphs pages.
 //
@@ -94,7 +95,7 @@ const FIELDS = [
 const FILING_LAG = 45 * 86400 * 1000;
 
 async function timeseries(symbol, prefix, session, years) {
-  const types = FIELDS.map(([, name]) => prefix + name).join(",");
+  const types = withRevenue(FIELDS.map(([, name]) => prefix + name)).join(",");
   const now = Math.floor(Date.now() / 1000);
   const url =
     `https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(symbol)}` +
@@ -106,7 +107,7 @@ async function timeseries(symbol, prefix, session, years) {
   // are re-keyed by period here so a period becomes one row with every field
   // on it, which is what the multiples need.
   const byDate = new Map();
-  for (const entry of json?.timeseries?.result ?? []) {
+  for (const entry of timeseriesResults(json?.timeseries?.result)) {
     const key = Object.keys(entry).find((k) => k !== "meta" && k !== "timestamp");
     if (!key) continue;
     const field = FIELDS.find(([, name]) => key === prefix + name)?.[0];

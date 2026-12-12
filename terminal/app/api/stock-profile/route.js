@@ -5,6 +5,7 @@ import { STOCK_UNIVERSE } from "@/lib/stockMapData";
 import { invalidateYahooSession, yahooSession } from "@/lib/symbolProfile";
 import { sleep } from "@/lib/pool";
 import { BROWSER_USER_AGENT } from "@/lib/userAgent";
+import { timeseriesResults, withRevenue } from "@/lib/timeseriesRevenue.mjs";
 
 // Aggregated company data for the stock detail page: quote + valuation
 // stats + company profile + quarterly EPS history + industry peers.
@@ -82,10 +83,10 @@ const TS_METRICS = [
   "TotalAssets",
   "TotalEquityGrossMinorityInterest",
 ];
-const TS_TYPES = [
+const TS_TYPES = withRevenue([
   ...TS_METRICS.map((m) => `quarterly${m}`),
   ...TS_METRICS.map((m) => `annual${m}`),
-];
+]);
 
 async function fetchTimeseries(symbol, session, hot) {
   const period2 = Math.floor(Date.now() / 1000) + 86400;
@@ -102,9 +103,10 @@ async function fetchTimeseries(symbol, session, hot) {
   ).json();
 
   const out = {};
-  for (const result of json?.timeseries?.result ?? []) {
+  for (const result of timeseriesResults(json?.timeseries?.result)) {
     const type = result?.meta?.type?.[0];
-    if (!type || !result[type]) continue;
+    // An empty TotalRevenue must not overwrite the OperatingRevenue stand-in.
+    if (!type || !result[type]?.length) continue;
     out[type] = result[type]
       .filter((r) => r?.asOfDate && typeof r?.reportedValue?.raw === "number")
       .map((r) => ({ date: r.asOfDate, value: r.reportedValue.raw }));
@@ -1443,7 +1445,12 @@ export async function GET(request) {
   ];
 
   // Last 9 reported quarters (deep feed) + 1 forward estimate for revenue.
-  const recent = deepFinancials.slice(-WINDOW);
+  // The deep feed comes back empty on AWS, so Yahoo's quarterly series fills in there.
+  const recent = deepFinancials.some((r) => typeof r.revenue === "number")
+    ? deepFinancials.slice(-WINDOW)
+    : joinSeries(timeseries.quarterlyTotalRevenue, timeseries.quarterlyNetIncome)
+      .map((r) => ({ ...r, fyLabel: r.label }))
+      .slice(-WINDOW);
   const revenueQuarters = recent.map((r) => ({
     label: r.fyLabel,
     date: r.date,
